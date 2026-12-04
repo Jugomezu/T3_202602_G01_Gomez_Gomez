@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/areas_cuencas.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/shp_fonce/areas_cuencas.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "area de la cuenca (2 098.85 km2)",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 260,
+  "sha256": "96ab61e1b88b75e4a5707267304b96db11d5d38e295c9a3c5459114053523821",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

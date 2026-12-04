@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/tiempos_concentracion.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/tiempos_concentracion.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "contraste de n*k de Nash",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 231,
+  "sha256": "7b0fccb06db94e3f3ecc9ad6c323923ba81e72d3da9c7cc5570b69557c649544",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

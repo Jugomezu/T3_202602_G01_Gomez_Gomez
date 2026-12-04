@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea2/eto_diaria_puntos.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:T2_202602_G01_Gomez_Gomez_Na/productos/punto1/eto_diaria_puntos.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "ETo Penman-Monteith (FAO-56) diaria, 6 puntos, dia local",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 3405695,
+  "sha256": "919674cd79b18975a7c444b53686abeedecebde5c4d7045ecbc3bc494dc5e037",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

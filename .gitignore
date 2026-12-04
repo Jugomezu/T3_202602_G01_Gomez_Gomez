@@ -1,0 +1,18 @@
+# Solo para el equipo: se queda en la carpeta, nunca se borra, no se versiona ni va en el ZIP.
+temp/
+# Credenciales: nunca en la carpeta ni en el historial.
+.cdsapirc
+.netrc
+.env
+# Generados
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.zip
+informe/latex/*.aux
+informe/latex/*.log
+informe/latex/*.out
+informe/latex/*.toc
+informe/latex/*.bbl
+informe/latex/*.blg
+informe/latex/*.synctex.gz

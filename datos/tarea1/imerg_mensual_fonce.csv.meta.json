@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/imerg_mensual_fonce.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/imerg_mensual_fonce.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "IMERG mensual (contraste de la diaria)",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 44607,
+  "sha256": "b5950a379174d8dd43e816c64101694b446e2711090a7fbdf325c1befee599c9",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

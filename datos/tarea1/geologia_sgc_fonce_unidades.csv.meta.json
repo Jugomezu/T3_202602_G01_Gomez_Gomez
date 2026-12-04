@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/geologia_sgc_fonce_unidades.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/geologia_sgc_fonce_unidades.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "supuestos de Ks y Sy",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 1504,
+  "sha256": "9e4d166d4ff007739ac62e71a745ae6c41497c8e9f2176ee12ea58a400dc3cf5",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

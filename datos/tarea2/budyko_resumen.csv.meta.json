@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea2/budyko_resumen.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:T2_202602_G01_Gomez_Gomez_Na/productos/punto1/budyko_resumen.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "Budyko-Fu (omega 2.66)",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 606,
+  "sha256": "1921cb6c3348727fa894412cbf592d1f99e232a6353930201cd6ca28549f4d0e",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

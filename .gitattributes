@@ -1,0 +1,2 @@
+# Guardar cada archivo byte a byte: los datos tienen su SHA-256 en el .meta.json y no deben cambiar al clonar.
+* -text

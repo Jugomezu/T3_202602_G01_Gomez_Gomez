@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/pluviometros_fonce_mensual_depurado.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/pluviometros_fonce_mensual_depurado.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "PL mensual depurada (contraste de la diaria)",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 111482,
+  "sha256": "0fa3073875468730005a3a1e56bffd6fda2ce58d0770958ee097222c15ac2d40",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

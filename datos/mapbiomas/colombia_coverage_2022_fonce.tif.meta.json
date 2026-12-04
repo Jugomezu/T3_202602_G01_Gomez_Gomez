@@ -1,0 +1,10 @@
+{
+  "archivo": "mapbiomas/colombia_coverage_2022_fonce.tif",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:T2_202602_G01_Gomez_Gomez_Na/datos/punto1/mapbiomas/colombia_coverage_2022_fonce.tif",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "coberturas 2022 (interpretacion de raices)",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 280562,
+  "sha256": "22957c058c523283b40fbc14526b1758e5804dbb45e62ad00c4bd11e7508e58f",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

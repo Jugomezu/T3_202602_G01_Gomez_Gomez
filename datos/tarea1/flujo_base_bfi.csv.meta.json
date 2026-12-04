@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/flujo_base_bfi.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/flujo_base_bfi.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "BFI Lyne-Hollick (Ladson et al. 2013)",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 162,
+  "sha256": "b2fb0567b26dfa5087037ab0ce77b809abe8f22480a72f0288a9f42e4794dac5",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

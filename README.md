@@ -1,0 +1,52 @@
+# T3_202602_G01_Gomez_Gomez: modelacion hidrologica del rio Fonce en San Gil
+
+Tarea 3 de Hidrologia (2026-02), grupo G01. Simulacion continua diaria lluvia-caudal con modelos conceptuales de
+tanques para la cuenca del rio Fonce hasta San Gil (CAMELS-COL 24027010, 2 098.85 km2, Santander).
+
+## Integrantes
+- Juan Pablo Gomez
+- Andrea Gomez Mahecha
+
+## Alcance
+- Nucleo: M1 (embalse lineal), M2 (HBV simplificado), M4a y M4b (HBV semidistribuido), cascada de Nash,
+  actividades 1 y 4 de 6.0A.
+- Modulo: _por decidir (A: Sacramento o B: suelos y flujo subsuperficial), a mas tardar el 7 de diciembre._
+
+## Estructura
+| Carpeta | Contenido |
+|---|---|
+| `codigo/` | Scripts numerados en el orden en que se corren |
+| `datos/` | Insumos recortados a la cuenca; cada archivo con su `.meta.json` (origen, fecha, SHA-256) |
+| `parametros/` | Rangos de parametros, fijados con commit antes de calibrar |
+| `hipotesis/` | Predicciones escritas con commit antes de cada experimento |
+| `auditoria/` | Auditoria del codigo del agente (3B.3) y verificaciones a mano |
+| `ia/` | Bitacora de uso de IA (3B.4) |
+| `resultados/` | Series, metricas y tablas que produce el codigo |
+| `figuras/` | Figuras del informe |
+| `informe/` | Informe y presentacion en PDF, fuente LaTeX y registro de decisiones (`decisiones.md`) |
+
+`temp/` (si existe) es de trabajo del equipo: no se versiona ni va en el ZIP.
+
+## Orden de ejecucion
+```
+pip install -r requirements.txt
+python codigo/00_copiar_insumos.py --origen RUTA/hidrologia-cuenca-fonce   # solo documenta; datos/ ya trae las copias
+python codigo/verificar_entrega.py                                         # antes de armar el ZIP
+```
+_Se completa a medida que se agregan scripts._
+
+## Semillas
+_Se listan aqui todas las semillas de la calibracion y la equifinalidad._
+
+## Fuentes de datos
+| Dato | Origen |
+|---|---|
+| Caudal diario San Gil y CHIRPS de contraste | CAMELS-COL (Jimenez et al.), copiado de la T1 |
+| ETo Penman-Monteith (FAO-56) diaria, 6 puntos | Producto de la T2 (ERA5-Land) |
+| Regiones de Voronoi de los 6 puntos | Producto de la T2 |
+| IMERG mensual, pluviometros mensuales y diarios 1981-2000, BFI, geologia, tiempos de concentracion | Productos de la T1 |
+| Coberturas 2022 | MapBiomas Colombia, recorte de la T1 |
+| IMERG diaria (dia local), pluviometros diarios 2001-2022, SoilGrids | _Pendiente (F0-F1)_ |
+
+El DEM ALOS de 12 m (31 MB) no se copia para no inflar el `.git` del ZIP; esta en la T1
+(`Analisis_De_Cuenca/data/dem/dem_fonce_alos_12m.tif`, repositorio Jugomezu/hidrologia-cuenca-fonce).

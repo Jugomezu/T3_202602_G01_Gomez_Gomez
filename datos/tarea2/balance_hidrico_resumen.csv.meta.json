@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea2/balance_hidrico_resumen.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:T2_202602_G01_Gomez_Gomez_Na/productos/punto1/balance_hidrico_resumen.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "balance de largo plazo",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 351,
+  "sha256": "666c8bec2af0da138e88e6af56d3c79788ed7b7de9b30867c1953159c1242596",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

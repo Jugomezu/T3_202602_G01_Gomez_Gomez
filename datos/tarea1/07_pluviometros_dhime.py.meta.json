@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/07_pluviometros_dhime.py",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/scripts/07_pluviometros_dhime.py",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "tabla EXCLUSIONES del QC de la PL",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 16512,
+  "sha256": "d4e191966bfe7994c79f3ff845c49abbfb247214ab1b9c2241d822bf411c1226",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/pluviometros_fonce_diario.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/pluviometros_fonce_diario.csv",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "PL diaria 1981-2000 (3 estaciones)",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 672317,
+  "sha256": "2f42b37a00328a2c255ef853bcab505d5b4b873a56aee5c806eb08f56c466858",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/shp/estaciones_fonce.dbf",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/shp_fonce/estaciones_fonce.dbf",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "estaciones de la T1",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 32036,
+  "sha256": "603a143b5b0517f539ba61521179a0598d28e8f3065c3a82cd66b6061168bbce",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

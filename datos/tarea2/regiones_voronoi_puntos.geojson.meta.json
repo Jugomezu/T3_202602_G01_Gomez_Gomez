@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea2/regiones_voronoi_puntos.geojson",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:T2_202602_G01_Gomez_Gomez_Na/datos/punto1/era5land_puntos/regiones_voronoi_puntos.geojson",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "pesos de la ETo; candidatas a unidades de M4",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 192542,
+  "sha256": "a3efe92e80f8621188f0f311842db11b54c8940ff9e44abed8c1bde4e8a50ce8",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}

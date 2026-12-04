@@ -1,0 +1,10 @@
+{
+  "archivo": "tarea1/shp/cuencas_fonce.shp",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/shp_fonce/cuencas_fonce.shp",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "uso_en_t3": "subcuencas anidadas",
+  "fecha_copia": "2026-12-04",
+  "tamano_bytes": 230980,
+  "sha256": "bd9fd9f390c148666830a7556745dd3a07999a8ec232f67a58dc2a0e3b371402",
+  "escrito_por": "codigo/00_copiar_insumos.py"
+}
