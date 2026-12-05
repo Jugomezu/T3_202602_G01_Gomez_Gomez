@@ -10,13 +10,16 @@ Salida (resultados/pluviometros/)
   pl_cobertura.csv            días con dato por estación, antes y después de cada paso
   pl_exclusiones.csv          días quitados y por qué (decisiones de la T1)
   pl_candidatos_revision.csv  días sospechosos que NO se quitan; quedan para que Juan decida
+  pl_verificacion_rellenos.csv lluvia de las demás estaciones en los días rellenados con 0 (prueba de D-PL1)
 
 Pasos
 1. Días que DHIME no publica. DHIME omite muchos días (Encino, Pueblo Viejo, Valle de San José y Charalá traen
    apenas 62-78 % de los días y casi ningún 0). En ningún mes la suma de los días publicados supera el total
-   mensual de DHIME, y en la mayoría de los meses incompletos lo iguala. Regla (propuesta, D-PL1): si la suma
+   mensual de DHIME, y en la mayoría de los meses incompletos lo iguala. Regla (D-PL1, aprobada por Juan el 2026-12-04): si la suma
    de los días publicados de un mes iguala el total mensual (diferencia <= 1 mm), los días que faltan valen 0
-   mm; si no, siguen sin dato, porque en ellos llovió algo que no se sabe repartir.
+   mm; si no, siguen sin dato, porque en ellos llovió algo que no se sabe repartir. Además (Juan, 2026-12-04),
+   un día solo se rellena si la mediana de lo publicado por las demás estaciones ese día es < 1 mm (con al
+   menos 3 con dato); si no, queda sin dato aunque el mes cierre.
 2. Exclusiones: las de la T1 (07_pluviometros_dhime.py, 2026-09-28: Encino 2016-2018 y siete meses en 0 mm) y
    Pueblo Viejo (24020230) completo, decidido por Juan el 2026-12-04. Se quitan los días de esos meses.
 3. Señales que NO se corrigen (D-PL2, pendiente): días >= 80 mm cuando la mediana de las demás estaciones es
@@ -36,6 +39,9 @@ OUT = RAIZ / "resultados/pluviometros"
 DIAS = pd.date_range("1998-01-01", "2022-12-31", freq="D")
 
 TOLERANCIA_CIERRE_MM = 1.0     # paso 1
+VECINOS_CASI_NULOS_MM = 1.0
+VECINOS_MINIMOS_RELLENO = 3
+PUEBLO_VIEJO = 24020230
 EXTREMO_MM = 80.0              # paso 3
 VECINOS_SECOS_MM = 5.0
 VECINOS_MINIMOS = 4
@@ -86,7 +92,18 @@ cierra = (suma - mensual.reindex(index=suma.index, columns=suma.columns)).abs() 
 assert not ((suma - mensual.reindex(index=suma.index, columns=suma.columns)) > TOLERANCIA_CIERRE_MM).any().any(), \
     "algún mes suma más en días que en el total mensual: revisar antes de rellenar con 0"
 cierra_dia = cierra.reindex(mes).set_axis(p.index)
-rellenar = p.isna() & cierra_dia
+# Condición de Juan (2026-12-04): TODOS los días rellenados deben tener lluvia casi nula en las demás
+# estaciones ese mismo día: mediana de los valores publicados por las otras < VECINOS_CASI_NULOS_MM, con al
+# menos VECINOS_MINIMOS_RELLENO estaciones con dato. Si no se cumple, el día queda sin dato.
+excluido = pd.DataFrame(False, index=p.index, columns=p.columns)
+for c, desde, hasta, _ in EXCLUSIONES_T1:
+    excluido.loc[(p.index >= pd.Period(desde).start_time) & (p.index <= pd.Period(hasta).end_time), c] = True
+p_vecinas = p.mask(excluido)   # las vecinas solo cuentan con lo publicado y no excluido
+secos_vecinos = pd.DataFrame(False, index=p.index, columns=p.columns)
+for c in p.columns:
+    otros = p_vecinas.drop(columns=[c, PUEBLO_VIEJO], errors="ignore")   # D-PL3: Pueblo Viejo no cuenta como vecina
+    secos_vecinos[c] = (otros.median(axis=1) < VECINOS_CASI_NULOS_MM) & (otros.notna().sum(axis=1) >= VECINOS_MINIMOS_RELLENO)
+rellenar = p.isna() & cierra_dia & secos_vecinos
 p = p.mask(rellenar, 0.0)
 origen = origen.mask(rellenar, "cero_por_cierre_mensual")
 cob["dias_tras_cierre"] = p.notna().sum()
@@ -130,8 +147,28 @@ completos = p.notna().groupby(mes).all()
 dif = (suma2 - mensual.reindex(index=suma2.index, columns=suma2.columns)).where(completos)
 malos = int((dif.abs() > TOLERANCIA_CIERRE_MM).sum().sum())
 
+# ---- verificación de D-PL1: los días rellenados con 0, ¿qué midieron las demás estaciones ese día?
+# Se compara con la mediana de los valores PUBLICADOS por las otras estaciones (al menos 3 con dato).
+publicado = p.where(origen == "dhime").drop(columns=PUEBLO_VIEJO)
+verif = []
+for c in publicado.columns:
+    vecinos = publicado.drop(columns=c)
+    med = vecinos.median(axis=1).where(vecinos.notna().sum(axis=1) >= 3)
+    for clase, sel in [("rellenado_0", origen[c] == "cero_por_cierre_mensual"),
+                       ("publicado_0", (origen[c] == "dhime") & (p[c] == 0)),
+                       ("publicado_lluvia", (origen[c] == "dhime") & (p[c] > 0))]:
+        x = med[sel].dropna()
+        if len(x):
+            verif.append({"codigo": c, "nombre": nombres[c], "clase": clase, "dias": len(x),
+                          "vecinos_menos_1mm_pct": round((x < 1).mean() * 100, 1),
+                          "vecinos_menos_5mm_pct": round((x < 5).mean() * 100, 1),
+                          "mediana_vecinos_media_mm": round(x.mean(), 2)})
+verif = pd.DataFrame(verif)
+assert (verif.loc[verif.clase == "rellenado_0", "vecinos_menos_1mm_pct"] == 100).all(), "hay rellenos con vecinas mojadas"
+
 # ---- salida
 OUT.mkdir(parents=True, exist_ok=True)
+verif.to_csv(OUT / "pl_verificacion_rellenos.csv", index=False)
 larga = (p.stack(future_stack=True).rename("p_mm").reset_index()
          .rename(columns={"level_0": "fecha", "CodigoEstacion": "codigo"}))
 larga["nombre"] = larga.codigo.map(nombres)
