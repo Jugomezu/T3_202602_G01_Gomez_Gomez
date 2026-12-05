@@ -6,9 +6,11 @@
 
 En 1998-2022 el caudal de la estacion San Gil (24027010) se puede tratar como **regimen natural**. No hay
 embalses ni trasvases en la cuenca, la unica central hidroelectrica (La Cascada, ESSA) capta **aguas abajo** de la
-estacion y las captaciones de agua dentro de la cuenca suman unos **0.26 m3/s**, el **0.3 %** del caudal medio
-(87.9 m3/s), unos **4 mm/ano** frente a 1322 mm/ano de escorrentia. Ese error es mucho menor que la incertidumbre
-de la lluvia (IMERG 2195 vs pluviometros 2469 mm/ano). No hace falta corregir la serie.
+estacion y, segun el Estudio Nacional del Agua 2022 (IDEAM), la demanda de agua de toda la subzona del Fonce es
+de **1.4 m3/s** (19 mm/ano), de la que solo **0.6 m3/s** (8 mm/ano, huella hidrica azul) no vuelve al rio.
+Llevado al area de la estacion, eso es **0.6-1.4 % del caudal medio** (87.9 m3/s) y **1.8-4.4 % de Q95**. Es mucho
+menor que la incertidumbre de la lluvia (IMERG 2195 vs pluviometros 2469 mm/ano, ~12 %). No hace falta corregir la
+serie.
 
 ## Referencias de la estacion
 
@@ -23,7 +25,8 @@ de la lluvia (IMERG 2195 vs pluviometros 2469 mm/ano). No hace falta corregir la
 | Obra o uso | Ubicacion frente a la estacion | Caudal o volumen | Anos | Efecto en Q de 24027010 | Fuente |
 |---|---|---|---|---|---|
 | Central La Cascada (ESSA), filo de agua, 3.2 MW | Zona urbana de San Gil, margen izquierda del Fonce; bocatoma a 1050 msnm, 63 m **por debajo** de la estacion (1113 msnm): aguas abajo | Turbina 12-16 m3/s; canal de 740 m; sin embalse | 1939, 1956, 1960 (en operacion) | Ninguno: capta y devuelve aguas abajo de la estacion. Aun si estuviera aguas arriba, devuelve el agua en ~1 km y sin almacenamiento | [1], [2] |
-| Captaciones de acueductos, riego y otros usos dentro de la cuenca (Pienta, Taquiza, Guaure, Mogoticos, Fonce Alto, Fonce Bajo) | Repartidas en la cuenca | Demanda 0.26 m3/s (514.2 l/s del Fonce total menos 252.95 l/s de la microcuenca Curiti, que esta fuera de la cuenca de la estacion) | Diagnostico CAS 2025 | -0.3 % de la media, -0.9 % de Q95, ~4 mm/ano. Cota superior: buena parte vuelve al rio como vertimiento dentro de la cuenca | [3] |
+| Usos del agua en la subzona hidrografica 2402 Rio Fonce (2403 km2; incluye Curiti y el tramo hasta el Suarez, fuera de nuestra cuenca) | Repartidos | Demanda 45.4 millones m3/ano = 1.44 m3/s; huella hidrica azul (agua consumida que no vuelve) 18.7 millones m3/ano = 0.59 m3/s. Escalado al area de la estacion (2098.85/2403): 1.26 y 0.52 m3/s | ENA 2022 | Consumo neto: -0.6 % de la media, -1.8 % de Q95. Demanda bruta (cota superior, si nada volviera): -1.4 % y -4.4 %. IUA del ENA: 2.7 % ano medio y 7.6 % ano seco, categoria "baja" | [9] |
+| Mismo dato segun la CAS (contraste) | Por microcuenca | Demanda 0.26 m3/s sin Curiti (514.2 - 252.95 l/s) | Diagnostico CAS 2025 (diapositivas) | 0.3 % de la media; da un tercio de lo que da el ENA, se usa solo como contraste | [3] |
 | Acueducto de San Gil (Acuasan) | Fuentes: R. Fonce + Q. Cuchicuta (CAS) o Q. Curiti y Cuchicute (prensa 2026). Casco urbano fuera del poligono | 120-140 l/s en total | Actual | Cota superior 0.14 m3/s (0.16 % de la media) si toda saliera del Fonce aguas arriba; no se pudo ubicar la bocatoma sobre el Fonce | [3], [4] |
 | Riego de Pinchote con sobrantes de La Cascada | Aguas abajo (Pinchote, fuera de la cuenca) | 60-90 l/s | Acuerdo de 1997 | Ninguno | [5] |
 | Embalses | No hay. La unica represa citada (El Comun) abastece a Barichara y Villanueva, fuera de la cuenca | - | - | Ninguno | [3], [4] |
@@ -53,15 +56,16 @@ de hacerlo es torcer los parametros:
 
 En los tres casos el NSE o KGE puede salir bien, pero los parametros ya no describen el suelo ni el acuifero: estan
 compensando una obra. Por eso la rubrica pide documentar las obras y su efecto **antes** de interpretar los
-parametros calibrados. En el Fonce ese efecto es de 0.3 % del caudal medio y cerca de 1 % del caudal bajo, asi
+parametros calibrados. En el Fonce ese efecto es de 0.6-1.4 % del caudal medio y 2-4 % del caudal bajo, asi
 que los parametros se pueden leer en terminos fisicos; las desviaciones que aparezcan hay que buscarlas en la
 lluvia (que tiene ~12 % de incertidumbre) y en la estructura del modelo, no en regulacion.
 
 ## Lo que no se pudo verificar
 
 - El registro de concesiones de la CAS (SIRH) y el registro de proyectos de generacion de la UPME no se pudieron
-  consultar desde este entorno. La cifra de demanda es la del diagnostico de la CAS de 2025, no la suma de
-  concesiones otorgadas.
+  consultar desde este entorno. La demanda es la estimada por el ENA 2022 para toda la subzona (no la suma de
+  concesiones otorgadas); el escalado por area supone que el uso se reparte parejo, y el casco de San Gil y
+  Curiti, que concentran demanda, quedan fuera de nuestra cuenca, asi que la cifra escalada es conservadora.
 - La altitud del catalogo IDEAM es nominal; la posicion de La Cascada aguas abajo se apoya en la diferencia de
   63 m de cota y en que la central esta en la zona urbana, que queda fuera del poligono de la cuenca.
 - No se encontro la ubicacion exacta de la bocatoma de Acuasan sobre el Fonce; se uso el caudal total del
@@ -87,3 +91,7 @@ lluvia (que tiene ~12 % de incertidumbre) y en la estructura del modelo, no en r
    https://www.vanguardia.com/santander/guanenta/las-preocupaciones-del-rio-fonce-una-de-las-joyas-de-san-gil-santander-FA5310227
 8. IDEAM. Catalogo Nacional de Estaciones (datos abiertos), estacion 0024027010.
    https://www.datos.gov.co/resource/hp9r-jxuu.json?codigo=0024027010
+9. IDEAM (2023). *Estudio Nacional del Agua 2022*, Anexo 1 (oferta, demanda y huella hidrica por subzona) y
+   Anexo 2 (indicadores hidricos), fila 2402 Rio Fonce.
+   https://www.ideam.gov.co/sites/default/files/prensa/boletines/2024-08-23/anexo_1_oferta_demanda_calidad_zonas_inundables_v2.pdf
+   y https://www.ideam.gov.co/sites/default/files/prensa/boletines/2024-08-23/anexo_2_indicadores_hidricos.pdf
