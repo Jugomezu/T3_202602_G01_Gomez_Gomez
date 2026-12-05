@@ -36,6 +36,7 @@ python codigo/01_pluviometros_diarios.py                                     # d
 python codigo/03_imerg_diaria.py                                             # valida la IMERG diaria
 python codigo/04_forzantes_cuenca.py                                         # P, ETp y q de la cuenca (mm/dia)
 python codigo/05_traza_m1_excel.py                                          # traza a mano de M1 (auditoria/)
+python codigo/07_corrida_m1_prueba.py                                        # M1 con forzantes reales, parametros de prueba
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
