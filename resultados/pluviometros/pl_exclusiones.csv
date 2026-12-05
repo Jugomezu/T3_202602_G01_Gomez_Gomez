@@ -1,0 +1,10 @@
+codigo,nombre,desde,hasta,dias_quitados,razon
+24020040,ENCINO,2016-01,2018-12,792,"totales 2016-2018 muy por encima del resto de su serie, sin respaldo en IMERG ni en el caudal (T1, 2026-09-28)"
+24020230,PUEBLO VIEJO,1998-01,2004-11,1619,"salto de nivel detectado con Pettitt (T1, 2026-09-28)"
+24020220,PAVAS LAS,2000-08,2000-08,31,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"
+24020220,PAVAS LAS,2009-07,2009-07,31,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"
+24020220,PAVAS LAS,2013-07,2013-07,31,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"
+24020220,PAVAS LAS,2018-05,2018-05,31,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"
+24020220,PAVAS LAS,2019-07,2019-07,31,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"
+24020080,VALLE DE SAN JOSE,2017-12,2017-12,31,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"
+24020080,VALLE DE SAN JOSE,2021-12,2021-12,2,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"

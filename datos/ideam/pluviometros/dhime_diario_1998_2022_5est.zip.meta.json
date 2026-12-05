@@ -1,0 +1,21 @@
+{
+  "archivo": "ideam/pluviometros/dhime_diario_1998_2022_5est.zip",
+  "origen": "IDEAM, DHIME (portal atencionciudadano.ideam.gov.co), descarga manual en CSV",
+  "variable": "PRECIPITACION",
+  "parametro": "Dia pluviometrico (convencional), etiqueta PTPM_CON, mm",
+  "estaciones": [
+    "24020040 ENCINO",
+    "24020120 COROMORO",
+    "24020220 PAVAS LAS",
+    "24020230 PUEBLO VIEJO",
+    "24025050 CHARALA"
+  ],
+  "periodo_pedido": "1998-01-01 a 2022-12-31",
+  "nota_dia": "el dia pluviometrico cierra a las 07:00 hora local (InicioData del catalogo DHIME a las 07:00)",
+  "nota_faltantes": "DHIME omite muchos dias; ver codigo/01_pluviometros_diarios.py",
+  "uso_en_t3": "precipitacion diaria de pluviometros (PL) para P media = (IMERG + PL)/2",
+  "fecha_descarga": "2026-12-04",
+  "tamano_bytes": 161614,
+  "sha256": "dccaafef1dac49055ff55ebf71debcf7dd68d04bd62d2059cb66e06ff824af2f",
+  "descargado_por": "Claude con Claude in Chrome en el navegador de Juan"
+}
