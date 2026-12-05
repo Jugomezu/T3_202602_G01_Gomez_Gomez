@@ -2,7 +2,7 @@
 
 La hoja recalcula cada dia con formulas de Excel (columnas B-G) y pone al lado lo que da simular_m1 (H-J) y la
 diferencia (K). Sirve para revisar las ecuaciones sin leer el codigo.
-Salida: auditoria/traza_m1_tormenta.xlsx        Uso: python codigo/03_traza_m1_excel.py
+Salida: auditoria/traza_m1_tormenta.xlsx        Uso: python codigo/05_traza_m1_excel.py
 """
 from pathlib import Path
 
