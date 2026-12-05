@@ -91,7 +91,7 @@ lluvia (que tiene ~12 % de incertidumbre) y en la estructura del modelo, no en r
    https://www.vanguardia.com/santander/guanenta/las-preocupaciones-del-rio-fonce-una-de-las-joyas-de-san-gil-santander-FA5310227
 8. IDEAM. Catalogo Nacional de Estaciones (datos abiertos), estacion 0024027010.
    https://www.datos.gov.co/resource/hp9r-jxuu.json?codigo=0024027010
-9. IDEAM (2023). *Estudio Nacional del Agua 2022*, Anexo 1 (oferta, demanda y huella hidrica por subzona) y
+9. IDEAM. *Estudio Nacional del Agua 2022* (anexos publicados el 2024-08-23), Anexo 1 (oferta, demanda y huella hidrica por subzona) y
    Anexo 2 (indicadores hidricos), fila 2402 Rio Fonce.
    https://www.ideam.gov.co/sites/default/files/prensa/boletines/2024-08-23/anexo_1_oferta_demanda_calidad_zonas_inundables_v2.pdf
    y https://www.ideam.gov.co/sites/default/files/prensa/boletines/2024-08-23/anexo_2_indicadores_hidricos.pdf
