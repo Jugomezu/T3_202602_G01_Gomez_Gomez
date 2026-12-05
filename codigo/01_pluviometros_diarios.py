@@ -17,8 +17,8 @@ Pasos
    mensual de DHIME, y en la mayoría de los meses incompletos lo iguala. Regla (propuesta, D-PL1): si la suma
    de los días publicados de un mes iguala el total mensual (diferencia <= 1 mm), los días que faltan valen 0
    mm; si no, siguen sin dato, porque en ellos llovió algo que no se sabe repartir.
-2. Exclusiones ya decididas en la T1 (07_pluviometros_dhime.py, 2026-09-28): Encino 2016-2018, Pueblo Viejo
-   1998-01 a 2004-11 y siete meses en 0 mm. Se quitan los días de esos meses.
+2. Exclusiones: las de la T1 (07_pluviometros_dhime.py, 2026-09-28: Encino 2016-2018 y siete meses en 0 mm) y
+   Pueblo Viejo (24020230) completo, decidido por Juan el 2026-12-04. Se quitan los días de esos meses.
 3. Señales que NO se corrigen (D-PL2, pendiente): días >= 80 mm cuando la mediana de las demás estaciones es
    < 5 mm, y rachas de 3 o más días con el mismo valor distinto de 0.
 
@@ -45,7 +45,8 @@ RACHA_DIAS = 3
 EXCLUSIONES_T1 = [
     (24020040, "2016-01", "2018-12", "totales 2016-2018 muy por encima del resto de su serie, sin respaldo en "
                                      "IMERG ni en el caudal (T1, 2026-09-28)"),
-    (24020230, "1998-01", "2004-11", "salto de nivel detectado con Pettitt (T1, 2026-09-28)"),
+    (24020230, "1998-01", "2022-12", "Pueblo Viejo fuera de la T3 completa (decide Juan, 2026-12-04): salto de "
+                                     "nivel hasta 2004-11 (Pettitt, T1) y 56 % de dias utiles despues de depurar"),
     *[(c, m, m, "mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)") for c, m in [
         (24020220, "2000-08"), (24020220, "2009-07"), (24020220, "2013-07"), (24020220, "2018-05"),
         (24020220, "2019-07"), (24020080, "2017-12"), (24020080, "2021-12")]],
@@ -138,6 +139,7 @@ larga["origen"] = origen.stack(future_stack=True).to_numpy()
 larga["nivel_aprobacion"] = nivel.stack(future_stack=True).to_numpy()
 larga.loc[larga.origen != "dhime", "nivel_aprobacion"] = None
 larga = larga[["fecha", "codigo", "nombre", "p_mm", "origen", "nivel_aprobacion"]].sort_values(["codigo", "fecha"])
+larga = larga[larga.codigo != 24020230]   # D-PL3: Pueblo Viejo no entra a la serie de la T3
 larga.to_csv(OUT / "pl_diaria_depurada.csv", index=False, date_format="%Y-%m-%d")
 cob.rename_axis("codigo").reset_index().to_csv(OUT / "pl_cobertura.csv", index=False)
 pd.DataFrame(filas_excl).to_csv(OUT / "pl_exclusiones.csv", index=False)

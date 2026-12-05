@@ -1,6 +1,6 @@
 codigo,nombre,desde,hasta,dias_quitados,razon
 24020040,ENCINO,2016-01,2018-12,792,"totales 2016-2018 muy por encima del resto de su serie, sin respaldo en IMERG ni en el caudal (T1, 2026-09-28)"
-24020230,PUEBLO VIEJO,1998-01,2004-11,1619,"salto de nivel detectado con Pettitt (T1, 2026-09-28)"
+24020230,PUEBLO VIEJO,1998-01,2022-12,6723,"Pueblo Viejo fuera de la T3 completa (decide Juan, 2026-12-04): salto de nivel hasta 2004-11 (Pettitt, T1) y 56 % de dias utiles despues de depurar"
 24020220,PAVAS LAS,2000-08,2000-08,31,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"
 24020220,PAVAS LAS,2009-07,2009-07,31,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"
 24020220,PAVAS LAS,2013-07,2013-07,31,"mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)"
