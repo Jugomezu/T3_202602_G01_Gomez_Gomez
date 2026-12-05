@@ -32,6 +32,8 @@ tanques para la cuenca del rio Fonce hasta San Gil (CAMELS-COL 24027010, 2 098.8
 pip install -r requirements.txt
 python codigo/00_copiar_insumos.py --origen RUTA/hidrologia-cuenca-fonce   # solo documenta; datos/ ya trae las copias
 python codigo/01_pluviometros_diarios.py                                     # depura la lluvia diaria de DHIME
+python codigo/03_traza_m1_excel.py                                          # traza a mano de M1 (auditoria/)
+pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
