@@ -9,6 +9,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 *.zip
+!datos/**/*.zip
 informe/latex/*.aux
 informe/latex/*.log
 informe/latex/*.out
