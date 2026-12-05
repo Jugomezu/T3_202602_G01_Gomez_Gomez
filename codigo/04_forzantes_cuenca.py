@@ -2,7 +2,7 @@
 
 Salida: resultados/forzantes/forzantes_cuenca_diaria.csv
   fecha, P_imerg, P_pl, P (= (IMERG + PL)/2, D3), P_chirps (solo contraste), ETp (PM FAO-56, Voronoi), q_obs   [mm/dia]
-P_pl y P quedan vacias hasta que se decida el metodo areal de los pluviometros (D-M1a).
+P_pl: Thiessen diario de 6 estaciones (D-M1a, D-M1b: sin Encino ni Pueblo Viejo).
 Uso: python codigo/04_forzantes_cuenca.py
 """
 import pandas as pd
