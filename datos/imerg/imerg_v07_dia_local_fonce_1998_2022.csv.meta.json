@@ -1,0 +1,25 @@
+{
+  "archivo": "imerg/imerg_v07_dia_local_fonce_1998_2022.csv",
+  "origen": "Google Earth Engine, coleccion NASA/GPM_L3/IMERG_V07 (IMERG Final V07, 30 min), exportado a Drive con codigo/02_imerg_dia_local_gee.js",
+  "proceso": "suma de las 48 imagenes de 30 min de cada dia local UTC-5 ([D 05:00 UTC, D+1 05:00 UTC)) x 0.5 h; media ponderada por fraccion de pixel en cada (sub)cuenca, escala nativa 11 132 m",
+  "cuencas": [
+    24027010,
+    24027070,
+    24027030,
+    24027050,
+    24027040,
+    24027060
+  ],
+  "periodo": "1998-01-01 a 2022-12-31",
+  "columnas": {
+    "fecha": "dia local",
+    "gauge_id": "cuenca CAMELS-COL",
+    "p_imerg_mm": "mm/dia",
+    "n_imagenes": "imagenes de 30 min sumadas (48 todos los dias)"
+  },
+  "uso_en_t3": "lluvia de cuenca diaria satelital para P media = (IMERG + PL)/2 (D3)",
+  "fecha_descarga": "2026-12-05",
+  "tamano_bytes": 2254398,
+  "sha256": "750952475cd3829ebd8edd995140bf7fd1c485a1b79a577af575d767a82cd5d7",
+  "descargado_por": "Claude con Claude in Chrome en el Earth Engine de Juan (proyecto cacharreogee)"
+}
