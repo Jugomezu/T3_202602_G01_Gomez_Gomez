@@ -9,7 +9,8 @@ Salida (resultados/pluviometros/)
   pl_diaria_depurada.csv      fecha, codigo, nombre, p_mm, origen, nivel_aprobacion. p_mm vacío = sin dato.
   pl_cobertura.csv            días con dato por estación, antes y después de cada paso
   pl_exclusiones.csv          días quitados y por qué (decisiones de la T1)
-  pl_candidatos_revision.csv  días sospechosos que NO se quitan; quedan para que Juan decida
+  pl_candidatos_revision.csv  días sospechosos y qué se hizo con cada uno (D-PL2)
+  pl_rachas_reemplazadas.csv  días de rachas: valor antes y después
   pl_verificacion_rellenos.csv lluvia de las demás estaciones en los días rellenados con 0 (prueba de D-PL1)
 
 Pasos
@@ -22,8 +23,8 @@ Pasos
    menos 3 con dato); si no, queda sin dato aunque el mes cierre.
 2. Exclusiones: las de la T1 (07_pluviometros_dhime.py, 2026-09-28: Encino 2016-2018 y siete meses en 0 mm) y
    Pueblo Viejo (24020230) completo, decidido por Juan el 2026-12-04. Se quitan los días de esos meses.
-3. Señales que NO se corrigen (D-PL2, pendiente): días >= 80 mm cuando la mediana de las demás estaciones es
-   < 5 mm, y rachas de 3 o más días con el mismo valor distinto de 0.
+3. D-PL2 (Juan, 2026-12-04). Días >= 80 mm con la mediana de las demás estaciones < 5 mm: se señalan y se
+   dejan. Rachas de 3 o más días con el mismo valor distinto de 0: cada día toma el promedio diario del mes.
 
 Uso:  python codigo/01_pluviometros_diarios.py
 """
@@ -121,8 +122,10 @@ cob["dias_finales"] = p.notna().sum()
 cob["cobertura_final_pct"] = (cob.dias_finales / len(DIAS) * 100).round(1)
 cob.insert(0, "nombre", nombres)
 
-# ---- paso 3 (solo señala)
+# ---- paso 3: señala extremos aislados (se dejan, D-PL2) y rachas de valores repetidos (se reemplazan, D-PL2)
+publicado_antes = p.where(origen == "dhime")   # para verificar D-PL1 con lo publicado, antes de tocar rachas
 cand = []
+rachas_a_reemplazar = []
 for c in p.columns:
     otros = p.drop(columns=c)
     x = p[c]
@@ -136,7 +139,24 @@ for c in p.columns:
     for _, g in x[racha].groupby(grupo[racha]):
         cand.append({"codigo": c, "nombre": nombres[c], "desde": g.index[0].date(), "hasta": g.index[-1].date(),
                      "tipo": f"racha_{len(g)}_dias_igual", "valor_mm": g.iloc[0], "mediana_vecinos_mm": None})
+        rachas_a_reemplazar.append((c, g.index))
 cand = pd.DataFrame(cand).sort_values(["codigo", "desde"])
+cand["accion"] = cand.tipo.map(lambda t: "se deja" if t == "extremo_aislado" else "reemplazado por el promedio diario del mes")
+
+# D-PL2 (Juan, 2026-12-04): los aguaceros aislados se dejan; cada día de una racha de valores repetidos toma el
+# promedio diario de su mes en esa estación (total de los días con dato / número de días con dato, calculado con
+# la serie antes de reemplazar). El total del mes cambia; el cambio queda en pl_rachas_reemplazadas.csv.
+media_mes = p.groupby(mes).mean()
+filas_rachas = []
+for c, dias in rachas_a_reemplazar:
+    for t in dias:
+        nuevo = round(float(media_mes.loc[t.to_period("M"), c]), 2)
+        filas_rachas.append({"codigo": c, "nombre": nombres[c], "fecha": t.date(), "antes_mm": p.loc[t, c],
+                             "despues_mm": nuevo})
+        p.loc[t, c] = nuevo
+        origen.loc[t, c] = "promedio_mes_por_racha"
+filas_rachas = pd.DataFrame(filas_rachas)
+meses_racha = set(zip(filas_rachas.codigo, pd.to_datetime(filas_rachas.fecha).dt.to_period("M")))
 cob = cob.join(cand.groupby("codigo").tipo.apply(lambda t: (t == "extremo_aislado").sum()).rename("extremos_aislados"))
 cob = cob.join(cand.groupby("codigo").tipo.apply(lambda t: t.str.startswith("racha").sum()).rename("rachas"))
 cob[["extremos_aislados", "rachas"]] = cob[["extremos_aislados", "rachas"]].fillna(0).astype(int)
@@ -145,11 +165,13 @@ cob[["extremos_aislados", "rachas"]] = cob[["extremos_aislados", "rachas"]].fill
 suma2 = p.groupby(mes).sum(min_count=1)
 completos = p.notna().groupby(mes).all()
 dif = (suma2 - mensual.reindex(index=suma2.index, columns=suma2.columns)).where(completos)
+for c, m_ in meses_racha:   # esos meses cambian a propósito (D-PL2)
+    dif.loc[m_, c] = float("nan")
 malos = int((dif.abs() > TOLERANCIA_CIERRE_MM).sum().sum())
 
 # ---- verificación de D-PL1: los días rellenados con 0, ¿qué midieron las demás estaciones ese día?
 # Se compara con la mediana de los valores PUBLICADOS por las otras estaciones (al menos 3 con dato).
-publicado = p.where(origen == "dhime").drop(columns=PUEBLO_VIEJO)
+publicado = publicado_antes.drop(columns=PUEBLO_VIEJO)
 verif = []
 for c in publicado.columns:
     vecinos = publicado.drop(columns=c)
@@ -169,6 +191,7 @@ assert (verif.loc[verif.clase == "rellenado_0", "vecinos_menos_1mm_pct"] == 100)
 # ---- salida
 OUT.mkdir(parents=True, exist_ok=True)
 verif.to_csv(OUT / "pl_verificacion_rellenos.csv", index=False)
+filas_rachas.to_csv(OUT / "pl_rachas_reemplazadas.csv", index=False)
 larga = (p.stack(future_stack=True).rename("p_mm").reset_index()
          .rename(columns={"level_0": "fecha", "CodigoEstacion": "codigo"}))
 larga["nombre"] = larga.codigo.map(nombres)
@@ -185,4 +208,4 @@ cand.to_csv(OUT / "pl_candidatos_revision.csv", index=False)
 print(cob.to_string())
 assert malos == 0
 print(f"\nMeses completos que no cierran con el total mensual de la T1: {malos}")
-print(f"Candidatos a revisión (no se quitan): {len(cand)}")
+print(f"Candidatos a revisión: {len(cand)} ({len(filas_rachas)} días de rachas reemplazados)")
