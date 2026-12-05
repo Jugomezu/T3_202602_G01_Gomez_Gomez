@@ -2,7 +2,7 @@
 
 Cada fila es una variable y cada dia una columna: la columna C (dia 1) y D (dia 2) recalculan con formulas de Excel,
 E y F traen lo que da simular_m2 y G la mayor diferencia. Abajo, el residuo de masa de cada tanque.
-Salida: auditoria/traza_m2_dos_dias.xlsx        Uso: python codigo/04_traza_m2_excel.py
+Salida: auditoria/traza_m2_dos_dias.xlsx        Uso: python codigo/06_traza_m2_excel.py
 """
 from pathlib import Path
 
