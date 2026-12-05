@@ -1,0 +1,16 @@
+{
+  "archivo": "ideam/pluviometros/catalogo_pl_t3.csv",
+  "origen": "Jugomezu/hidrologia-cuenca-fonce:Analisis_De_Cuenca/out/pluviometros_fonce_catalogo.csv (catalogo DHIME/CNE del IDEAM usado en la T1)",
+  "commit_origen": "3c09e760ead8fb0fe259ce64c74c077af94bf88f",
+  "cambios": "se quita el codigo del nombre, se agregan usada_t3 (Pueblo Viejo fuera, D-PL3) y nota; se omiten las columnas de cobertura mensual de la T1",
+  "columnas": {
+    "latitud": "grados, WGS84",
+    "longitud": "grados, WGS84",
+    "altitud": "m s. n. m."
+  },
+  "uso_en_t3": "coordenadas de los pluviometros para la PL de cuenca diaria (Thiessen)",
+  "fecha_copia": "2026-12-05",
+  "tamano_bytes": 709,
+  "sha256": "90d4f5496bf376892d84f9980433f9272b4d6af8c166c68ba1530bb78a22f64e",
+  "escrito_por": "Claude, a mano desde el catalogo de la T1"
+}
