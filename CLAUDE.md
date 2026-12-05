@@ -18,6 +18,17 @@ Tres subagentes en `.claude/agents/`:
 - Cada encargo lleva rama, scripts, que cuenta como terminado y las decisiones ya tomadas.
 - Flujo tipico: decidir metodo (Opus) -> programar y correr (Sonnet) -> verificar salidas (Haiku) -> interpretar (Opus).
 
+## Estilo de codigo: que Juan lo pueda leer y defender
+
+- Una ecuacion por linea, con su referencia en un comentario (por ejemplo `# ec. 4.2, humedad del suelo HBV`).
+- Unidades en los nombres: `q_mm_dia`, `area_km2`, `k_dias`; nunca `q`, `a`, `k` sueltos.
+- Pasos intermedios con nombre en vez de cadenas largas, para poder imprimir o revisar cualquier valor.
+- Ciclos simples (`for t in range(n_dias)`) para el paso de tiempo de los tanques, como se escriben las ecuaciones.
+- Comentarios que explican la hidrologia (por que existe el paso), no lo que hace Python.
+- Nada de trucos sin explicar: si una llamada de libreria hace algo no obvio (`differential_evolution`,
+  `groupby().transform`), un comentario dice en palabras simples que hace.
+- Funciones cortas que corresponden a partes del modelo (`paso_suelo`, `paso_respuesta`, `cascada_nash`).
+
 ## Reglas del enunciado que todo agente cumple
 
 - **Hipotesis (3B.1):** las escribe el equipo en `hipotesis/` con commit ANTES del experimento. Claude no las
