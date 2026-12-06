@@ -31,7 +31,8 @@ RAIZ_ENTREGA = Path(__file__).resolve().parents[1]
 PATRON_ZIP = re.compile(r"^T3_202602_G[0-9]{2}(_[A-Z][A-Za-z]+){1,3}\.zip$")
 SUBCARPETAS_OBLIGATORIAS = [".git", "codigo", "datos", "parametros", "hipotesis", "auditoria", "ia",
                             "resultados", "figuras", "informe"]
-OTROS_PERMITIDOS = {".gitignore", ".gitattributes"}
+# CLAUDE.md y .claude/ van en el ZIP como transparencia del uso de IA (decision D-IA1).
+OTROS_PERMITIDOS = {".gitignore", ".gitattributes", "CLAUDE.md", ".claude"}
 EXTENSIONES_CODIGO = {".py", ".ipynb", ".r", ".R", ".m", ".sh", ".bat", ".txt", ".yml", ".yaml", ".md", ".json"}
 
 # Rutas absolutas: unidad de Windows (C:\ o C:/) o carpetas personales de Linux/macOS.

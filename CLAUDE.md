@@ -41,5 +41,5 @@ Tres subagentes en `.claude/agents/`:
   decide Juan: se le presentan opciones con su consecuencia y una recomendacion.
 - **Entrega:** sin rutas absolutas en `codigo/`, nombres ASCII sin espacios, sin credenciales; cada archivo de
   `datos/` con su `.meta.json` (origen, fecha, SHA-256). Semillas de calibracion listadas en `README.md`.
-  `CLAUDE.md` y `.claude/` no van en el ZIP (`verificar_entrega.py` los marca, igual que `temp/`).
+  `CLAUDE.md` y `.claude/` si van en el ZIP como transparencia del uso de IA (D-IA1); `temp/` no va.
 - Dia local (UTC-5). Texto del proyecto y mensajes de commit en espanol.
