@@ -42,6 +42,8 @@ python codigo/08_corrida_m2_prueba.py                                        # M
 python codigo/09_nash_prueba.py                                              # cascada de Nash sobre qr de M2 (n, k de prueba)
 python codigo/10_calibrar_m1.py --sintetico                                # prueba: la calibracion recupera parametros conocidos
 python codigo/10_calibrar_m1.py                                            # calibracion V1 de M1 (exige hipotesis/H01_M1_V1.md con commit)
+python codigo/13_calibrar_m2.py V1 --sintetico                             # prueba: M2 ajusta un caudal fabricado
+python codigo/13_calibrar_m2.py V1   # y V2, V3, V4, KGE                     # calibraciones de M2 (exigen hipotesis/H10-H14 con commit)
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
@@ -53,6 +55,7 @@ _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
 | Script | Semilla | Uso |
 |---|---|---|
 | `codigo/10_calibrar_m1.py` | 20261205 | evolucion diferencial de M1 (V1) |
+| `codigo/13_calibrar_m2.py` | 20261206 | evolucion diferencial de M2 (V1, V2, V3, V4, KGE) |
 
 ## Fuentes de datos
 | Dato | Origen |
