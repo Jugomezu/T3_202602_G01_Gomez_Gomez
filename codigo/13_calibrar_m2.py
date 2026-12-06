@@ -10,7 +10,8 @@
 mismos estados iniciales (SM0 = FC/2, U0 = L0 = 0); las metricas se calculan solo en el bloque y en dias con Q.
 El bloque de validacion nunca entra a la funcion objetivo. Rangos: parametros/rangos_M2.csv (k2 < k1 se exige
 con una penalizacion: si k2 >= k1 el juego se descarta con objetivo 10, sin simular).
-Anos humedos y secos (V3, V4): ver PARTICION_HUMEDO_SECO abajo (decision D-M2a).
+Anos humedos y secos (V3, V4): terciles de P anual, como pide el enunciado (5.1). Los experimentos de 5.1 son
+diagnosticos, no un conjunto de prueba ciego nuevo.
 
 Optimizador: differential_evolution (scipy), igual que M1, con semilla fija.
 
@@ -45,7 +46,7 @@ HIPOTESIS = {"V1": "H10_M2_V1.md", "V2": "H11_M2_V2.md", "V3": "H12_M2_V3.md", "
 SALIDA = f.RAIZ / "resultados/m2"
 
 
-PARTICION_HUMEDO_SECO = "tercios"   # D-M2a, PENDIENTE de Juan: "tercios" (8 mas humedos vs 8 mas secos) o "mediana"
+PARTICION_HUMEDO_SECO = "tercios"   # lo fija el enunciado (5.1): terciles inferior y superior de P anual
 
 
 def anos_humedos_secos(P):
