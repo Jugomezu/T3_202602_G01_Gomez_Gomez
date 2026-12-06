@@ -38,12 +38,13 @@ def simular_m1(P, ETp, k, Sc, S0=0.0):
     if P.isna().any() or ETp.isna().any():
         raise ValueError("P o ETp tienen huecos: el modelo no rellena forzantes")
 
-    n = len(P)
-    S_ini, E, q, S_fin = np.empty(n), np.empty(n), np.empty(n), np.empty(n)
+    n_dias = len(P)
+    P_mm, ETp_mm = P.to_numpy(), ETp.to_numpy()   # arreglos simples: el ciclo corre ~10 veces mas rapido
+    S_ini, E, q, S_fin = np.empty(n_dias), np.empty(n_dias), np.empty(n_dias), np.empty(n_dias)
     S = S0
-    for t in range(n):
+    for t in range(n_dias):
         S_ini[t] = S
-        S, E[t], q[t] = paso_m1(S, P.iloc[t], ETp.iloc[t], k, Sc)
+        S, E[t], q[t] = paso_m1(S, float(P_mm[t]), float(ETp_mm[t]), k, Sc)
         S_fin[t] = S
 
     return pd.DataFrame({"S_ini": S_ini, "P": P.values, "ETp": ETp.values,

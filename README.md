@@ -40,6 +40,8 @@ python codigo/06_traza_m2_excel.py                                          # tr
 python codigo/07_corrida_m1_prueba.py                                        # M1 con forzantes reales, parametros de prueba
 python codigo/08_corrida_m2_prueba.py                                        # M2 con forzantes reales, parametros de prueba
 python codigo/09_nash_prueba.py                                              # cascada de Nash sobre qr de M2 (n, k de prueba)
+python codigo/10_calibrar_m1.py --sintetico                                # prueba: la calibracion recupera parametros conocidos
+python codigo/10_calibrar_m1.py                                            # calibracion V1 de M1 (exige hipotesis/H01_M1_V1.md con commit)
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
@@ -47,6 +49,10 @@ _Se completa a medida que se agregan scripts._
 
 ## Semillas
 _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
+
+| Script | Semilla | Uso |
+|---|---|---|
+| `codigo/10_calibrar_m1.py` | 20261205 | evolucion diferencial de M1 (V1) |
 
 ## Fuentes de datos
 | Dato | Origen |
