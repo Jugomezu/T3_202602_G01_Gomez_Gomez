@@ -44,7 +44,14 @@ cambio 1"
 (Chequeo de la hoja: q total 44.19 -> 47.56 mm (+3.37); E total 4.51 -> 2.43 (-2.08); S final 1.30 -> 0.02 (-1.28);
 2.08 + 1.28 = 3.36 mm, cierra con redondeo.)
 
-Cambio 2: _pendiente_
+Cambio 2 (Juan, 2026-12-07, 3:10 p. m., texto tal cual):
+"Con el cambio 2 (disminuir Sc) se puede ver que, como no cambia k, el pico de q es casi el mismo. También se ve que E
+aumenta mucho, esto se debe al término W/Sc en la E, que aumenta al disminuir la Sc y por lo tanto aumenta la E.
+
+Como aumenta la E también se ve una disminución en q, con casi 8mm menos en total. Y se almacena menos porque mucha del
+agua que se almacena originalmente se evapora en este caso"
+(Chequeo de la hoja: pico de q 9.8 -> 9.6 mm; q total 44.19 -> 36.10; E total 4.51 -> 13.48; S final 1.30 -> 0.42;
+con Sc = 20, E = ETp los dias 1 a 4.)
 
 Cambio 3: _pendiente_
 
