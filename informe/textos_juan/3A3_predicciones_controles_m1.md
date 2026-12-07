@@ -56,6 +56,9 @@ Prediccion vs resultado (Juan, 2026-12-07, 3:47 p. m., despues de la explicacion
 "Predije que con la disminución de Sc bajaría la E, esto porque leí Sc como un almacenamiento, pero realmente Sc es el
 umbral que se necesita para que se evapor todo el etp" ("aumento" cambiado a "disminución" a pedido de Juan, 3:50 p. m.)
 
-Cambio 3: _pendiente_
+Cambio 3 (Juan, 2026-12-07, 3:54 p. m., texto tal cual):
+"En este caso todas las prediccione estuvieron correctas, E aumentó bastante y q disminuyó. También S disminuyó"
+(Chequeo de la hoja: pico de q 9.8 -> 9.4 mm; q total 44.19 -> 37.38; E total 4.51 -> 11.93; S final 1.30 -> 0.70;
+E dia 1 = 3.0 mm, no 6: W/Sc = 0.5.)
 
 Cambio 4: _pendiente_
