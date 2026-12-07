@@ -21,3 +21,5 @@ más bien rápido, porque en nuestra cuenca de altas pendientes deberían darse 
 para mantener ese BFI-"
 
 PERC (Juan, 5:34 p. m., tal cual): "Perc Sería alto también, contribuyendo al bfi alto"
+
+2. Almacenamientos (Juan, 5:35 p. m., tal cual): "Despúes de un aguacero en epoca humeda el primer tanque en reaccionar sería U, y el que más tiempo guarda el agua sería SM"
