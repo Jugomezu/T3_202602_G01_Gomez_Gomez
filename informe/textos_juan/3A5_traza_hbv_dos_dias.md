@@ -22,4 +22,9 @@ Ecuaciones en el orden de `codigo/modelo_m2.py` (seccion 3.2 del enunciado).
 Contraste: `simular_m2` (rama de M2) y `auditoria/traza_m2_dos_dias.xlsx` dan los mismos 20 valores (diferencia 0 al
 redondeo mostrado).
 
-Balance de los dos dias: _pendiente (Juan)._
+Balance de los dos dias (cuenca completa): P - E - q = 30 - 6.05 - 5.4792 = 18.4708 mm;
+dSM + dU + dL = 16.45 + 0.12 + 1.9008 = 18.4708 mm. Cierra. Por tanque, U: (R + X) - (D + qr) = 7.5 - 7.38 = 0.12 = dU.
+Juan dijo primero que no cerraba (4:19 p. m.); Claude le explico que R, X y D son flujos internos y que los cambios van
+contra el estado inicial. Explicacion de Juan (4:24 p. m., texto tal cual):
+"El balance cierra porque la suma de las diferencias de los almacenamientos es igual a P-E-q, o sea, que lo que entra y
+no sale (P-E-q) es igual a lo que cambian los almacenamientos, y es porque este excedente se almacenó en los "tanques"
