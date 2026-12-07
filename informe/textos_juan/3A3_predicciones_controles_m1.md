@@ -52,6 +52,9 @@ Como aumenta la E también se ve una disminución en q, con casi 8mm menos en to
 agua que se almacena originalmente se evapora en este caso"
 (Chequeo de la hoja: pico de q 9.8 -> 9.6 mm; q total 44.19 -> 36.10; E total 4.51 -> 13.48; S final 1.30 -> 0.42;
 con Sc = 20, E = ETp los dias 1 a 4.)
+Prediccion vs resultado (Juan, 2026-12-07, 3:47 p. m., despues de la explicacion de Claude sobre el papel de Sc):
+"Predije que con el aumento de Sc bajaría la E, esto porque leí Sc como un almacenamiento, pero realmente Sc es el
+umbral que se necesita para que se evapor todo el etp"
 
 Cambio 3: _pendiente_
 
