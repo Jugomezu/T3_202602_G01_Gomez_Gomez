@@ -30,6 +30,11 @@ primer día haya aumentado como yo predije, esto se debe también a la disminuci
 Con este cambio lo que le sucede a la cuenca es que se vuelve más sensible a tormentas, reaccionando de manera más
 agresiva, pero almacena poco entonces cuando no hay tormenta es más bien seca."
 
+Pregunta de seguimiento (Claude): comparar q total y E total entre base y k = 0.4.
+Juan (2026-12-07, 3:02 p. m.): "La cuenca libera más casi la misma cantidad de agua (q total) en ambos casos, pero
+evapora casi la mitad (E total), esto se debe a que cuando hay poca agua, E=W, y por lo tanto evapora menos de lo que
+permitiría la ETp"
+
 Cambio 2: _pendiente_
 
 Cambio 3: _pendiente_
