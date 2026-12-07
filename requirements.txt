@@ -11,3 +11,4 @@ pyproj==3.8.0
 rasterio==1.5.2
 openpyxl==3.1.5        # hojas de verificacion a mano
 pytest==9.2.0          # pruebas fisicas de 3A.4
+requests==2.34.2       # descarga WCS de SoilGrids v2.0 (04_descargar_soilgrids.py)
