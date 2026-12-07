@@ -4,7 +4,7 @@ Dibuja los tres tanques (SM, U, L), los flujos que los conectan y, junto a cada 
 el parametro que lo controla. Los niveles de agua de los tanques son ilustrativos (no son resultados de ninguna
 corrida): no usa datos ni corre el modelo.
 Salidas: figuras/esquema_m2.pdf (informe), figuras/esquema_m2.png y figuras/esquema_m2.svg (documento de trabajo)
-Uso: python codigo/14_esquema_m2.py
+Uso: python codigo/16_esquema_m2.py
 """
 from pathlib import Path
 
