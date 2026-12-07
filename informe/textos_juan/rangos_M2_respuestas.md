@@ -6,3 +6,5 @@ FC (5:57 p. m.): "Nuestras coberturas van más o menos en el rango de 0.3m de ra
 tanto podemos poner de 30 a 600mm"
 
 beta (5:59 p. m., tras la explicacion de Claude de R/P = (SM/FC)^beta; mantiene 0.5-6): "Si, me parece que ese es el rango para esta cuenca, y creo que si pudieramos aislar partes de la cuenca veríamos valores en todo el rango"
+
+LP (6:18 p. m.): "Espero una ET casi siempre limitada por energía, por lo tanto seguramente sea más bien alto, de 0.3 a 1"
