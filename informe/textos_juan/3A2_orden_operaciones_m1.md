@@ -24,4 +24,5 @@ Verificacion de Juan (Sc = 100 mm, k = 0.2, ETp = 4 mm):
 | Seco (W = 50) | actual | 2 | 9.6 |
 | Seco (W = 50) | cambiado | 1.6 | 10 |
 
-c) _Pendiente (Juan pidio la explicacion antes de responder)._
+c) (Juan, 2026-12-07, 2:17 p. m., despues de pedir la explicacion) "Por definición en cada paso se resuelve el balance,
+por lo que no tiene sentidorevisar el balance en cada paso, porque por definición va a dar bien."
