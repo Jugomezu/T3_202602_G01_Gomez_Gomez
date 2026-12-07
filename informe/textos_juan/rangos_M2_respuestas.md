@@ -14,3 +14,5 @@ LP corregido (6:26 p. m., tras la pregunta de Claude sobre LP alto vs bajo): "LP
 LP final (6:27 p. m.): Juan elige la opcion (a): rango 0.1-1 (fisicamente posible) y la expectativa de LP bajo va en la hipotesis.
 
 FC final (6:28 p. m., tras la explicacion de para que sirven los limites): "Ok aumenta el FC hasta 800 y di que no pienso que suba de 600". Rango 30-800 mm; la expectativa FC <= 600 va en H10.
+
+PERC, k1, k2 (6:29 p. m.): "Imagino PERC alta, porque creo que L es muy importante en nuestra cuenca. Para estos parametros pon las predicciones que ya había dicho". Se mantienen los rangos del enunciado (PERC 0-10, k1 0.01-0.99, k2 0.001-0.3).

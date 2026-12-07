@@ -1,7 +1,7 @@
 parametro,unidad,minimo,maximo,justificacion
-FC,mm,20,800,"Rango sugerido por el enunciado (3.2). Capacidad de agua del suelo: 20 mm = suelo casi sin retencion, 800 mm = muy por encima de la AWC esperada en la cuenca"
-beta,-,0.5,6,"Rango sugerido por el enunciado (3.2). Forma de la recarga R = P (SM/FC)^beta: < 1 recarga aun con suelo seco, > 3 retiene hasta que el suelo esta casi lleno"
-LP,-,0.1,1,"Rango sugerido por el enunciado (3.2). Fraccion de FC por encima de la cual E = ETp"
-PERC,mm/dia,0,10,"Rango sugerido por el enunciado (3.2). Percolacion maxima de U a L"
-k1,1/dia,0.01,0.99,"Rango sugerido por el enunciado (3.2). Descarga del tanque rapido; tiempo de residencia ~1 a 100 dias"
-k2,1/dia,0.001,0.3,"Rango sugerido por el enunciado (3.2). Descarga del tanque lento; se exige k2 < k1 (penalizacion en la calibracion)"
+FC,mm,30,800,"Juan (2026-12-07): coberturas con raices de ~0.3 m en pastos a ~3 m en bosque; con 100-200 mm de agua aprovechable por metro da 30-600 mm. El maximo se deja en 800 (enunciado 3.2) para que la calibracion pueda contradecir la expectativa: 'no pienso que suba de 600' (H10)"
+beta,-,0.5,6,"Rango del enunciado (3.2), aceptado por Juan: 'me parece que ese es el rango para esta cuenca, y creo que si pudieramos aislar partes de la cuenca veríamos valores en todo el rango'. < 1: el suelo deja pasar agua aunque no este lleno; > 3: retiene hasta casi llenarse"
+LP,-,0.1,1,"Rango del enunciado (3.2), fisicamente posible completo. Juan espera LP bajo ('LP sería bajo', ET limitada por energia); la expectativa va en H10 y no en el rango para que la calibracion pueda contradecirla"
+PERC,mm/dia,0,10,"Rango del enunciado (3.2). Juan: 'Imagino PERC alta, porque creo que L es muy importante en nuestra cuenca' (BFI de la T1 = 0.595, ~2 mm/dia de flujo base medio, dentro del rango)"
+k1,1/dia,0.01,0.99,"Rango del enunciado (3.2); residencia del tanque rapido de ~1 a 100 dias. Juan (H10): 'k1 sería más bien rápido, porque en nuestra cuenca de altas pendientes deberían darse crecidas muy rápidas'"
+k2,1/dia,0.001,0.3,"Rango del enunciado (3.2); residencia del tanque lento de ~3 a 1000 dias; se exige k2 < k1. Juan (H10): 'k2 si sería lento, para mantener ese BFI'"
