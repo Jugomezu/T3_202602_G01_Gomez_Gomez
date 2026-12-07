@@ -20,5 +20,18 @@ Cambio 4 (S0 de 0 a 100 mm):
 "Si el suelo está humedo del día anterior, W aumentaría, y con eso (mientras la cuenca no se vea limitada por agua
 [W<ETp*min(1, W/Sc)]), aumentaría q y, mientras k<1, S(t) disminuiría"
 
-## Verificacion
-_Pendiente: Juan la hace en la hoja (`auditoria/traza_m1_controles.xlsx`)._
+## Verificacion (Juan, en `auditoria/traza_m1_controles.xlsx`)
+
+Cambio 1 (Juan, 2026-12-07, 2:59 p. m., texto tal cual):
+"Al día 15, W disminuyó mucho, tal vez porque cada día había menos agua almacenada. E disminuyó en varios ordenes de
+magnitud (de 0.033 a 0.0006) posiblemente debido a la disminución de W. q disminuyó en el largo plazo aunque en el
+primer día haya aumentado como yo predije, esto se debe también a la disminución de W porque hay menos S.
+
+Con este cambio lo que le sucede a la cuenca es que se vuelve más sensible a tormentas, reaccionando de manera más
+agresiva, pero almacena poco entonces cuando no hay tormenta es más bien seca."
+
+Cambio 2: _pendiente_
+
+Cambio 3: _pendiente_
+
+Cambio 4: _pendiente_
