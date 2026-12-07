@@ -22,7 +22,7 @@ Pasos
    un día solo se rellena si la mediana de lo publicado por las demás estaciones ese día es < 1 mm (con al
    menos 3 con dato); si no, queda sin dato aunque el mes cierre.
 2. Exclusiones: las de la T1 (07_pluviometros_dhime.py, 2026-09-28: Encino 2016-2018 y siete meses en 0 mm) y
-   Pueblo Viejo (24020230) completo, decidido por Juan el 2026-12-04. Se quitan los días de esos meses.
+   Pueblo Viejo (24020230) completo, decidido por Juan el 2026-12-04, y Encino (24020040) completo, 2026-12-05. Se quitan los días de esos meses.
 3. D-PL2 (Juan, 2026-12-04). Días >= 80 mm con la mediana de las demás estaciones < 5 mm: se señalan y se
    dejan. Rachas de 3 o más días con el mismo valor distinto de 0: cada día toma el promedio diario del mes.
 
@@ -43,6 +43,8 @@ TOLERANCIA_CIERRE_MM = 1.0     # paso 1
 VECINOS_CASI_NULOS_MM = 1.0
 VECINOS_MINIMOS_RELLENO = 3
 PUEBLO_VIEJO = 24020230
+ENCINO = 24020040
+FUERA_T3 = [PUEBLO_VIEJO, ENCINO]   # D-PL3 (2026-12-04) y D-M1b (2026-12-05), decide Juan
 EXTREMO_MM = 80.0              # paso 3
 VECINOS_SECOS_MM = 5.0
 VECINOS_MINIMOS = 4
@@ -54,6 +56,8 @@ EXCLUSIONES_T1 = [
                                      "IMERG ni en el caudal (T1, 2026-09-28)"),
     (24020230, "1998-01", "2022-12", "Pueblo Viejo fuera de la T3 completa (decide Juan, 2026-12-04): salto de "
                                      "nivel hasta 2004-11 (Pettitt, T1) y 56 % de dias utiles despues de depurar"),
+    (24020040, "1998-01", "2022-12", "Encino fuera de la T3 completa (decide Juan, 2026-12-05): registro poco "
+                                     "confiable, 69 % de dias utiles y total que solo cuadra rellenando dias omitidos"),
     *[(c, m, m, "mes en 0 mm con todos los demás pluviómetros >= 20 mm (T1, 2026-09-28)") for c, m in [
         (24020220, "2000-08"), (24020220, "2009-07"), (24020220, "2013-07"), (24020220, "2018-05"),
         (24020220, "2019-07"), (24020080, "2017-12"), (24020080, "2021-12")]],
@@ -102,7 +106,7 @@ for c, desde, hasta, _ in EXCLUSIONES_T1:
 p_vecinas = p.mask(excluido)   # las vecinas solo cuentan con lo publicado y no excluido
 secos_vecinos = pd.DataFrame(False, index=p.index, columns=p.columns)
 for c in p.columns:
-    otros = p_vecinas.drop(columns=[c, PUEBLO_VIEJO], errors="ignore")   # D-PL3: Pueblo Viejo no cuenta como vecina
+    otros = p_vecinas.drop(columns=[c, *FUERA_T3], errors="ignore")   # D-PL3 y D-M1b: no cuentan como vecinas
     secos_vecinos[c] = (otros.median(axis=1) < VECINOS_CASI_NULOS_MM) & (otros.notna().sum(axis=1) >= VECINOS_MINIMOS_RELLENO)
 rellenar = p.isna() & cierra_dia & secos_vecinos
 p = p.mask(rellenar, 0.0)
@@ -171,7 +175,7 @@ malos = int((dif.abs() > TOLERANCIA_CIERRE_MM).sum().sum())
 
 # ---- verificación de D-PL1: los días rellenados con 0, ¿qué midieron las demás estaciones ese día?
 # Se compara con la mediana de los valores PUBLICADOS por las otras estaciones (al menos 3 con dato).
-publicado = publicado_antes.drop(columns=PUEBLO_VIEJO)
+publicado = publicado_antes.drop(columns=FUERA_T3)
 verif = []
 for c in publicado.columns:
     vecinos = publicado.drop(columns=c)
@@ -199,7 +203,7 @@ larga["origen"] = origen.stack(future_stack=True).to_numpy()
 larga["nivel_aprobacion"] = nivel.stack(future_stack=True).to_numpy()
 larga.loc[larga.origen != "dhime", "nivel_aprobacion"] = None
 larga = larga[["fecha", "codigo", "nombre", "p_mm", "origen", "nivel_aprobacion"]].sort_values(["codigo", "fecha"])
-larga = larga[larga.codigo != 24020230]   # D-PL3: Pueblo Viejo no entra a la serie de la T3
+larga = larga[~larga.codigo.isin(FUERA_T3)]   # D-PL3 y D-M1b: Pueblo Viejo y Encino no entran a la serie de la T3
 larga.to_csv(OUT / "pl_diaria_depurada.csv", index=False, date_format="%Y-%m-%d")
 cob.rename_axis("codigo").reset_index().to_csv(OUT / "pl_cobertura.csv", index=False)
 pd.DataFrame(filas_excl).to_csv(OUT / "pl_exclusiones.csv", index=False)

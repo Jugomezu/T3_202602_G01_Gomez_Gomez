@@ -34,12 +34,22 @@ python codigo/00_copiar_insumos.py --origen RUTA/hidrologia-cuenca-fonce   # sol
 python codigo/01_pluviometros_diarios.py                                     # depura la lluvia diaria de DHIME
 # codigo/02_imerg_dia_local_gee.js se corre en code.earthengine.google.com (exporta datos/imerg/*.csv a Drive)
 python codigo/03_imerg_diaria.py                                             # valida la IMERG diaria
+python codigo/04_forzantes_cuenca.py                                         # P, ETp y q de la cuenca (mm/dia)
+python codigo/05_traza_m1_excel.py                                          # traza a mano de M1 (auditoria/)
+python codigo/07_corrida_m1_prueba.py                                        # M1 con forzantes reales, parametros de prueba
+python codigo/10_calibrar_m1.py --sintetico                                # prueba: la calibracion recupera parametros conocidos
+python codigo/10_calibrar_m1.py                                            # calibracion V1 de M1 (exige hipotesis/H01_M1_V1.md con commit)
+pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
 
 ## Semillas
 _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
+
+| Script | Semilla | Uso |
+|---|---|---|
+| `codigo/10_calibrar_m1.py` | 20261205 | evolucion diferencial de M1 (V1) |
 
 ## Fuentes de datos
 | Dato | Origen |
