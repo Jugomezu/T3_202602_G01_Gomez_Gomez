@@ -45,6 +45,7 @@ python codigo/10_calibrar_m1.py                                            # cal
 python codigo/13_calibrar_m2.py V1 --sintetico                             # prueba: M2 ajusta un caudal fabricado
 python codigo/13_calibrar_m2.py V1   # y V2, V3, V4, KGE                     # calibraciones de M2 (exigen hipotesis/H10-H14 con commit)
 python codigo/16_esquema_m2.py                                              # esquema de compartimentos de M2 (figuras/)
+python codigo/17_diagnostico_m2_v1.py                                        # diagnostico de M2 V1: errores que se compensan, equifinalidad
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/14_balance_anual.py                                          # balance anual medio, seccion 2 (D-S2a)
 python codigo/15_traza_m1_controles_excel.py                               # hoja de 3A.3: efecto de cada control de M1 (formulas)
