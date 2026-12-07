@@ -1,0 +1,15 @@
+# 3A.2: orden de las operaciones de M1 (texto de Juan)
+
+Texto de Juan tal cual (mensaje del 2026-12-07, 1:47 p. m., hora de Colombia). Solo se rotularon las preguntas.
+
+Preguntas (guia de Claude): a) por que la lluvia entra antes que la ET; b) que pasa con q y E si q se calcula antes
+que E; c) por que el balance de masa se revisa aparte del paso.
+
+a) "La lluvia se calcula antes que la ET porque la ET depende en parte de la lluvia. Esto es especialmente cierto en
+zonas en las que la ET es limitada por agua, que no es el caso de nuestra cuenca, pues está limitada principalmente
+por energía."
+
+b) "Si primero calcularamos q, esta variable subiría, porque se está calculando con el runoff total sin considerar el
+agua que se va en E. En cambio E bajaría, porque solo quedaría para calcularlo lo que sobre después de q."
+
+c) _Pendiente (Juan pidio la explicacion antes de responder)._
