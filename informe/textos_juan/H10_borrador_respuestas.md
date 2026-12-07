@@ -29,3 +29,6 @@ PERC (Juan, 5:34 p. m., tal cual): "Perc Sería alto también, contribuyendo al 
 3. ET (Juan, 5:47 p. m., tal cual): "La ER real estará casi siempre limitada por energía, pues nuestra cuenca es muy humeda. Espero que se separe más de la ETp en meses secos como Enero, Febrero y Diciembre."
 
 4. Desempeno (Juan, 5:49 p. m., tal cual): "Pienso que M2 le va a ganar a M1, especialmente en los picos de caudal, los cuales M1 siempre subestimaba. Esto porque en M2 tenemos el recurso del tanque U, que se relaciona con estos picos"
+
+4b. NSE esperado (Juan, 5:50 p. m., tal cual): "M2 podría tener un resultado bastante mejor, creo que NSE de B podría estar en 0.75 a 0.8."
+5. Que me haria cambiar de idea (Juan, 5:50 p. m., tal cual): "Me equivocaría por ejemplo si M2 sigue siendo incapaz de predecir los picos de caudal"
