@@ -31,9 +31,10 @@ Con este cambio lo que le sucede a la cuenca es que se vuelve más sensible a to
 agresiva, pero almacena poco entonces cuando no hay tormenta es más bien seca."
 
 Pregunta de seguimiento (Claude): comparar q total y E total entre base y k = 0.4.
-Juan (2026-12-07, 3:02 p. m.): "La cuenca libera más casi la misma cantidad de agua (q total) en ambos casos, pero
+Juan (2026-12-07, 3:02 p. m.): "La cuenca libera casi la misma cantidad de agua (q total) en ambos casos, pero
 evapora casi la mitad (E total), esto se debe a que cuando hay poca agua, E=W, y por lo tanto evapora menos de lo que
-permitiría la ETp"
+permitiría la ETp" (Juan pidio quitar "más" de "libera más casi", 3:03 p. m.)
+Correccion de Juan tras revisar el dia 10 (E no es igual a W; 3:03 p. m.): "W/Sc es este termino"
 
 Cambio 2: _pendiente_
 
