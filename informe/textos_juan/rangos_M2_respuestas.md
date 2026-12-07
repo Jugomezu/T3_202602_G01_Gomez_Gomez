@@ -12,3 +12,5 @@ LP (6:18 p. m.): "Espero una ET casi siempre limitada por energía, por lo tanto
 LP corregido (6:26 p. m., tras la pregunta de Claude sobre LP alto vs bajo): "LP sería bajo, tal vez de 0.1 a 0.5"
 
 LP final (6:27 p. m.): Juan elige la opcion (a): rango 0.1-1 (fisicamente posible) y la expectativa de LP bajo va en la hipotesis.
+
+FC final (6:28 p. m., tras la explicacion de para que sirven los limites): "Ok aumenta el FC hasta 800 y di que no pienso que suba de 600". Rango 30-800 mm; la expectativa FC <= 600 va en H10.
