@@ -41,6 +41,7 @@ python codigo/10_calibrar_m1.py --sintetico                                # pru
 python codigo/10_calibrar_m1.py                                            # calibracion V1 de M1 (exige hipotesis/H01_M1_V1.md con commit)
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/14_balance_anual.py                                          # balance anual medio, seccion 2 (D-S2a)
+python codigo/15_traza_m1_controles_excel.py                               # hoja de 3A.3: efecto de cada control de M1 (formulas)
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
