@@ -13,3 +13,9 @@ Respuestas de Juan (5:24 p. m., texto tal cual):
 "Beta alto daría más et
 b) este parametro sería PERC
 c) si k1 fuera lento los picos se suavizarían, pero esto no es lo que pasa en nuestra cuenca montañosa con picos fuertes"
+
+1. Parametros, version final de Juan (5:33 p. m., texto tal cual):
+"FC será grande, porque tenemos amplia cobertura de bosque y pastos, supongo que beta será menor que 1 y esto posibilita
+más q que E, esto se soporta en un BFI de 0.59 que indica que los tanques sueltan agua de manera muy paulatina. k1 sería
+más bien rápido, porque en nuestra cuenca de altas pendientes deberían darse crecidas muy rápidas. k2 si sería lento,
+para mantener ese BFI-"
