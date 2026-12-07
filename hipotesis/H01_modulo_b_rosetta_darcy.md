@@ -12,3 +12,11 @@ Por que (mecanismo fisico):
 Que resultado me haria cambiar de idea:
 1. Que Rosetta H3 sobreestime sistematicamente $\theta_{CC}$ y $\theta_{PMP}$ frente a SoilGrids en los horizontes organicos superficiales (sesgo positivo > +0.03 cm3/cm3 en 0-15 cm) o que no haya diferencia apreciable entre Pienta (45 % Andisoles) y Mogoticos (6 % Andisoles).
 2. Que $K_s$ superficial resulte inferior a los percentiles altos de lluvia diaria de la cuenca (p. ej. < 40-50 mm/dia) o que $K_s$ no disminuya entre 0-15 cm y 30-100 cm, lo cual indicaria predominio de escorrentia hortoniana superficial en lugar de flujo subsuperficial.
+
+## Contraste con los resultados (2026-12-07)
+1. **Parte 1 (parcialmente refutada en CC, confirmada en PMP):**
+   - En $\theta_{PMP}$ (15 000 cm), Rosetta H3 si subestimo ligeramente frente a SoilGrids (`ME = -0.0240`, `RMSE = 0.0249 cm3/cm3` en las 36 capas), como se esperaba.
+   - En $\theta_{CC}$ (330 cm), en cambio, la hipotesis se **refuto**: Rosetta H3 sobreestimo sistematicamente (`ME = +0.0668`, `RMSE = 0.0673 cm3/cm3`, superando el criterio de falsacion de `+0.03 cm3/cm3` en 0-15 cm: `+0.0718` en 0-5 cm). La baja densidad aparente ($\rho_b = 0.98\text{--}1.13$ g/cm3) produce una porosidad total alta ($\theta_s \approx 0.52\text{--}0.54$) que, junto con $\alpha$ bajo ($0.0065\text{--}0.0076\text{ cm}^{-1}$ por 33-43 % de arcilla), retiene mas agua a 330 cm en Rosetta H3 que en la PTF de SoilGrids (`~0.33 cm3/cm3`), casi duplicando la AWC (`ME = +0.0908 cm3/cm3`).
+2. **Parte 2 (confirmada):**
+   - $K_s$ disminuye de 855.5-968.0 mm/dia (0-5 cm) a 525.0-626.0 mm/dia (30-60 cm; razon $1.49\text{--}1.63\times$) y 395.6-462.4 mm/dia (100-200 cm).
+   - Ningun dia de 1998-2022 en IMERG (max 104.3 mm/dia) ni en pluviometros depurados (max 135.0 mm/dia; P99 30.8-51.1 mm/dia) supera $K_s$ superficial, descartando escorrentia hortoniana generalizada a escala diaria y respaldando flujo subsuperficial y saturacion variable (Dunne).
