@@ -10,3 +10,5 @@ beta (5:59 p. m., tras la explicacion de Claude de R/P = (SM/FC)^beta; mantiene 
 LP (6:18 p. m.): "Espero una ET casi siempre limitada por energía, por lo tanto seguramente sea más bien alto, de 0.3 a 1"
 
 LP corregido (6:26 p. m., tras la pregunta de Claude sobre LP alto vs bajo): "LP sería bajo, tal vez de 0.1 a 0.5"
+
+LP final (6:27 p. m.): Juan elige la opcion (a): rango 0.1-1 (fisicamente posible) y la expectativa de LP bajo va en la hipotesis.
