@@ -60,5 +60,7 @@ Cambio 3 (Juan, 2026-12-07, 3:54 p. m., texto tal cual):
 "En este caso todas las prediccione estuvieron correctas, E aumentó bastante y q disminuyó. También S disminuyó"
 (Chequeo de la hoja: pico de q 9.8 -> 9.4 mm; q total 44.19 -> 37.38; E total 4.51 -> 11.93; S final 1.30 -> 0.70;
 E dia 1 = 3.0 mm, no 6: W/Sc = 0.5.)
+Pregunta de seguimiento (Claude): por que E subio todos los dias si nunca hubo agua para evaporar a tope.
+Juan (2026-12-07, 4:00 p. m.): "ETp·W/Sc. En este termino W también limita la E"
 
 Cambio 4: _pendiente_
