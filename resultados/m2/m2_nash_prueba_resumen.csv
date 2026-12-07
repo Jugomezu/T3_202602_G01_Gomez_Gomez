@@ -1,0 +1,17 @@
+,valor
+n,2.0
+k_dias,1.0
+tol_cola,1e-06
+dias_de_pesos,17.0
+retardo_medio_dias,2.0026382808190704
+NSE_sin_nash_indicativo,0.6067598089457802
+NSE_con_nash_indicativo,0.5618243679460053
+q_max_sin_nash,16.655767450164603
+q_max_con_nash,15.302430877029865
+q_obs_max,21.406
+T_medio_mm,2.6843657737629707
+T_max_mm,20.874496019004393
+res_cascada_acum_mm,2.796164890805029e-13
+res_cascada_max_abs_mm,5.329070518200751e-15
+res_total_acum_mm,1.7155166176507919e-12
+res_total_max_abs_mm,1.3322676295501878e-13

@@ -36,9 +36,15 @@ python codigo/01_pluviometros_diarios.py                                     # d
 python codigo/03_imerg_diaria.py                                             # valida la IMERG diaria
 python codigo/04_forzantes_cuenca.py                                         # P, ETp y q de la cuenca (mm/dia)
 python codigo/05_traza_m1_excel.py                                          # traza a mano de M1 (auditoria/)
+python codigo/06_traza_m2_excel.py                                          # traza a mano de M2, dos dias (auditoria/)
 python codigo/07_corrida_m1_prueba.py                                        # M1 con forzantes reales, parametros de prueba
+python codigo/08_corrida_m2_prueba.py                                        # M2 con forzantes reales, parametros de prueba
+python codigo/09_nash_prueba.py                                              # cascada de Nash sobre qr de M2 (n, k de prueba)
 python codigo/10_calibrar_m1.py --sintetico                                # prueba: la calibracion recupera parametros conocidos
 python codigo/10_calibrar_m1.py                                            # calibracion V1 de M1 (exige hipotesis/H01_M1_V1.md con commit)
+python codigo/13_calibrar_m2.py V1 --sintetico                             # prueba: M2 ajusta un caudal fabricado
+python codigo/13_calibrar_m2.py V1   # y V2, V3, V4, KGE                     # calibraciones de M2 (exigen hipotesis/H10-H14 con commit)
+python codigo/16_esquema_m2.py                                              # esquema de compartimentos de M2 (figuras/)
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/14_balance_anual.py                                          # balance anual medio, seccion 2 (D-S2a)
 python codigo/15_traza_m1_controles_excel.py                               # hoja de 3A.3: efecto de cada control de M1 (formulas)
@@ -52,6 +58,7 @@ _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
 | Script | Semilla | Uso |
 |---|---|---|
 | `codigo/10_calibrar_m1.py` | 20261205 | evolucion diferencial de M1 (V1) |
+| `codigo/13_calibrar_m2.py` | 20261206 | evolucion diferencial de M2 (V1, V2, V3, V4, KGE) |
 
 ## Fuentes de datos
 | Dato | Origen |
