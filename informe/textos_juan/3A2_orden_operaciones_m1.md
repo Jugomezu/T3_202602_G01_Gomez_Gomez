@@ -26,3 +26,6 @@ Verificacion de Juan (Sc = 100 mm, k = 0.2, ETp = 4 mm):
 
 c) (Juan, 2026-12-07, 2:17 p. m., despues de pedir la explicacion) "Por definición en cada paso se resuelve el balance,
 por lo que no tiene sentidorevisar el balance en cada paso, porque por definición va a dar bien."
+
+Agregado de Juan a c) (2026-12-07, 2:22 p. m.): "Es importante revisar el balance independientemente porque puede
+ayudar a atrapar errores en el modelo"
