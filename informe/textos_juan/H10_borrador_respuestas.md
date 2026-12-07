@@ -19,3 +19,5 @@ c) si k1 fuera lento los picos se suavizarían, pero esto no es lo que pasa en n
 más q que E, esto se soporta en un BFI de 0.59 que indica que los tanques sueltan agua de manera muy paulatina. k1 sería
 más bien rápido, porque en nuestra cuenca de altas pendientes deberían darse crecidas muy rápidas. k2 si sería lento,
 para mantener ese BFI-"
+
+PERC (Juan, 5:34 p. m., tal cual): "Perc Sería alto también, contribuyendo al bfi alto"
