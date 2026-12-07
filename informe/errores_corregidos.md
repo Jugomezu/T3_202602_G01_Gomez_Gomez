@@ -16,8 +16,8 @@ sacamos de la lluvia de cuenca (D-M1b); con eso la lluvia de pluviometros de la 
 
 # 3A.5: segundo error corregido (rachas de valores repetidos en los pluviometros)
 
-\borradorIA{Texto redactado por Claude a pedido de Juan (2026-12-07, 4:31 p. m.) con D-PL2,
-`resultados/pluviometros/pl_rachas_reemplazadas.csv` y `codigo/01_pluviometros_diarios.py`. Pendiente de aprobacion.}
+Texto redactado por Claude a pedido de Juan (2026-12-07, 4:31 p. m.) con D-PL2,
+`resultados/pluviometros/pl_rachas_reemplazadas.csv` y `codigo/01_pluviometros_diarios.py`. Aprobado por Juan (4:40 p. m.).
 
 Al depurar la lluvia diaria de DHIME, el script busco dias con valores sospechosos y encontro 14 rachas de 3 o 4 dias
 seguidos con exactamente el mismo valor distinto de cero (45 dias en Coromoro, Mamonal El Hacienda, Pavas Las y Escuela
