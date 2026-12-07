@@ -40,6 +40,7 @@ python codigo/07_corrida_m1_prueba.py                                        # M
 python codigo/10_calibrar_m1.py --sintetico                                # prueba: la calibracion recupera parametros conocidos
 python codigo/10_calibrar_m1.py                                            # calibracion V1 de M1 (exige hipotesis/H01_M1_V1.md con commit)
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
+python codigo/14_balance_anual.py                                          # balance anual medio, seccion 2 (D-S2a)
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
