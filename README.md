@@ -44,6 +44,7 @@ python codigo/10_calibrar_m1.py --sintetico                                # pru
 python codigo/10_calibrar_m1.py                                            # calibracion V1 de M1 (exige hipotesis/H01_M1_V1.md con commit)
 python codigo/13_calibrar_m2.py V1 --sintetico                             # prueba: M2 ajusta un caudal fabricado
 python codigo/13_calibrar_m2.py V1   # y V2, V3, V4, KGE                     # calibraciones de M2 (exigen hipotesis/H10-H14 con commit)
+python codigo/14_esquema_m2.py                                              # esquema de compartimentos de M2 (figuras/)
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
