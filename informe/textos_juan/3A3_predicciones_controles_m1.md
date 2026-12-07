@@ -36,6 +36,14 @@ evapora casi la mitad (E total), esto se debe a que cuando hay poca agua, E=W, y
 permitiría la ETp" (Juan pidio quitar "más" de "libera más casi", 3:03 p. m.)
 Correccion de Juan tras revisar el dia 10 (E no es igual a W; 3:03 p. m.): "W/Sc es este termino"
 
+Pregunta de seguimiento (Claude): de donde salen los ~3 mm extra de q total.
+Juan (2026-12-07, 3:06 p. m.): "La diferencia en q se encuentra en 2 partes: lo primero es que con el cambio se evaporan
+más o menos 2mm menos, y lo otro es que en el caso inicial se almacena un poco más de 1mm de agua, pero on el cambio se
+almacena mucho menos de 1mm. Sumando esas dos diferencias podemos ubicar los caso 3mm que sobran en q al aplicar el
+cambio 1"
+(Chequeo de la hoja: q total 44.19 -> 47.56 mm (+3.37); E total 4.51 -> 2.43 (-2.08); S final 1.30 -> 0.02 (-1.28);
+2.08 + 1.28 = 3.36 mm, cierra con redondeo.)
+
 Cambio 2: _pendiente_
 
 Cambio 3: _pendiente_
