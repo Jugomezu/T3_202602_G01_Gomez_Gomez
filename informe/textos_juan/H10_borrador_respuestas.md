@@ -25,3 +25,5 @@ PERC (Juan, 5:34 p. m., tal cual): "Perc Sería alto también, contribuyendo al 
 2. Almacenamientos (Juan, 5:35 p. m., tal cual): "Despúes de un aguacero en epoca humeda el primer tanque en reaccionar sería U, y el que más tiempo guarda el agua sería SM"
 
 2b. Tras la explicacion de Claude (R y X salen de la lluvia, no del agua guardada; tiempos de residencia de SM y L), Juan cambia el tanque de mayor memoria (5:39 p. m., tal cual): "L sería el que más tiempo se demore en vaciarse, y de hecho en cuencas húmedas como esta, puede que nuca esté vacío. El hecho de que el río nunca se seque lo corrobora"
+
+3. ET (Juan, 5:47 p. m., tal cual): "La ER real estará casi siempre limitada por energía, pues nuestra cuenca es muy humeda. Espero que se separe más de la ETp en meses secos como Enero, Febrero y Diciembre."
