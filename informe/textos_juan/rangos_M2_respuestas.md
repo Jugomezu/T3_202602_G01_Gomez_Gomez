@@ -4,3 +4,5 @@ Juan eligio justificar los rangos antes de correr M2 V1 (tarjeta, 2026-12-07, 5:
 
 FC (5:57 p. m.): "Nuestras coberturas van más o menos en el rango de 0.3m de raiz en los pastos a 3m en el bosque, por lo
 tanto podemos poner de 30 a 600mm"
+
+beta (5:59 p. m., tras la explicacion de Claude de R/P = (SM/FC)^beta; mantiene 0.5-6): "Si, me parece que ese es el rango para esta cuenca, y creo que si pudieramos aislar partes de la cuenca veríamos valores en todo el rango"
