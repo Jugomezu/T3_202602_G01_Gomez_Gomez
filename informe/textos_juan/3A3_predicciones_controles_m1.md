@@ -62,5 +62,8 @@ Cambio 3 (Juan, 2026-12-07, 3:54 p. m., texto tal cual):
 E dia 1 = 3.0 mm, no 6: W/Sc = 0.5.)
 Pregunta de seguimiento (Claude): por que E subio todos los dias si nunca hubo agua para evaporar a tope.
 Juan (2026-12-07, 4:00 p. m.): "ETp·W/Sc. En este termino W también limita la E"
+\borradorIA{Complemento redactado por Claude a pedido de Juan (4:01 p. m.): W limita, pero ETp multiplica: con el mismo
+W, triplicar ETp triplica E aunque la cuenca este limitada por agua. E solo quedaria igual si E = W (el tanque se
+vaciaria entero ese dia), y con Sc = 100 mm y ETp = 6 mm/dia eso nunca pasa.}
 
 Cambio 4: _pendiente_
