@@ -12,4 +12,16 @@ por energía."
 b) "Si primero calcularamos q, esta variable subiría, porque se está calculando con el runoff total sin considerar el
 agua que se va en E. En cambio E bajaría, porque solo quedaría para calcularlo lo que sobre después de q."
 
+Cuando pesa mas el orden (texto de Juan, 2026-12-07, 1:52 p. m.): "El orden pesa más en epoca seca, porque es cuando
+la ET es más propensa a estar limitada por agua y no por energía."
+
+Verificacion de Juan (Sc = 100 mm, k = 0.2, ETp = 4 mm):
+
+| Caso | Orden | E (mm) | q (mm) |
+|---|---|---|---|
+| Húmedo (W = 300) | actual | 4 | 59.2 |
+| Húmedo (W = 300) | cambiado | 4 | 60 |
+| Seco (W = 50) | actual | 2 | 9.6 |
+| Seco (W = 50) | cambiado | 1.6 | 10 |
+
 c) _Pendiente (Juan pidio la explicacion antes de responder)._
