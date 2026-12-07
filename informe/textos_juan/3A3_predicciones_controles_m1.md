@@ -73,3 +73,6 @@ adicionó esa agua que estaba almacenada. Todo esto está de acuerdo con mis pre
 s(t) de hecho aumentó, ĺo cual en retrospectiva parece obvio."
 (Chequeo de la hoja: pico de q 9.8 -> 29.6 mm; q total 44.19 -> 133.81; E total 4.51 -> 12.26 (E = ETp los dias 1 y 2);
 S final 1.30 -> 3.94.)
+Agregado de Juan (2026-12-07, 4:07 p. m.): "E también aumenta, también por la cantidad de agua que inyecta al sistema este
+almacenamiento inicial, supongo que si se corriera mucho más tiempo la diferencia entre este caso y la base sería
+insignificante"
