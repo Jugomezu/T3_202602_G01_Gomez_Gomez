@@ -1,0 +1,6 @@
+# Rangos de M2: justificacion fisica de Juan (3B.1), texto tal cual
+
+Juan eligio justificar los rangos antes de correr M2 V1 (tarjeta, 2026-12-07, 5:55 p. m.).
+
+FC (5:57 p. m.): "Nuestras coberturas van más o menos en el rango de 0.3m de raiz en los pastos a 3m en el bosque, por lo
+tanto podemos poner de 30 a 600mm"
