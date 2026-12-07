@@ -13,3 +13,19 @@ estaciones vecinas es menor que 1 mm; la segunda condicion la exigio Juan y se c
 rellenados (verificado con un assert en `codigo/01_pluviometros_diarios.py`). Con la regla, Encino vuelve a 3 141 mm/ano,
 como en la T1. Aun corregida, la serie solo tenia 69 % de dias utiles y un total que dependia del relleno, asi que la
 sacamos de la lluvia de cuenca (D-M1b); con eso la lluvia de pluviometros de la cuenca bajo de 2 703 a 2 469 mm/ano.
+
+# 3A.5: segundo error corregido (rachas de valores repetidos en los pluviometros)
+
+\borradorIA{Texto redactado por Claude a pedido de Juan (2026-12-07, 4:31 p. m.) con D-PL2,
+`resultados/pluviometros/pl_rachas_reemplazadas.csv` y `codigo/01_pluviometros_diarios.py`. Pendiente de aprobacion.}
+
+Al depurar la lluvia diaria de DHIME, el script busco dias con valores sospechosos y encontro 14 rachas de 3 o 4 dias
+seguidos con exactamente el mismo valor distinto de cero (45 dias en Coromoro, Mamonal El Hacienda, Pavas Las y Escuela
+Agricola Mogotes), por ejemplo 10 mm cuatro dias seguidos en Pavas Las en noviembre de 1999. Que llueva exactamente lo
+mismo varios dias seguidos es muy improbable, y casi siempre son numeros redondos (1, 2, 3, 5, 10 o 20 mm); lo
+interpretamos como un acumulado de varios dias que el observador repartio en partes iguales, de modo que la lluvia de
+cada dia estaba mal aunque el total del mes pudiera estar bien. Lo corregimos con la regla D-PL2 (decidida por Juan):
+cada dia de una racha toma el promedio diario de lluvia de su mes en esa estacion. Los aguaceros aislados, en cambio, se
+dejaron, porque caben en el total mensual y pueden ser tormentas locales. El reemplazo cambia el total de 15
+meses-estacion entre -30 y +17 mm (neto +68 mm en 25 anos) y queda registrado dia por dia en
+`pl_rachas_reemplazadas.csv`.
