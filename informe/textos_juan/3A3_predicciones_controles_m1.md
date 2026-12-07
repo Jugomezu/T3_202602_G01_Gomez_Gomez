@@ -66,4 +66,10 @@ Complemento redactado por Claude a pedido de Juan (4:01 p. m.), aprobado por Jua
 W, triplicar ETp triplica E aunque la cuenca este limitada por agua. E solo quedaria igual si E = W (el tanque se
 vaciaria entero ese dia), y con Sc = 100 mm y ETp = 6 mm/dia eso nunca pasa.
 
-Cambio 4: _pendiente_
+Cambio 4 (Juan, 2026-12-07, 4:05 p. m., texto tal cual):
+"Cambio 4: Lo más notorio es que el pico de q es el más alto de todos por mucho, esto se debe a que el primer día se
+liberó ese caudal que estaba almacenado y hubo una crecida muy importante. q total además aumentó mucho, porque se
+adicionó esa agua que estaba almacenada. Todo esto está de acuerdo con mis predicciones, en lo que me equivoqué fue que
+s(t) de hecho aumentó, ĺo cual en retrospectiva parece obvio."
+(Chequeo de la hoja: pico de q 9.8 -> 29.6 mm; q total 44.19 -> 133.81; E total 4.51 -> 12.26 (E = ETp los dias 1 y 2);
+S final 1.30 -> 3.94.)
