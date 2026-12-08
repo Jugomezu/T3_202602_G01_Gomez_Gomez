@@ -46,6 +46,7 @@ python codigo/13_calibrar_m2.py V1 --sintetico                             # pru
 python codigo/13_calibrar_m2.py V1   # y V2, V3, V4, KGE                     # calibraciones de M2 (exigen hipotesis/H10-H14 con commit)
 python codigo/16_esquema_m2.py                                              # esquema de compartimentos de M2 (figuras/)
 python codigo/17_diagnostico_m2_v1.py                                        # diagnostico de M2 V1: errores que se compensan, equifinalidad
+python codigo/18_calibrar_m2_nash.py                                         # M2 con cascada de Nash (exige hipotesis/H15 con commit); --sintetico = prueba
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/14_balance_anual.py                                          # balance anual medio, seccion 2 (D-S2a)
 python codigo/15_traza_m1_controles_excel.py                               # hoja de 3A.3: efecto de cada control de M1 (formulas)
@@ -60,6 +61,7 @@ _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
 |---|---|---|
 | `codigo/10_calibrar_m1.py` | 20261205 | evolucion diferencial de M1 (V1) |
 | `codigo/13_calibrar_m2.py` | 20261206 | evolucion diferencial de M2 (V1, V2, V3, V4, KGE) |
+| `codigo/18_calibrar_m2_nash.py` | 20261206 | evolucion diferencial de M2 con cascada de Nash (8 parametros, H15) |
 
 ## Fuentes de datos
 | Dato | Origen |
