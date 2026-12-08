@@ -16,10 +16,13 @@ import pandas as pd
 import forzantes as f
 
 BLOQUES = {"A": ("1999", "2010"), "B": ("2011", "2022")}
+HUMEDOS = [1999, 2003, 2007, 2008, 2010, 2011, 2017, 2022]   # terciles de P anual (enunciado 5.1), los de H12-H13
+SECOS = [2001, 2002, 2009, 2012, 2014, 2015, 2016, 2020]
 PERCENTILES = [(0, 50, "bajos (p0-50)"), (50, 90, "medios (p50-90)"), (90, 99, "altos (p90-99)"), (99, 100, "picos (p99-100)")]
 SALIDA = f.RAIZ / "resultados/m2"
 EXP = sys.argv[1] if len(sys.argv) > 1 else "V1"
-OTRO = "M1" if EXP == "V1" else "M2 V1"   # con quien se compara
+OTRO = "M1" if EXP == "V1" else "M2 V1"
+POR_ANOS = EXP in ("V3", "V4")   # en V3 y V4 los bloques son grupos de anos y no 1999-2010 / 2011-2022   # con quien se compara
 
 m2 = pd.read_csv(SALIDA / f"m2_{EXP}_diaria.csv", parse_dates=["fecha"], index_col="fecha")
 m1 = pd.read_csv(f.RAIZ / ("resultados/m1/m1_v1_diaria.csv" if EXP == "V1" else "resultados/m2/m2_V1_diaria.csv"),
@@ -34,7 +37,7 @@ def sesgo_pct(sim, obs):
 
 perc, mensual = [], []
 for bloque, (a, b) in BLOQUES.items():
-    d = ev.loc[a:b]
+    d = ev[ev.index.year.isin(HUMEDOS if bloque == "A" else SECOS)] if POR_ANOS else ev.loc[a:b]   # V3/V4: A = humedos, B = secos
     for modelo, col in ((f"M2 {EXP}" if EXP != "V1" else "M2", "q"), (OTRO, "q_m1")):
         for lo, hi, nombre in PERCENTILES:
             l, h = np.percentile(d.q_obs, [lo, hi])
@@ -84,7 +87,16 @@ def bfi(serie, margen=10):
 
 
 todo = m2[m2.index > "1998-12-31"]
-resumen = {"BFI_filtro_obs": bfi(todo.q_obs), "BFI_filtro_M2_mismos_dias": bfi(todo.q.where(todo.q_obs.notna())),
+fp = {}
+for bloque in BLOQUES:
+    d = ev[ev.index.year.isin(HUMEDOS if bloque == "A" else SECOS)] if POR_ANOS else ev.loc[BLOQUES[bloque][0]:BLOQUES[bloque][1]]
+    for modelo, col in ((f"M2 {EXP}", "q"), (OTRO, "q_m1")):
+        pico = d.q_obs >= np.percentile(d.q_obs, 90)
+        fp[f"dias_sim_mayor_1.5obs_pct_{bloque}_{modelo}"] = 100 * float((d[col] > 1.5 * d.q_obs).mean())
+        fp[f"dias_sim_menor_0.5obs_pct_{bloque}_{modelo}"] = 100 * float((d[col] < 0.5 * d.q_obs).mean())
+        fp[f"corr_diaria_{bloque}_{modelo}"] = float(np.corrcoef(d[col], d.q_obs)[0, 1])
+        fp[f"std_sim_sobre_std_obs_{bloque}_{modelo}"] = float(d[col].std() / d.q_obs.std())
+resumen = {**fp, "BFI_filtro_obs": bfi(todo.q_obs), "BFI_filtro_M2_mismos_dias": bfi(todo.q.where(todo.q_obs.notna())),
            "qb_sobre_q_M2": todo.qb.sum() / todo.q.sum(), "L_min_mm": todo.L.min(), "L_medio_mm": todo.L.mean(),
            "L_max_mm": todo.L.max(), "dias_L_menor_5mm": int((todo.L < 5).sum()), "SM_min_mm": todo.SM.min(),
            "SM_medio_mm": todo.SM.mean(), "U_medio_mm": todo.U.mean()}

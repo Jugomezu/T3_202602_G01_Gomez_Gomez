@@ -1,4 +1,20 @@
 ,valor
+dias_sim_mayor_1.5obs_pct_A_M2 V2,9.926
+dias_sim_menor_0.5obs_pct_A_M2 V2,2.8394
+corr_diaria_A_M2 V2,0.7841
+std_sim_sobre_std_obs_A_M2 V2,0.8395
+dias_sim_mayor_1.5obs_pct_A_M2 V1,11.1668
+dias_sim_menor_0.5obs_pct_A_M2 V1,2.1713
+corr_diaria_A_M2 V1,0.7873
+std_sim_sobre_std_obs_A_M2 V1,0.8017
+dias_sim_mayor_1.5obs_pct_B_M2 V2,10.1057
+dias_sim_menor_0.5obs_pct_B_M2 V2,2.4342
+corr_diaria_B_M2 V2,0.8107
+std_sim_sobre_std_obs_B_M2 V2,0.8005
+dias_sim_mayor_1.5obs_pct_B_M2 V1,12.7121
+dias_sim_menor_0.5obs_pct_B_M2 V1,2.3605
+corr_diaria_B_M2 V1,0.8074
+std_sim_sobre_std_obs_B_M2 V1,0.7665
 BFI_filtro_obs,0.5963
 BFI_filtro_M2_mismos_dias,0.6538
 qb_sobre_q_M2,0.7033
