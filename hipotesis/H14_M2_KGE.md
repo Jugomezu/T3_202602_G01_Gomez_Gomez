@@ -1,10 +1,20 @@
 # H14: M2 calibrado con KGE en A (1999-2010) y evaluado en B (2011-2022)
 
-<!-- PENDIENTE: lo escribe Juan o Andrea Gomez Mahecha (regla 3B.2). Claude no lo redacta.
-     Hacer commit de este archivo con los campos llenos ANTES de correr `python codigo/13_calibrar_m2.py KGE`.
-     El script se niega a correr mientras este archivo diga PENDIENTE. -->
+<!-- PENDIENTE: falta que Juan confirme la direccion de NSE y KGE en B frente a V1. Mientras diga PENDIENTE, 13_calibrar_m2.py no corre. -->
 
-Fecha y autor:
-Que espero y en que direccion (p. ej. valores de FC, beta, LP, PERC, k1 y k2; metricas en calibracion y validacion; sesgo de volumen; qb/q):
-Por que (mecanismo fisico):
-Que resultado me haria cambiar de idea:
+Texto de Juan tal cual (2026-12-07, 7:05 p. m., y 2026-12-08, 12:21 p. m., hora de Colombia), escrito antes de calibrar,
+despues de la explicacion de Claude sobre NSE y KGE (Gupta et al. 2009). Detalle en
+`informe/textos_juan/H14_borrador_respuestas.md`.
+
+Fecha y autor: 2026-12-07 y 2026-12-08, Juan Pablo Gomez.
+
+Que espero y en que direccion:
+- "Espero que los picos al calibrar con KGE sean más cercanos al tamaño de los reales, pero me imagino que habrá por
+  ejemplo más falsos positivos"
+- Los falsos positivos: "le pega mas al NSE"
+- Parametro que agranda los picos: "k1"
+
+Por que (mecanismo fisico): KGE exige que la variabilidad simulada iguale la observada (alfa = 1); NSE tiende a
+achatarla (resumen de la explicacion de Claude, aceptada por Juan).
+
+Que resultado me haria cambiar de idea: "Si k1 no sale mayor que en V1"
