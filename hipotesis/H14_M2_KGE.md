@@ -19,3 +19,14 @@ Por que (mecanismo fisico): KGE exige que la variabilidad simulada iguale la obs
 achatarla (resumen de la explicacion de Claude, aceptada por Juan).
 
 Que resultado me haria cambiar de idea: "Si k1 no sale mayor que en V1"
+
+
+## Resultado contra la hipotesis (agregado 2026-12-08, DESPUES de correr; el texto de arriba no cambia)
+
+Fuente: `resultados/m2/calibracion_*.csv` y `diagnostico_*_resumen.csv` (rama claude/project-thread-z3crla, commit 22581e2). Picos = 1 % de dias mas altos, como % del observado. Revisado por Juan (2026-12-08, 3:23 p. m.: "Ok registra esos findings").
+
+Veredicto: NO RECHAZADA (criterio de Juan: k1 no mayor que en V1; k1 salio 0.233 contra 0.186).
+- Picos mas cercanos: si (62 % contra 54 %).
+- NSE B menor: si (0.616 contra 0.65). KGE B mayor: si (0.80 contra 0.70); sigma_sim/sigma_obs 0.97 contra 0.77.
+- Mas falsos positivos: no; menos dias con sim > 1.5 obs (10.3 % contra 12.7 %). El costo fue subestimar caudales bajos: dias con sim < 0.5 obs 7.0 % contra 2.4 %.
+- Parametros: FC 123 mm (lejos del tope), beta 0.50 (tope inferior), LP 0.27. Ajuste parecido con FC muy distinto: indicio de equifinalidad.
