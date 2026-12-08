@@ -1,7 +1,7 @@
 # H15: M2 con y sin cascada de Nash sobre qr (transito)
 
-ESTADO: BORRADOR, falta que Juan la cierre ("hipotesis final") y los rangos de n y k en `parametros/rangos_M2.csv`.
-No autoriza correr nada.
+Juan aprueba los rangos de n y k, cierra la hipotesis y autoriza correr (2026-12-08, 3:32 p. m.): "Si. Correla".
+Rangos: n 1-6, k 0.05-2 dias (`parametros/rangos_M2.csv`).
 
 Texto de Juan tal cual (2026-12-08, 1:00 p. m. a 3:31 p. m., hora de Colombia), escrito antes de correr M2 con
 cascada, despues de ver los resultados de V1-V4 y KGE sin cascada. Detalle en
