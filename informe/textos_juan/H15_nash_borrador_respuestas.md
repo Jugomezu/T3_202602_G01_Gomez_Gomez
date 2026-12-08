@@ -10,3 +10,9 @@ a. "Se disminuyen aun mas, pierde precision?"
 b. "El cambio es muy poco"
 c. "que aumente, para que la cascada tome una parte de su trabajo de amortiguar."
 d. "dame ideas"
+
+## Criterio de cambio de idea (2026-12-08, 3:31 p. m.)
+
+Juan escoge "4 y 2" de las ideas que Claude le dio:
+- 4: si los picos quedan mas cerca del observado que sin cascada (mas de 54 % del observado en el 1 % de dias mas altos).
+- 2: si la calibracion da n*k mayor de 1 dia.
