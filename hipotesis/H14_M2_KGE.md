@@ -1,6 +1,6 @@
 # H14: M2 calibrado con KGE en A (1999-2010) y evaluado en B (2011-2022)
 
-<!-- PENDIENTE: falta que Juan confirme la direccion de NSE y KGE en B frente a V1. Mientras diga PENDIENTE, 13_calibrar_m2.py no corre. -->
+Juan confirma la direccion y cierra la hipotesis (2026-12-08, 12:22 p. m.): "si". No autoriza aun correr KGE.
 
 Texto de Juan tal cual (2026-12-07, 7:05 p. m., y 2026-12-08, 12:21 p. m., hora de Colombia), escrito antes de calibrar,
 despues de la explicacion de Claude sobre NSE y KGE (Gupta et al. 2009). Detalle en
@@ -13,6 +13,7 @@ Que espero y en que direccion:
   ejemplo más falsos positivos"
 - Los falsos positivos: "le pega mas al NSE"
 - Parametro que agranda los picos: "k1"
+- En B, frente a V1: NSE menor y KGE mayor (pregunta de Claude confirmada por Juan: "si", 12:22 p. m.)
 
 Por que (mecanismo fisico): KGE exige que la variabilidad simulada iguale la observada (alfa = 1); NSE tiende a
 achatarla (resumen de la explicacion de Claude, aceptada por Juan).
