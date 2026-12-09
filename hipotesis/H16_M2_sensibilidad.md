@@ -1,6 +1,6 @@
 # H16: sensibilidad de M2 (V1 calibrado, sin recalibrar) y comparacion con M1 a P y ETp (enunciado 6.2)
 
-ESTADO: BORRADOR, falta que Juan la cierre ("hipotesis final"). No autoriza correr nada.
+Juan revisa el texto completo y cierra la hipotesis (2026-12-09, 8:34 a. m.): "Sure".
 
 Texto de Juan tal cual (2026-12-08, 5:33 p. m., a 2026-12-09, 8:32 a. m., hora de Colombia), escrito antes de correr
 la sensibilidad. Las preguntas y explicaciones de Claude estan en `informe/textos_juan/H16_sensibilidad_borrador_respuestas.md`.
