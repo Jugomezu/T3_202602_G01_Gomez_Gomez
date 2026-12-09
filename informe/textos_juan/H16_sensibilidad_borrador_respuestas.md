@@ -11,3 +11,4 @@ d. FC -50 % (2026-12-09, 8:24 a. m.): "Creo que cambiaría más Q5, y la ET baja
 e. k1 y k2 +50 %: "k1 mueve más los picos y k2 mueve más el flujo base"
 f. SM inicial: "SM inicial en 90% da más caudal en el caso de una tormenta porque SM está casi lleno, y como está casi lleno entonces no puede almacenar mucha más agua, por lo tanto más agua se irá en q"
 g. Criterio de cambio: "Dale" (pide ideas a Claude).
+h. M1 contra M2 (2026-12-09, 8:28 a. m.): "Creo que M2 es menos sensible a la lluvia, porque tiene más buffers en los cuales puede almacenarse, mientras que en M1 solo hay un tanque. En general creo que M1 será más sensible a cualquier cambio por esa misma razón."
