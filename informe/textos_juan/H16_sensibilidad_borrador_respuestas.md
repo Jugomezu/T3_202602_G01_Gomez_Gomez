@@ -13,3 +13,5 @@ f. SM inicial: "SM inicial en 90% da más caudal en el caso de una tormenta porq
 g. Criterio de cambio: "Dale" (pide ideas a Claude).
 h. M1 contra M2 (2026-12-09, 8:28 a. m.): "Creo que M2 es menos sensible a la lluvia, porque tiene más buffers en los cuales puede almacenarse, mientras que en M1 solo hay un tanque. En general creo que M1 será más sensible a cualquier cambio por esa misma razón."
 h (revision, 2026-12-09, 8:31 a. m., despues de la pregunta de Claude sobre ET y tanques): "En M1 toda el agua almacenada está disponible para ET, mientras que en M2 solo el agua de SM puede irse en ET. Por lo tanto creo que M1 podría suavizar la subida de P aumentando más ET. M2 también puede hacer eso pero como solo una fracción de su agua almacenada puede evaporarse, creo que tiene menos capacidad de suavizarlo"
+h: Juan confirma que la revision reemplaza la primera version (2026-12-09, 8:32 a. m.: "Si").
+g (2026-12-09, 8:32 a. m.): escoge las ideas 1, 2 y 3 de Claude.
