@@ -31,3 +31,25 @@ Que resultado me haria cambiar de idea (Juan escoge las ideas 1, 2 y 3 que le di
 1. Si la elasticidad de q a P sale menor o igual a 1.
 2. Si q cambia igual o mas con ETp +-10 % que con P +-10 %.
 3. Si con FC -50 % cambia mas Q95 que Q5, o si la ET sube.
+
+## Resultado contra la hipotesis (agregado 2026-12-09, DESPUES de correr; el texto de arriba no cambia)
+
+Fuente: hilo de M2, rama claude/project-thread-z3crla, commit 7664b2a (`codigo/19_sensibilidad_m2.py`,
+`resultados/m2/sensibilidad_*.csv`, `resultados/m1/sensibilidad_m1.csv`). Ojo con la convencion: en la hipotesis Q5 y
+Q95 son caudales de excedencia (Q5 = caudal alto, Q95 = caudal bajo), como se le explico a Juan; en los CSV del script 19
+Q5 y Q95 son percentiles (Q5 = caudal bajo, Q95 = caudal alto). Abajo se dice "caudal alto" y "caudal bajo".
+
+Veredicto: se cumple el criterio 3 (FC); los criterios 1 y 2 no se cumplen.
+- Elasticidad de q a P mayor que 1: si, 1.43 a 1.51 (P +10 % da q +14.9 %). Criterio 1 no se cumple.
+- ETp +10 % con efecto menor: si. ET real +6.0 % y q -4.5 %; P +10 % mueve q unas 3 veces mas. Criterio 2 no se cumple.
+- U cambia mas en proporcion: si. Con P +10 %: U +41.8 %, L +5.9 %, SM +3.5 %.
+- FC -50 % cambia mas el caudal alto: no. Caudal bajo -10.5 %, caudal alto +4.8 %. La ET baja, como se esperaba, pero
+  muy poco (-0.8 %). Se cumple el criterio 3: cambia mas el caudal bajo.
+- k2 mueve el flujo base: si. k2 x 0.5: caudal bajo +27.9 %, caudal alto -2.3 %.
+- k1 mueve los picos: no con esta metrica. k1 x 0.5: caudal bajo -7.2 %, caudal alto +2.6 %. El caudal alto es el
+  percentil 95 diario, no los picos de tormenta. PERC x 0.5: caudal bajo -9.4 %, L -38.6 %. q medio no cambia con k1 ni k2.
+- SM inicial 90 % da mas caudal: si. Evento de 30 dias desde 2011-04-07 (P 442 mm): pico 4.56, 10.75 y 17.45 mm/dia y
+  volumen 104, 224 y 366 mm con SM inicial de 10, 50 y 90 % de FC. El mecanismo no es el rebose (X = 0): es que la
+  fraccion de lluvia que va a U, R = P (SM/FC)^beta, crece con SM. Es una sola ventana, la de mayor P en 5 dias.
+- M1 menos sensible a P que M2: si. Elasticidad de M1 1.27 a 1.40 (M2 1.43 a 1.51); con P +10 % la ET de M1 sube 4.4 %
+  y la de M2 3.4 %. Con ETp +10 %: q -5.0 % en M1 y -4.5 % en M2.
