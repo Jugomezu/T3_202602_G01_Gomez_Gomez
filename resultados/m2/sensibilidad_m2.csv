@@ -1,4 +1,4 @@
-perturbacion,factor,q_medio,Q5,Q95,ET_real,SM_medio,U_medio,L_medio,qb_sobre_q,d_q_medio_pct,d_Q5_pct,d_Q95_pct,d_ET_real_pct,d_SM_medio_pct,d_U_medio_pct,d_L_medio_pct,d_qb_sobre_q_pct,elasticidad_q
+perturbacion,factor,q_medio,Q95_excedencia_bajo,Q5_excedencia_alto,ET_real,SM_medio,U_medio,L_medio,qb_sobre_q,d_q_medio_pct,d_Q95_excedencia_bajo_pct,d_Q5_excedencia_alto_pct,d_ET_real_pct,d_SM_medio_pct,d_U_medio_pct,d_L_medio_pct,d_qb_sobre_q_pct,elasticidad_q
 base,1.0,3.6464,1.11528,7.20633,2.7212,511.86346,4.01177,30.62311,0.74849,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,
 P,0.8,2.60331,0.80703,5.0216,2.4904,468.485,1.44296,25.5083,0.87329,-28.60621,-27.63949,-30.31687,-8.48181,-8.47462,-64.03183,-16.70243,16.67341,1.43031
 P,0.9,3.11658,0.96312,6.11003,2.61409,491.71119,2.57776,28.35662,0.81092,-14.52996,-13.64326,-15.21303,-3.93632,-3.93704,-35.7451,-7.40121,8.34064,1.453

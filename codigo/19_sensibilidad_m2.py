@@ -5,7 +5,8 @@ Perturbaciones permanentes (cada una por separado; se repite el calentamiento: l
 desde los mismos estados iniciales SM0 = FC/2, U0 = L0 = 0 y las estadisticas usan 1999-2022):
   P y ETp  x0.8, x0.9, x1.1, x1.2 (M2 y M1)          FC  x0.5, x0.75, x1.25, x1.5
   PERC, k1, k2  x0.5 y x1.5 (k2 < k1 se verifica; si una combinacion lo viola se salta y se avisa)
-Estadisticas de q simulado: media, Q5 y Q95 = percentiles 5 y 95 de q diario (Q5 = caudal bajo, Q95 = caudal alto);
+Estadisticas de q simulado: media y caudales de excedencia como en H16: Q5 = caudal alto (excedido 5 % del tiempo = percentil 95 de q diario),
+Q95 = caudal bajo (excedido 95 % = percentil 5);
 ET real media; almacenamientos medios SM, U, L (M2) o S (M1); elasticidad (dq/q)/(dX/X) respecto a la perturbacion.
 Evento controlado: la ventana de 30 dias que empieza 5 dias antes del mayor total de P en 5 dias (1999-2022); estados U y
 L de la corrida base al inicio de la ventana; SM inicial = 10, 50 y 90 % de FC; sin nuevo calentamiento.
@@ -40,7 +41,7 @@ def correr2(P, ETp, par):
 
 def estad2(s):
     s = s[s.index > CAL]
-    return {"q_medio": s.q.mean(), "Q5": s.q.quantile(0.05), "Q95": s.q.quantile(0.95), "ET_real": s.E.mean(),
+    return {"q_medio": s.q.mean(), "Q95_excedencia_bajo": s.q.quantile(0.05), "Q5_excedencia_alto": s.q.quantile(0.95), "ET_real": s.E.mean(),
             "SM_medio": s.SM.mean(), "U_medio": s.U.mean(), "L_medio": s.L.mean(), "qb_sobre_q": s.qb.sum() / s.q.sum()}
 
 
@@ -53,7 +54,7 @@ def correr1(P, ETp, p):
 
 def estad1(s):
     s = s[s.index > CAL]
-    return {"q_medio": s.q.mean(), "Q5": s.q.quantile(0.05), "Q95": s.q.quantile(0.95), "ET_real": s.E.mean(),
+    return {"q_medio": s.q.mean(), "Q95_excedencia_bajo": s.q.quantile(0.05), "Q5_excedencia_alto": s.q.quantile(0.95), "ET_real": s.E.mean(),
             "S_medio": s.S.mean()}
 
 
@@ -114,8 +115,8 @@ def main():
                    "qr_total_mm": s.qr.sum(), "R_total_mm": s.R.sum(), "X_total_mm": s.X.sum(), "ET_total_mm": s.E.sum()})
     pd.DataFrame(ev).round(4).to_csv(SALIDA / "m2/sensibilidad_evento_m2.csv", index=False)
     pd.set_option("display.width", 250)
-    print(t[["perturbacion", "factor", "q_medio", "Q5", "Q95", "ET_real", "SM_medio", "U_medio", "L_medio", "elasticidad_q"]].round(3))
-    print(t1[["perturbacion", "factor", "q_medio", "Q5", "Q95", "ET_real", "S_medio", "elasticidad_q"]].round(3))
+    print(t[["perturbacion", "factor", "q_medio", "Q95_excedencia_bajo", "Q5_excedencia_alto", "ET_real", "SM_medio", "U_medio", "L_medio", "elasticidad_q"]].round(3))
+    print(t1[["perturbacion", "factor", "q_medio", "Q95_excedencia_bajo", "Q5_excedencia_alto", "ET_real", "S_medio", "elasticidad_q"]].round(3))
     print(pd.DataFrame(ev).round(3))
 
 
