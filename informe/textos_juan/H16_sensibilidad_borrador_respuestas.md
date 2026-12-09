@@ -4,6 +4,10 @@ a. P +10 % (2026-12-08, 5:33 p. m.): "q sube más, creo que la elasticidad es ma
 a. Porque (2026-12-08, 9:02 p. m.): "Ni puta idea, explicame" (Claude explica el mecanismo; Juan lo pone en sus palabras).
 b. ETp +10 % (2026-12-08, 9:02 p. m.): "No se evapora 10% más, el efecto es menor porque la E es una fracción de la ETp"
 c. Almacenamiento que siente primero el cambio de P (2026-12-08, 9:02 p. m.): "U"
-a. Porque, en palabras de Juan tras la explicacion de Claude (2026-12-08, 9:08 p. m.): "La elasticidad sería mayor que 1 porque ya ET está limitada por energía, por lo que introducir más agua no aumentaría la ET, y entonces como q = P-ET y la ET no aumenta al introducir más agua, P aumentaría más de 10%"
+a. Porque, en palabras de Juan tras la explicacion de Claude (2026-12-08, 9:08 p. m.): "La elasticidad sería mayor que 1 porque ya ET está limitada por energía, por lo que introducir más agua no aumentaría la ET, y entonces como q = P-ET y la ET no aumenta al introducir más agua, P aumentaría más de 10%" -> Juan corrige (2026-12-09, 8:24 a. m.): "q aumentaría más de 10%"
 b. Numero (2026-12-08, 9:08 p. m.): "No iugh sin el numero" (se queda cualitativa).
 c. Precision (2026-12-08, 9:08 p. m.): confirma "Es eso bro": la lluvia entra primero a SM, pero U es el que mas cambia en proporcion.
+d. FC -50 % (2026-12-09, 8:24 a. m.): "Creo que cambiaría más Q5, y la ET bajaría porque habría menos agua disponible en momentos secos"
+e. k1 y k2 +50 %: "k1 mueve más los picos y k2 mueve más el flujo base"
+f. SM inicial: "SM inicial en 90% da más caudal en el caso de una tormenta porque SM está casi lleno, y como está casi lleno entonces no puede almacenar mucha más agua, por lo tanto más agua se irá en q"
+g. Criterio de cambio: "Dale" (pide ideas a Claude).
