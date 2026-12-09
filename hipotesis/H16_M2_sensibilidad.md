@@ -46,8 +46,8 @@ Veredicto: se cumple el criterio 3 (FC); los criterios 1 y 2 no se cumplen.
 - FC -50 % cambia mas el caudal alto: no. Caudal bajo -10.5 %, caudal alto +4.8 %. La ET baja, como se esperaba, pero
   muy poco (-0.8 %). Se cumple el criterio 3: cambia mas el caudal bajo.
 - k2 mueve el flujo base: si. k2 x 0.5: caudal bajo +27.9 %, caudal alto -2.3 %.
-- k1 mueve los picos: no con esta metrica. k1 x 0.5: caudal bajo -7.2 %, caudal alto +2.6 %. El caudal alto es el
-  percentil 95 diario, no los picos de tormenta. PERC x 0.5: caudal bajo -9.4 %, L -38.6 %. q medio no cambia con k1 ni k2.
+- k1 mueve los picos: si. k1 x 0.5: caudal alto -7.2 %, caudal bajo +2.6 % (corregido 2026-12-09: la primera version
+  de esta seccion tenia los dos al reves). El caudal alto es el percentil 95 diario, no los picos de tormenta. PERC x 0.5: caudal bajo -9.4 %, L -38.6 %. q medio no cambia con k1 ni k2.
 - SM inicial 90 % da mas caudal: si. Evento de 30 dias desde 2011-04-07 (P 442 mm): pico 4.56, 10.75 y 17.45 mm/dia y
   volumen 104, 224 y 366 mm con SM inicial de 10, 50 y 90 % de FC. El mecanismo no es el rebose (X = 0): es que la
   fraccion de lluvia que va a U, R = P (SM/FC)^beta, crece con SM. Es una sola ventana, la de mayor P en 5 dias.
