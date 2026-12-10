@@ -49,6 +49,7 @@ python codigo/17_diagnostico_m2_v1.py                                        # d
 python codigo/18_calibrar_m2_nash.py                                         # M2 con cascada de Nash (exige hipotesis/H15 con commit); --sintetico = prueba
 python codigo/19_sensibilidad_m2.py                                         # sensibilidad de M2 (6.2, H16) y M1 a P y ETp, sin recalibrar; evento con SM inicial 10/50/90 % de FC
 python codigo/20_equifinalidad_m2.py                                        # equifinalidad de M2 (6.3, H17): 2000 juegos por hipercubo latino, aceptables, correlaciones, envolventes en B
+python codigo/20_equifinalidad_m2.py 200000                                  # prueba de robustez (D-M2c): salidas con sufijo _200k, ~30 min en 4 nucleos
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/14_balance_anual.py                                          # balance anual medio, seccion 2 (D-S2a)
 python codigo/15_traza_m1_controles_excel.py                               # hoja de 3A.3: efecto de cada control de M1 (formulas)

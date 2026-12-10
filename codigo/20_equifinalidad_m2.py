@@ -7,9 +7,14 @@ Aceptable: NSE en el bloque A (1999-2010) >= NSE optimo de V1 en A - 0.06. Si sa
 Reporta: numero y % de aceptables, dispersion de cada parametro entre aceptables (IQR/rango y min-max/rango del CSV),
 correlaciones (Pearson y Spearman) y envolventes (min-max dia a dia) de q, ET real y SM en el bloque B, con su ancho relativo.
 Las envolventes son rangos entre juegos aceptables, no intervalos de confianza.
-Uso: python codigo/20_equifinalidad_m2.py   Salidas (resultados/m2/): equifinalidad_muestra.csv, equifinalidad_resumen.csv,
-  equifinalidad_correlaciones.csv, equifinalidad_envolventes_B.csv (diario)
+Prueba de robustez (D-M2c): python codigo/20_equifinalidad_m2.py 200000 -> mismo metodo y semilla, salidas con sufijo _200k
+(la muestra de 2000 es la oficial de H17); en envolventes solo se guardan los aceptables.
+Uso: python codigo/20_equifinalidad_m2.py [N]   Salidas (resultados/m2/): equifinalidad_muestra{sufijo}.csv, equifinalidad_resumen{sufijo}.csv,
+  equifinalidad_correlaciones{sufijo}.csv, equifinalidad_envolventes_B{sufijo}.csv (diario)
 """
+import sys
+from multiprocessing import Pool
+
 import numpy as np
 import pandas as pd
 from scipy.stats import qmc
@@ -24,7 +29,26 @@ A, B = ("1999-01-01", "2010-12-31"), ("2011-01-01", "2022-12-31")
 SALIDA = f.RAIZ / "resultados/m2"
 
 
-def main():
+FZ = None
+
+
+def _simular_nse(args):
+    """NSE en A de un bloque de juegos (para el Pool; cada proceso lee los forzantes una vez)."""
+    filas, en_A, q_obs_A = args
+    out = []
+    for fila in filas:
+        par = dict(zip(PARAMETROS, fila))
+        s = simular_m2(FZ.P, FZ.ETp, par, SM0=par["FC"] / 2, U0=0.0, L0=0.0)
+        out.append(nse(s.q.to_numpy()[en_A], q_obs_A))
+    return out
+
+
+def _iniciar():
+    global FZ
+    FZ = pd.read_csv(f.RAIZ / "resultados/forzantes/forzantes_cuenca_diaria.csv", parse_dates=["fecha"], index_col="fecha")
+
+
+def main(N0=N0):
     fz = pd.read_csv(f.RAIZ / "resultados/forzantes/forzantes_cuenca_diaria.csv", parse_dates=["fecha"], index_col="fecha")
     rg = pd.read_csv(f.RAIZ / "parametros/rangos_M2.csv", index_col="parametro").loc[list(PARAMETROS)]
     nse_v1 = float(pd.read_csv(SALIDA / "calibracion_V1.csv", index_col=0)["valor"]["cal_NSE"])
@@ -32,22 +56,26 @@ def main():
     en_A, en_B = (fz.index >= A[0]) & (fz.index <= A[1]), (fz.index >= B[0]) & (fz.index <= B[1])
     q_obs_A = fz.q_obs[en_A].to_numpy()
     n = N0
+    sufijo = "" if N0 == 2000 else f"_{N0 // 1000}k"
     while True:
         u = qmc.LatinHypercube(d=len(PARAMETROS), seed=SEMILLA).random(n)
         x = qmc.scale(u, rg.minimo.to_numpy(), rg.maximo.to_numpy())
         m = pd.DataFrame(x, columns=list(PARAMETROS))
         m["k2_menor_k1"] = m.k2 < m.k1
         m["NSE_A"] = np.nan
-        for i in m.index[m.k2_menor_k1]:
-            par = {p: m.at[i, p] for p in PARAMETROS}
-            s = simular_m2(fz.P, fz.ETp, par, SM0=par["FC"] / 2, U0=0.0, L0=0.0)
-            m.at[i, "NSE_A"] = nse(s.q.to_numpy()[en_A], q_obs_A)
+        validos = m.index[m.k2_menor_k1]
+        trozos = np.array_split(validos, max(1, len(validos) // 500))
+        with Pool(initializer=_iniciar) as pool:
+            res_nse = pool.map(_simular_nse, [([tuple(m.loc[t, list(PARAMETROS)].to_numpy()) for t in tr], en_A, q_obs_A)
+                                             for tr in trozos])
+        m.loc[validos, "NSE_A"] = np.concatenate(res_nse)
         m["aceptable"] = m.NSE_A >= umbral
         if m.aceptable.sum() >= MIN_ACEPT or n >= N_MAX:
             break
         n *= 2
     ac = m[m.aceptable]
-    m.round(6).to_csv(SALIDA / "equifinalidad_muestra.csv", index=False)
+    (m if N0 == 2000 else m[m.aceptable]).round(6).to_csv(
+        SALIDA / f"equifinalidad_muestra{sufijo}.csv", index=False)
     res = {"juegos_muestreados": n, "validos_k2_menor_k1": int(m.k2_menor_k1.sum()), "NSE_V1_A": nse_v1, "umbral_NSE_A": umbral,
            "aceptables": len(ac), "aceptables_pct_de_validos": 100 * len(ac) / m.k2_menor_k1.sum(),
            "aceptables_pct_de_muestreados": 100 * len(ac) / n, "NSE_A_max_muestra": m.NSE_A.max(), "semilla": SEMILLA}
@@ -74,13 +102,13 @@ def main():
         res[f"{nom}_media_B_min"], res[f"{nom}_media_B_max"] = medias.min(), medias.max()
         res[f"{nom}_media_B_ancho_rel"] = (medias.max() - medias.min()) / np.median(medias)
     env["q_obs"] = fz.q_obs[en_B]
-    env.round(5).to_csv(SALIDA / "equifinalidad_envolventes_B.csv")
+    env.round(5).to_csv(SALIDA / f"equifinalidad_envolventes_B{sufijo}.csv")
     c = pd.concat({"pearson": ac[list(PARAMETROS)].corr(), "spearman": ac[list(PARAMETROS)].corr("spearman")})
-    c.round(3).to_csv(SALIDA / "equifinalidad_correlaciones.csv")
-    pd.Series(res).to_frame("valor").to_csv(SALIDA / "equifinalidad_resumen.csv")
+    c.round(3).to_csv(SALIDA / f"equifinalidad_correlaciones{sufijo}.csv")
+    pd.Series(res).to_frame("valor").to_csv(SALIDA / f"equifinalidad_resumen{sufijo}.csv")
     pd.set_option("display.width", 200)
     print(pd.Series(res).to_string()); print(c.round(2).to_string())
 
 
 if __name__ == "__main__":
-    main()
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else N0)
