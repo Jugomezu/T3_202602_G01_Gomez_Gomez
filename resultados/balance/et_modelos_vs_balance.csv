@@ -1,0 +1,6 @@
+modelo,ET_real_modelo_mm_ano,q_sim_mm_ano,ET_modelo_sobre_ETp,dif_vs_P_menos_q_mm,dif_vs_budyko_fu_mm,dif_vs_productos_T2_mm
+M1 (V1),917.0,1398.7,0.784,-60.9,-117.4,-214.9
+"M2 (V1, NSE)",992.9,1320.2,0.849,14.9,-41.5,-139.0
+M2 (KGE),993.1,1322.0,0.849,15.2,-41.3,-138.8
+M2 con Nash,1008.9,1306.5,0.862,30.9,-25.5,-123.0
+referencias (seccion 2),,1331.543,,977.981,1034.431,1131.973
