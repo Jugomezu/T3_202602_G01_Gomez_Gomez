@@ -5,3 +5,4 @@ b. Cuantos pasan: "Imagino que pasan pocos, existen muchas combinaiones posibles
 c. Parametro que mas varia: "Parece que el que más varía es FC, y supongo que será compensado por cambios en otros parámetros"
 d. Envolventes: "Daem ideas" (pide ayuda a Claude).
 d. Envolventes (2026-12-09, 7:00 p. m., despues de la pista de Claude): "q tendría la menor envolvente, porque es la variable para la que se optimiza. ET depende principalmente de q, que ya definimos que debería ajustar bien, y P, que es un dato de entrada y no depende del modelo. Por lo tanto creo que las envolventes serán más anchas en SM y se compensarán con otros parámetros."
+e. Criterio de cambio (2026-12-10, 4:12 p. m.): "Definitivamente me sorprendería si muchos pasan, también la 2." (ideas 1 y 2 de Claude)
