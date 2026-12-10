@@ -1,0 +1,86 @@
+"""Equifinalidad de M2 (enunciado 6.3, hipotesis H17): muestreo independiente de la calibracion.
+
+2000 juegos por hipercubo latino (scipy.stats.qmc, semilla 42) dentro de parametros/rangos_M2.csv (6 parametros de M2, sin
+Nash); se descartan los que no cumplen k2 < k1. Cada juego corre 1998-2022 (1998 = calentamiento, SM0 = FC/2, U0 = L0 = 0).
+Aceptable: NSE en el bloque A (1999-2010) >= NSE optimo de V1 en A - 0.06. Si salen menos de 20 se amplia la muestra
+(se duplica con la misma semilla hasta 20 aceptables o 16 000 juegos).
+Reporta: numero y % de aceptables, dispersion de cada parametro entre aceptables (IQR/rango y min-max/rango del CSV),
+correlaciones (Pearson y Spearman) y envolventes (min-max dia a dia) de q, ET real y SM en el bloque B, con su ancho relativo.
+Las envolventes son rangos entre juegos aceptables, no intervalos de confianza.
+Uso: python codigo/20_equifinalidad_m2.py   Salidas (resultados/m2/): equifinalidad_muestra.csv, equifinalidad_resumen.csv,
+  equifinalidad_correlaciones.csv, equifinalidad_envolventes_B.csv (diario)
+"""
+import numpy as np
+import pandas as pd
+from scipy.stats import qmc
+
+import forzantes as f
+from metricas import nse
+from modelo_m2 import PARAMETROS, simular_m2
+
+SEMILLA = 42
+N0, N_MAX, MARGEN, MIN_ACEPT = 2000, 16000, 0.06, 20
+A, B = ("1999-01-01", "2010-12-31"), ("2011-01-01", "2022-12-31")
+SALIDA = f.RAIZ / "resultados/m2"
+
+
+def main():
+    fz = pd.read_csv(f.RAIZ / "resultados/forzantes/forzantes_cuenca_diaria.csv", parse_dates=["fecha"], index_col="fecha")
+    rg = pd.read_csv(f.RAIZ / "parametros/rangos_M2.csv", index_col="parametro").loc[list(PARAMETROS)]
+    nse_v1 = float(pd.read_csv(SALIDA / "calibracion_V1.csv", index_col=0)["valor"]["cal_NSE"])
+    umbral = nse_v1 - MARGEN
+    en_A, en_B = (fz.index >= A[0]) & (fz.index <= A[1]), (fz.index >= B[0]) & (fz.index <= B[1])
+    q_obs_A = fz.q_obs[en_A].to_numpy()
+    n = N0
+    while True:
+        u = qmc.LatinHypercube(d=len(PARAMETROS), seed=SEMILLA).random(n)
+        x = qmc.scale(u, rg.minimo.to_numpy(), rg.maximo.to_numpy())
+        m = pd.DataFrame(x, columns=list(PARAMETROS))
+        m["k2_menor_k1"] = m.k2 < m.k1
+        m["NSE_A"] = np.nan
+        for i in m.index[m.k2_menor_k1]:
+            par = {p: m.at[i, p] for p in PARAMETROS}
+            s = simular_m2(fz.P, fz.ETp, par, SM0=par["FC"] / 2, U0=0.0, L0=0.0)
+            m.at[i, "NSE_A"] = nse(s.q.to_numpy()[en_A], q_obs_A)
+        m["aceptable"] = m.NSE_A >= umbral
+        if m.aceptable.sum() >= MIN_ACEPT or n >= N_MAX:
+            break
+        n *= 2
+    ac = m[m.aceptable]
+    m.round(6).to_csv(SALIDA / "equifinalidad_muestra.csv", index=False)
+    res = {"juegos_muestreados": n, "validos_k2_menor_k1": int(m.k2_menor_k1.sum()), "NSE_V1_A": nse_v1, "umbral_NSE_A": umbral,
+           "aceptables": len(ac), "aceptables_pct_de_validos": 100 * len(ac) / m.k2_menor_k1.sum(),
+           "aceptables_pct_de_muestreados": 100 * len(ac) / n, "NSE_A_max_muestra": m.NSE_A.max(), "semilla": SEMILLA}
+    for p in PARAMETROS:
+        r = rg.at[p, "maximo"] - rg.at[p, "minimo"]
+        q1, q3 = ac[p].quantile([0.25, 0.75])
+        res[f"{p}_IQR_sobre_rango"] = (q3 - q1) / r
+        res[f"{p}_minmax_sobre_rango"] = (ac[p].max() - ac[p].min()) / r
+        res[f"{p}_min"], res[f"{p}_mediana"], res[f"{p}_max"] = ac[p].min(), ac[p].median(), ac[p].max()
+    # envolventes en B
+    qs, es, sms = [], [], []
+    for _, fila in ac.iterrows():
+        par = {p: fila[p] for p in PARAMETROS}
+        s = simular_m2(fz.P, fz.ETp, par, SM0=par["FC"] / 2, U0=0.0, L0=0.0).loc[B[0]:B[1]]
+        qs.append(s.q.to_numpy()); es.append(s.E.to_numpy()); sms.append(s.SM.to_numpy())
+    idx = fz.index[en_B]
+    env = pd.DataFrame(index=idx)
+    for nom, a in (("q", qs), ("ET", es), ("SM", sms)):
+        a = np.array(a)
+        env[f"{nom}_min"], env[f"{nom}_mediana"], env[f"{nom}_max"] = a.min(0), np.median(a, 0), a.max(0)
+        # ancho relativo: promedio del ancho (max-min) sobre el promedio de la mediana; y del ancho del promedio de B
+        res[f"{nom}_ancho_rel_diario"] = float((a.max(0) - a.min(0)).mean() / np.median(a, 0).mean())
+        medias = a.mean(1)
+        res[f"{nom}_media_B_min"], res[f"{nom}_media_B_max"] = medias.min(), medias.max()
+        res[f"{nom}_media_B_ancho_rel"] = (medias.max() - medias.min()) / np.median(medias)
+    env["q_obs"] = fz.q_obs[en_B]
+    env.round(5).to_csv(SALIDA / "equifinalidad_envolventes_B.csv")
+    c = pd.concat({"pearson": ac[list(PARAMETROS)].corr(), "spearman": ac[list(PARAMETROS)].corr("spearman")})
+    c.round(3).to_csv(SALIDA / "equifinalidad_correlaciones.csv")
+    pd.Series(res).to_frame("valor").to_csv(SALIDA / "equifinalidad_resumen.csv")
+    pd.set_option("display.width", 200)
+    print(pd.Series(res).to_string()); print(c.round(2).to_string())
+
+
+if __name__ == "__main__":
+    main()

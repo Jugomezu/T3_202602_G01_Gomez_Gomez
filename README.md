@@ -48,6 +48,7 @@ python codigo/16_esquema_m2.py                                              # es
 python codigo/17_diagnostico_m2_v1.py                                        # diagnostico de M2 V1: errores que se compensan, equifinalidad
 python codigo/18_calibrar_m2_nash.py                                         # M2 con cascada de Nash (exige hipotesis/H15 con commit); --sintetico = prueba
 python codigo/19_sensibilidad_m2.py                                         # sensibilidad de M2 (6.2, H16) y M1 a P y ETp, sin recalibrar; evento con SM inicial 10/50/90 % de FC
+python codigo/20_equifinalidad_m2.py                                        # equifinalidad de M2 (6.3, H17): 2000 juegos por hipercubo latino, aceptables, correlaciones, envolventes en B
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/14_balance_anual.py                                          # balance anual medio, seccion 2 (D-S2a)
 python codigo/15_traza_m1_controles_excel.py                               # hoja de 3A.3: efecto de cada control de M1 (formulas)
@@ -63,6 +64,7 @@ _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
 | `codigo/10_calibrar_m1.py` | 20261205 | evolucion diferencial de M1 (V1) |
 | `codigo/13_calibrar_m2.py` | 20261206 | evolucion diferencial de M2 (V1, V2, V3, V4, KGE) |
 | `codigo/18_calibrar_m2_nash.py` | 20261206 | evolucion diferencial de M2 con cascada de Nash (8 parametros, H15) |
+| `codigo/20_equifinalidad_m2.py` | 42 | hipercubo latino de 2000 juegos de M2 (H17; semilla escogida por Juan) |
 
 ## Fuentes de datos
 | Dato | Origen |
