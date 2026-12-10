@@ -6,7 +6,7 @@ Aceptable: NSE en el bloque A (1999-2010) >= NSE optimo de V1 en A - 0.06. Si sa
 (se duplica con la misma semilla hasta 20 aceptables o 16 000 juegos).
 Reporta: numero y % de aceptables, dispersion de cada parametro entre aceptables (IQR/rango y min-max/rango del CSV),
 correlaciones (Pearson y Spearman) y envolventes (min-max dia a dia) de q, ET real y SM en el bloque B, con su ancho relativo.
-Las envolventes son rangos entre juegos aceptables, no intervalos de confianza.
+Las envolventes son rangos entre juegos aceptables, no intervalos de confianza. Ademas de min-max, la envolvente 5-95 %\n(percentiles 5 y 95 entre aceptables, dia a dia; D-M2d).
 Prueba de robustez (D-M2c): python codigo/20_equifinalidad_m2.py 200000 -> mismo metodo y semilla, salidas con sufijo _200k
 (la muestra de 2000 es la oficial de H17); en envolventes solo se guardan los aceptables.
 Uso: python codigo/20_equifinalidad_m2.py [N]   Salidas (resultados/m2/): equifinalidad_muestra{sufijo}.csv, equifinalidad_resumen{sufijo}.csv,
@@ -96,6 +96,11 @@ def main(N0=N0):
     for nom, a in (("q", qs), ("ET", es), ("SM", sms)):
         a = np.array(a)
         env[f"{nom}_min"], env[f"{nom}_mediana"], env[f"{nom}_max"] = a.min(0), np.median(a, 0), a.max(0)
+        env[f"{nom}_p05"], env[f"{nom}_p95"] = np.percentile(a, 5, axis=0), np.percentile(a, 95, axis=0)   # D-M2d
+        res[f"{nom}_p05p95_ancho_rel_diario"] = float((env[f"{nom}_p95"] - env[f"{nom}_p05"]).mean() / np.median(a, 0).mean())
+        mm = a.mean(1)
+        res[f"{nom}_media_B_p05"], res[f"{nom}_media_B_p95"] = np.percentile(mm, 5), np.percentile(mm, 95)
+        res[f"{nom}_media_B_p05p95_ancho_rel"] = (res[f"{nom}_media_B_p95"] - res[f"{nom}_media_B_p05"]) / np.median(mm)
         # ancho relativo: promedio del ancho (max-min) sobre el promedio de la mediana; y del ancho del promedio de B
         res[f"{nom}_ancho_rel_diario"] = float((a.max(0) - a.min(0)).mean() / np.median(a, 0).mean())
         medias = a.mean(1)
