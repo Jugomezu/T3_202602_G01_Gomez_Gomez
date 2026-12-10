@@ -52,6 +52,20 @@ def rio(ax, x, y, texto_abajo):
         ax.text(x, y - 0.85, texto_abajo, ha="center", va="top", fontsize=10.5, color=C_TEXTO)
 
 
+def pesos_ejemplo(n, k_dias, n_dias):
+    """Fraccion de un pulso de qr que sale cada dia de una cascada de n tanques iguales (n entero).
+
+    F(t) = 1 - exp(-t/k) * sum_{i<n} (t/k)^i / i!  es la fraccion que ya salio a los t dias (gamma con forma n);
+    lo que sale el dia j es F(j+1) - F(j). Mismo calculo que `nash.pesos_nash`, escrito a mano para la figura.
+    """
+    from math import exp, factorial
+
+    def F(t):
+        return 1.0 - exp(-t / k_dias) * sum((t / k_dias) ** i / factorial(i) for i in range(n))
+
+    return [F(j + 1) - F(j) for j in range(n_dias)]
+
+
 def dibujar_m1():
     """M1: un solo tanque S. Entra P, salen E (limitada por W/Sc) y q (fraccion k de lo que queda)."""
     fig, ax = plt.subplots(figsize=(8.6, 4.6))
@@ -83,7 +97,7 @@ def dibujar_m1():
 
 def dibujar_m2_nash():
     """M2 igual que en el esquema 16, con la cascada de Nash (n tanques iguales, constante k) sobre qr."""
-    fig, ax = plt.subplots(figsize=(11.6, 5.3))
+    fig, (ax, ax_ej) = plt.subplots(2, 1, figsize=(11.6, 8.4), gridspec_kw={"height_ratios": [5.3, 2.6]})
     ax.set_xlim(0, 15.6)
     ax.set_ylim(0, 6.8)
     ax.axis("off")
@@ -113,7 +127,7 @@ def dibujar_m2_nash():
     ax.text(x0 + 3 * paso - 0.15, 4.6, "…", fontsize=16, color=C_NASH, va="center")
     ax.text(x0 + 1.25, 5.25, "cascada de Nash · n tanques", ha="center", va="bottom", fontsize=12,
             fontweight="bold", color=C_TEXTO)
-    ax.text(x0 + 1.25, 4.1, "cada tanque: salida = S/k\nn y k calibrados; retraso medio n·k\nqr transitado = Σ w_j · qr(t−j)",
+    ax.text(x0 + 1.5, 4.1, "cada tanque suelta S/k por día: el agua tarda\nen cruzar los n tanques (retraso medio n·k)",
             ha="center", va="top", fontsize=10.2, color=C_TEXTO)
 
     # Salidas al rio
@@ -124,6 +138,25 @@ def dibujar_m2_nash():
 
     ax.text(0.6, 0.12, "Un día: R, X y E salen de SM; D, qr y qb de U y L; qr pasa por la cascada, qb no. "
             "Todo en mm/día. Niveles ilustrativos.", fontsize=9.5, color="#4a5560", ha="left")
+
+    # Panel de abajo: que le hace la cascada a un pulso de qr (ejemplo ilustrativo n = 2, k = 1 dia, pulso de 10 mm)
+    pesos = pesos_ejemplo(n=2, k_dias=1.0, n_dias=6)
+    dias = list(range(len(pesos)))
+    sale = [10.0 * w for w in pesos]
+    ax_ej.bar([d - 0.2 for d in dias], [10.0] + [0.0] * (len(dias) - 1), width=0.38, color=C_RAPIDO,
+              label="qr que sale de U (entra a la cascada)")
+    ax_ej.bar([d + 0.2 for d in dias], sale, width=0.38, color=C_NASH, label="qr que llega al río (sale de la cascada)")
+    for d, v in zip(dias, sale):
+        ax_ej.text(d + 0.2, v + 0.2, f"{v:.1f}", ha="center", va="bottom", fontsize=9, color=C_TEXTO)
+    ax_ej.set_xticks(dias)
+    ax_ej.set_xticklabels(["día t"] + [f"t+{d}" for d in dias[1:]], fontsize=10)
+    ax_ej.set_ylabel("mm", fontsize=10)
+    ax_ej.set_ylim(0, 11.5)
+    ax_ej.spines[["top", "right"]].set_visible(False)
+    ax_ej.legend(fontsize=9.5, frameon=False, loc="upper right")
+    ax_ej.set_title("Qué hace la cascada: un pulso de 10 mm de qr en el día t (ejemplo n = 2, k = 1 día). "
+                    "Sale el mismo volumen (10 mm), pero repartido en varios días: más tarde y más bajo.",
+                    fontsize=10.2, loc="left", color=C_TEXTO)
     fig.tight_layout()
     return fig
 
