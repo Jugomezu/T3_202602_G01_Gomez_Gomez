@@ -27,3 +27,24 @@ Que resultado me haria cambiar de idea: "Definitivamente me sorprendería si muc
 de Claude):
 1. Si pasan muchos, mas del 10 % de los 2000.
 2. Si FC no es el que mas varia (dispersion de los aceptables como fraccion de su rango), o si no aparece correlacion entre FC y ningun otro parametro.
+
+## Resultado contra la hipotesis (agregado 2026-12-10, DESPUES de correr; el texto de arriba no cambia)
+
+Fuente: hilo de M2, rama claude/project-thread-z3crla, commit 3c1da6b (`codigo/20_*`, `resultados/m2/equifinalidad_*.csv`).
+Muestra: 2000 juegos (LHS, semilla 42), 1717 con k2 < k1. Umbral: NSE en A >= 0.6195 - 0.06 = 0.559. El mejor juego
+muestreado llego a NSE 0.607 (no alcanza el optimo de V1).
+
+Veredicto: se cumple la primera parte del criterio 2 (FC no es el que mas varia); el criterio 1 no se cumple.
+- Pasan pocos: si. 61 aceptables = 3.6 % de los validos (3.05 % de los 2000); 20 o mas, no se amplio la muestra.
+  Criterio 1 (mas del 10 %) no se cumple.
+- FC es el que mas varia: no. Dispersion entre aceptables como fraccion del rango (IQR | min-max): FC 0.38 | 0.96,
+  beta 0.19 | 0.67, LP 0.37 | 0.99, PERC 0.52 | 0.97, k1 0.11 | 0.29, k2 0.25 | 0.78. Por IQR lo supera PERC; por
+  min-max FC, LP y PERC empatan casi (0.96-0.99). k1 es el mejor identificado. FC aceptable de 54 a 791 mm.
+- FC compensado por otros parametros: si. Correlaciones (Pearson; Spearman parecido): FC-beta 0.61, FC-LP 0.38,
+  FC-k2 0.32, FC-PERC 0.10, FC-k1 0.09. Otras: beta-LP 0.54, PERC-k1 0.58, PERC-k2 0.53.
+- Envolvente mas ancha en SM: si. Ancho relativo diario en B (media del ancho min-max / media de la mediana): SM 1.70,
+  q 0.51, ET 0.34. En medias del bloque B: SM 22-649 mm (1.73), ET 2.36-3.20 mm/dia (0.29), q 3.08-3.91 mm/dia (0.25).
+- q con la envolvente mas angosta: depende de la escala. En la media de B si (0.25 contra 0.29 de ET); dia a dia no
+  (ET 0.34 contra q 0.51).
+- Cuidados: 61 juegos son pocos; los aceptables se escogen solo por NSE en A; las envolventes son rangos, no intervalos
+  de confianza.
