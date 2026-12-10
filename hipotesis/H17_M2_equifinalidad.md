@@ -26,4 +26,4 @@ Que espero y en que direccion:
 Que resultado me haria cambiar de idea: "Definitivamente me sorprendería si muchos pasan, también la 2." (ideas 1 y 2
 de Claude):
 1. Si pasan muchos, mas del 10 % de los 2000.
-2. Si FC no es el que mas varia, o si no aparece correlacion entre FC y ningun otro parametro.
+2. Si FC no es el que mas varia (dispersion de los aceptables como fraccion de su rango), o si no aparece correlacion entre FC y ningun otro parametro.
