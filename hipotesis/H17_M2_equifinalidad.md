@@ -48,3 +48,22 @@ Veredicto: se cumple la primera parte del criterio 2 (FC no es el que mas varia)
   (ET 0.34 contra q 0.51).
 - Cuidados: 61 juegos son pocos; los aceptables se escogen solo por NSE en A; las envolventes son rangos, no intervalos
   de confianza.
+
+## Prueba de robustez con 200 000 juegos (D-M2c; agregado 2026-12-10, despues de correr)
+
+Fuente: hilo de M2, rama claude/project-thread-z3crla, commit db4bbb3 (`resultados/m2/equifinalidad_*_200k.csv`). Mismo
+metodo y semilla; la muestra oficial de 2000 no cambia.
+- Aceptables: 5069 = 2.96 % de 171 234 validos (2000 juegos: 3.55 %). Mejor NSE en A 0.6144 (optimo V1 0.6195). El
+  criterio 1 sigue sin cumplirse.
+- Dispersion (IQR | min-max, fraccion del rango): FC 0.35 | 1.00, beta 0.25 | 0.99, LP 0.40 | 1.00, PERC 0.50 | 1.00,
+  k1 0.10 | 0.54, k2 0.27 | 0.91. FC sigue sin ser el que mas varia (PERC y LP lo superan por IQR); k1 sigue siendo el
+  mejor identificado. FC aceptable de 31 a 800 mm, todo el rango.
+- Correlaciones de FC (Pearson): beta 0.31, k2 0.17, LP 0.12, k1 0.10, PERC 0.03 (con 2000: 0.61, 0.32, 0.38). Con la
+  muestra grande la compensacion de FC con otros parametros se debilita: queda clara solo con beta. Las mas fuertes:
+  beta-LP 0.62, PERC-k1 0.51, PERC-k2 0.43, k1-k2 0.40.
+- Envolventes min-max en B (ancho diario | ancho de la media de B): q 0.72 | 0.29, ET 0.45 | 0.34, SM 1.92 | 1.91.
+  SM sigue siendo la mas ancha. Las envolventes min-max se ensanchan al haber mas juegos (el min y el max dependen del
+  tamano de la muestra).
+- Conclusiones de H17 que se sostienen: pasan pocos (~3 %), FC no es el que mas varia, k1 es el mejor identificado, SM
+  tiene la envolvente mas ancha. La que cambia: FC compensado por otros parametros, que con 2000 juegos parecia clara
+  (beta, LP, k2) y con 200 000 queda solo con beta (0.31).
