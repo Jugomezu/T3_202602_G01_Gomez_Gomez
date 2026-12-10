@@ -67,3 +67,13 @@ metodo y semilla; la muestra oficial de 2000 no cambia.
 - Conclusiones de H17 que se sostienen: pasan pocos (~3 %), FC no es el que mas varia, k1 es el mejor identificado, SM
   tiene la envolvente mas ancha. La que cambia: FC compensado por otros parametros, que con 2000 juegos parecia clara
   (beta, LP, k2) y con 200 000 queda solo con beta (0.31).
+
+## Envolventes 5-95 % de juegos aceptables (D-M2d; agregado 2026-12-10, despues de correr)
+
+Fuente: hilo de M2, rama claude/project-thread-z3crla, commit 0f5ca27 (`resultados/m2/equifinalidad_envolventes_B*.csv`,
+`equifinalidad_resumen*.csv`). Ancho relativo en B (diario | media de B), percentiles 5-95 % de los aceptables:
+- 2000 juegos (61 aceptables): q 0.36 | 0.22, ET 0.27 | 0.26, SM 1.40 | 1.39.
+- 200 000 juegos (5069 aceptables): q 0.38 | 0.22, ET 0.27 | 0.25, SM 1.40 | 1.40.
+Con 5-95 % las dos muestras dan casi el mismo ancho (el min-max crecia con el tamano de la muestra). SM es la mas ancha
+(como esperaba Juan); la mas angosta es ET dia a dia, y q y ET quedan casi iguales en la media de B. Rotulo: "envolvente
+5-95 % de juegos aceptables", no intervalo de confianza.
