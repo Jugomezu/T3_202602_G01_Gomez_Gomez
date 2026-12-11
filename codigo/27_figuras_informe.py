@@ -12,7 +12,7 @@ Figuras (en figuras/, PDF para LaTeX y PNG para revisar):
 - fig_sensibilidad: cambio porcentual de q medio, caudal alto, caudal bajo y ET de M2 (6.2, H16), y M1 en P y ETp.
 - fig_equifinalidad: parametros de los 61 juegos aceptables (H17) y envolventes 5-95 % de q, ET y SM en B (D-M2d).
 
-Uso: python codigo/25_figuras_informe.py
+Uso: python codigo/27_figuras_informe.py
 """
 from pathlib import Path
 

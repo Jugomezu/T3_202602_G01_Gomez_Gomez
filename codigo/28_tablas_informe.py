@@ -3,7 +3,7 @@
 Asi ninguna cifra de las tablas se copia a mano: si un resultado cambia, se vuelve a correr este script y el informe
 toma la cifra nueva. Cada tabla queda en informe/tablas/<nombre>.tex y el informe la incluye con \\input.
 
-Uso: python codigo/26_tablas_informe.py
+Uso: python codigo/28_tablas_informe.py
 """
 from pathlib import Path
 

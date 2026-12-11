@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Compila el informe: regenera figuras y tablas desde resultados/, convierte a LaTeX los anexos escritos en Markdown y
+# Compila el informe (scripts 27 y 28): regenera figuras y tablas desde resultados/, convierte a LaTeX los anexos escritos en Markdown y
 # corre pdflatex dos veces (la segunda resuelve referencias cruzadas e indice).
 # Requiere: python con requirements.txt, pandoc (>= 3) y TeX Live con babel-spanish, fvextra, placeins y booktabs.
 # Uso, desde la raiz del repositorio: bash informe/compilar.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-python codigo/25_figuras_informe.py
-python codigo/26_tablas_informe.py
+python codigo/27_figuras_informe.py
+python codigo/28_tablas_informe.py
 
 mkdir -p informe/anexos_tex
 for md in informe/tabla_proceso_ecuacion.md informe/tabla_balance_codigo.md informe/arquitectura_3A1.md \
