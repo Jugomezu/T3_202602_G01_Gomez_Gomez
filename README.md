@@ -10,7 +10,7 @@ tanques para la cuenca del rio Fonce hasta San Gil (CAMELS-COL 24027010, 2 098.8
 ## Alcance
 - Nucleo: M1 (embalse lineal), M2 (HBV simplificado), M4a y M4b (HBV semidistribuido), cascada de Nash,
   actividades 1 y 4 de 6.0A.
-- Modulo: _por decidir (A: Sacramento o B: suelos y flujo subsuperficial), a mas tardar el 7 de diciembre._
+- Modulo: B (suelos y flujo subsuperficial), actividades 2, 3 y 6 de 6.0A (decision D1, Juan, 11 dic).
 
 ## Estructura
 | Carpeta | Contenido |
@@ -34,12 +34,41 @@ python codigo/00_copiar_insumos.py --origen RUTA/hidrologia-cuenca-fonce   # sol
 python codigo/01_pluviometros_diarios.py                                     # depura la lluvia diaria de DHIME
 # codigo/02_imerg_dia_local_gee.js se corre en code.earthengine.google.com (exporta datos/imerg/*.csv a Drive)
 python codigo/03_imerg_diaria.py                                             # valida la IMERG diaria
+python codigo/04_forzantes_cuenca.py                                         # P, ETp y q de la cuenca (mm/dia)
+python codigo/05_traza_m1_excel.py                                          # traza a mano de M1 (auditoria/)
+python codigo/06_traza_m2_excel.py                                          # traza a mano de M2, dos dias (auditoria/)
+python codigo/07_corrida_m1_prueba.py                                        # M1 con forzantes reales, parametros de prueba
+python codigo/08_corrida_m2_prueba.py                                        # M2 con forzantes reales, parametros de prueba
+python codigo/09_nash_prueba.py                                              # cascada de Nash sobre qr de M2 (n, k de prueba)
+python codigo/10_calibrar_m1.py --sintetico                                # prueba: la calibracion recupera parametros conocidos
+python codigo/10_calibrar_m1.py                                            # calibracion V1 de M1 (exige hipotesis/H01_M1_V1.md con commit)
+python codigo/13_calibrar_m2.py V1 --sintetico                             # prueba: M2 ajusta un caudal fabricado
+python codigo/13_calibrar_m2.py V1   # y V2, V3, V4, KGE                     # calibraciones de M2 (exigen hipotesis/H10-H14 con commit)
+python codigo/16_esquema_m2.py                                              # esquema de compartimentos de M2 (figuras/)
+python codigo/17_diagnostico_m2_v1.py                                        # diagnostico de M2 V1: errores que se compensan, equifinalidad
+python codigo/18_calibrar_m2_nash.py                                         # M2 con cascada de Nash (exige hipotesis/H15 con commit); --sintetico = prueba
+python codigo/19_sensibilidad_m2.py                                         # sensibilidad de M2 (6.2, H16) y M1 a P y ETp, sin recalibrar; evento con SM inicial 10/50/90 % de FC
+python codigo/20_equifinalidad_m2.py                                        # equifinalidad de M2 (6.3, H17): 2000 juegos por hipercubo latino, aceptables, correlaciones, envolventes en B
+python codigo/20_equifinalidad_m2.py 200000                                  # prueba de robustez (D-M2c): salidas con sufijo _200k, ~30 min en 4 nucleos
+pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
+python codigo/14_balance_anual.py                                          # balance anual medio, seccion 2 (D-S2a)
+python codigo/15_traza_m1_controles_excel.py                               # hoja de 3A.3: efecto de cada control de M1 (formulas)
+python codigo/21_esquemas_m1_m2nash.py                                     # esquemas de compartimentos de M1 y de M2 con Nash (figuras/)
+python codigo/22_tabla_pruebas_fisicas.py                                 # tabla de 3A.4: entradas, esperado y obtenido de cada prueba fisica
+python codigo/23_et_modelos_vs_balance.py                                 # seccion 2: ET real de cada modelo contra P - q, Budyko-Fu y la T2
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
 
 ## Semillas
 _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
+
+| Script | Semilla | Uso |
+|---|---|---|
+| `codigo/10_calibrar_m1.py` | 20261205 | evolucion diferencial de M1 (V1) |
+| `codigo/13_calibrar_m2.py` | 20261206 | evolucion diferencial de M2 (V1, V2, V3, V4, KGE) |
+| `codigo/18_calibrar_m2_nash.py` | 20261206 | evolucion diferencial de M2 con cascada de Nash (8 parametros, H15) |
+| `codigo/20_equifinalidad_m2.py` | 42 | hipercubo latino de 2000 juegos de M2 (H17; semilla escogida por Juan) |
 
 ## Fuentes de datos
 | Dato | Origen |

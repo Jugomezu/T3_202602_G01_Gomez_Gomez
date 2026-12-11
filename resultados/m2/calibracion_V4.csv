@@ -1,0 +1,37 @@
+,valor
+experimento,V4
+modo,real
+objetivo,NSE
+FC,799.9076386581718
+beta,3.9874029962526887
+LP,0.9891908518401757
+PERC,1.8257464590758001
+k1,0.16195296607976967
+k2,0.004540141322604885
+semilla,20261206
+popsize,10
+generaciones_max,200
+tol,1e-06
+generaciones,84
+simulaciones,5100
+convergio,True
+mensaje,Optimization terminated successfully.
+cal_NSE,0.589265951519155
+cal_KGE,0.6648425815706518
+cal_PBIAS_pct,-0.17666011417125144
+cal_MAE_mm_dia,0.8011254075429218
+cal_logNSE,0.639117043986452
+cal_dias_con_q,2703
+cal_indefinidas,
+val_NSE,0.6221640093425969
+val_KGE,0.7092177782623168
+val_PBIAS_pct,-3.2828478949310513
+val_MAE_mm_dia,1.0948909735631573
+val_logNSE,0.7097578974396963
+val_dias_con_q,2739
+val_indefinidas,
+E_mm_ano,1010.0041207070674
+qb_sobre_q,0.4504066479799602
+residuo_max_abs_mm,4.085620730620576e-13
+anos_humedos,1999 2003 2007 2008 2010 2011 2017 2022
+anos_secos,2001 2002 2009 2012 2014 2015 2016 2020

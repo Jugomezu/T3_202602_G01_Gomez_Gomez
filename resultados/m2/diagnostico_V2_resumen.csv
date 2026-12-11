@@ -1,0 +1,39 @@
+,valor
+dias_sim_mayor_1.5obs_pct_A_M2 V2,9.926
+dias_sim_menor_0.5obs_pct_A_M2 V2,2.8394
+corr_diaria_A_M2 V2,0.7841
+std_sim_sobre_std_obs_A_M2 V2,0.8395
+dias_sim_mayor_1.5obs_pct_A_M2 V1,11.1668
+dias_sim_menor_0.5obs_pct_A_M2 V1,2.1713
+corr_diaria_A_M2 V1,0.7873
+std_sim_sobre_std_obs_A_M2 V1,0.8017
+dias_sim_mayor_1.5obs_pct_B_M2 V2,10.1057
+dias_sim_menor_0.5obs_pct_B_M2 V2,2.4342
+corr_diaria_B_M2 V2,0.8107
+std_sim_sobre_std_obs_B_M2 V2,0.8005
+dias_sim_mayor_1.5obs_pct_B_M2 V1,12.7121
+dias_sim_menor_0.5obs_pct_B_M2 V1,2.3605
+corr_diaria_B_M2 V1,0.8074
+std_sim_sobre_std_obs_B_M2 V1,0.7665
+BFI_filtro_obs,0.5963
+BFI_filtro_M2_mismos_dias,0.6538
+qb_sobre_q_M2,0.7033
+L_min_mm,3.5837
+L_medio_mm,32.6043
+L_max_mm,43.3008
+dias_L_menor_5mm,10.0
+SM_min_mm,504.4673
+SM_medio_mm,640.1474
+U_medio_mm,4.8286
+E_sobre_ETp_mes01,0.8351
+E_sobre_ETp_mes02,0.7982
+E_sobre_ETp_mes03,0.8117
+E_sobre_ETp_mes04,0.8625
+E_sobre_ETp_mes05,0.9058
+E_sobre_ETp_mes06,0.9051
+E_sobre_ETp_mes07,0.8779
+E_sobre_ETp_mes08,0.8576
+E_sobre_ETp_mes09,0.8556
+E_sobre_ETp_mes10,0.8878
+E_sobre_ETp_mes11,0.9138
+E_sobre_ETp_mes12,0.8904
