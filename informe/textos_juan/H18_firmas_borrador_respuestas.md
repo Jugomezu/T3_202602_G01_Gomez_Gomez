@@ -12,3 +12,11 @@ Preguntas guia de Claude: (1) peso del error de un pico en el NSE; (2) que le pa
 
 Respuesta: "LLos picos quedarán por debajo pero por muy poco, esto es porque al calibrar con NSE intenta ajustarse muy bien a los picos
 En cambio los caudales bajos serán mucho menos precisos en terminos relativos, ya que al calibrar con NSE los errores pequeños casi no pesan nada. Es posible que quede un poco más alto en momentos porque la velocidad a la que se vacía el tanque es casi constante"
+
+## Aclaracion de la pregunta 2 (2026-12-11)
+
+Juan (5:42 p. m.): "2: eso es como asumiendo que la P se está tomando en un punto unico?"
+
+Claude aclara: es el promedio diario de toda la cuenca, no un punto; ejemplo de 60 mm en 2 h sobre un tercio de la cuenca, que el modelo ve como 20 mm en 24 h.
+
+Juan (5:44 p. m.): "Aaaah okei, entonces el modelo no puede predecir los picos más altos porque solo recibe el promedio del dia de toda la cuenca, por lo que eventos extremos cortos por ejemplo no se pueden reproducir"
