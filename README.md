@@ -10,7 +10,7 @@ tanques para la cuenca del rio Fonce hasta San Gil (CAMELS-COL 24027010, 2 098.8
 ## Alcance
 - Nucleo: M1 (embalse lineal), M2 (HBV simplificado), M4a y M4b (HBV semidistribuido), cascada de Nash,
   actividades 1 y 4 de 6.0A.
-- Modulo: _por decidir (A: Sacramento o B: suelos y flujo subsuperficial), a mas tardar el 7 de diciembre._
+- Modulo: B (suelos y flujo subsuperficial), actividades 2, 3 y 6 de 6.0A (decision D1, Juan, 11 dic).
 
 ## Estructura
 | Carpeta | Contenido |
