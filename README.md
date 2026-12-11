@@ -56,6 +56,7 @@ python codigo/15_traza_m1_controles_excel.py                               # hoj
 python codigo/21_esquemas_m1_m2nash.py                                     # esquemas de compartimentos de M1 y de M2 con Nash (figuras/)
 python codigo/22_tabla_pruebas_fisicas.py                                 # tabla de 3A.4: entradas, esperado y obtenido de cada prueba fisica
 python codigo/23_et_modelos_vs_balance.py                                 # seccion 2: ET real de cada modelo contra P - q, Budyko-Fu y la T2
+python codigo/24_firmas_hidrologicas.py                                   # seccion 6.1: firmas hidrologicas, observado contra M1 V1, M2 V1 y M2 Nash (H18)
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._

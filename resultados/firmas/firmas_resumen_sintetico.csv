@@ -1,0 +1,5 @@
+serie,q_medio_mm_dia,Q5_mm_dia,Q50_mm_dia,Q95_mm_dia,Q5_sobre_Q95,coef_escorrentia,k_recesion_dia,dias_en_recesion,max_anual_mediano_mm_dia,BFI_filtro_LH,lento_sobre_q_modelo,q_medio_mm_dia_err_pct,Q5_mm_dia_err_pct,Q50_mm_dia_err_pct,Q95_mm_dia_err_pct,coef_escorrentia_err_pct,max_anual_mediano_mm_dia_err_pct,BFI_filtro_LH_err_pct
+Observado,3.9531,8.1991,3.4922,1.0252,7.9975,0.6385,0.8985,920,9.9442,0.5992,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+M1 V1,3.9531,8.1991,3.4922,1.0252,7.9975,0.6385,0.8985,920,9.9442,0.5992,,-0.0,0.0,0.0,0.0,-0.0,0.0,0.0
+M2 V1,3.0883,8.0454,2.1942,0.9807,8.2035,0.4988,0.9851,902,12.6262,0.5274,0.4007,-21.8773,-1.8744,-37.1681,-4.3392,-21.8773,26.9702,-11.9863
+M2 Nash,3.0828,8.0261,2.2066,0.9357,8.5773,0.4979,0.9424,1151,12.6236,0.5328,0.3685,-22.0167,-2.1099,-36.8135,-8.7273,-22.0167,26.9441,-11.0936
