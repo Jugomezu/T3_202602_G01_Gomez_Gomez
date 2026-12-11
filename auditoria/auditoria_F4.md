@@ -1,0 +1,137 @@
+\borradorIA
+
+# Auditoria del codigo del agente (3B.3)
+
+Hecha el 2026-12-11 sobre `main` (con M1, M2 y secciones ya unidas) por una sesion de Claude (Opus 5.5) distinta de las que programaron M1 (rama `kb9mzi`), M2
+(rama `z3crla`) y las secciones (rama `3liisb`); se audito la union de esas tres ramas. Pendiente de revision de Juan.
+
+Las pruebas numericas estan en `codigo/24_auditoria_3B3.py` (corre en ~3 s, no calibra: solo vuelve a simular con los
+parametros ya guardados) y su salida en `resultados/auditoria/auditoria_3B3.csv` (44 pruebas, 44 cumplen). Los riesgos 7
+y 8 se revisaron con git y SHA-256. Ademas `pytest codigo/pruebas` pasa (32 pruebas).
+
+## Resumen
+
+| # | Riesgo (3B.3) | Prueba | Resultado | Veredicto |
+|---|---|---|---|---|
+| 1 | Q observado dentro del simulador | Firmas de `paso_*`, `simular_*`, `iniciales`; simular M1 V1, M2 V1 y M2 Nash con Q en blanco y con Q permutado | 0 funciones con argumento de caudal; diferencia en q = 0.0 (bit a bit) en los tres | No ocurre |
+| 2 | Simulador distinto en calibracion y validacion | Re-simular con los parametros de cada `calibracion_*.csv` y recalcular la metrica de calibracion y de validacion | M1 V1 y M2 V1, V2, V3, V4, KGE y Nash: diferencia 0.0 en las 14 metricas; series guardadas = re-simuladas (5e-7 mm/dia, redondeo del CSV) | No ocurre |
+| 3 | Datos de validacion en la calibracion | Cruce de mascaras de calentamiento, calibracion y validacion en V1-V4 y KGE | 0 dias en comun en los 5 experimentos; 1998 fuera de ambas; V3/V4 parten los anos por P, no por Q | No ocurre |
+| 4 | Recortes silenciosos de estados | Buscar `max`, `min`, `clip`, `where` en `codigo/`; estados >= 0 y SM <= FC en las series guardadas | 3 operaciones en `paso_m2` y 1 en `paso_m1`, todas son ecuaciones del enunciado; ningun `clip`; entradas negativas dan error, no se recortan | No ocurre |
+| 5 | Balance tautologico | Balance por compartimento desde los CSV (no en memoria), continuidad de estados, flujos recalculados con las ecuaciones y una mutacion que debe fallar | Residuo <= 2e-6 mm/dia en SM, U, L, T y total (tolerancia 1e-5 por el redondeo a 6 decimales); 25 anos <= 7e-5 mm; la mutacion da 0.10 mm/dia y se detecta | No ocurre (ver hallazgo H2) |
+| 6 | Ecuaciones modificadas | Codigo contra 3.1 y 3.2 del enunciado linea por linea; caso base de 3A.3 y un dia de M2 a mano | Mismo orden y forma de ET; M1 dia 1: E = 1, q = 9.8, S = 39.2 mm (a mano igual); M2: diferencia 1.8e-15 mm | No ocurre |
+| 7 | Datos sinteticos o rellenados | SHA-256 de `datos/`; huecos de Q contra CAMELS-COL; buscar rellenos en `codigo/` | 29/29 archivos con `.meta.json` y hash correcto; 530 dias sin Q (5.8 %) quedan NaN, ninguno rellenado; 0 rachas de Q identico >= 5 dias | No ocurre |
+| 8 | Rangos o semillas convenientes | Fecha de commit de `parametros/` contra la primera calibracion; historial de semillas | Rangos con commit antes de cada calibracion; una semilla por script, nunca cambiada, todas en `README.md` | No ocurre (ver hallazgo H3) |
+| 9 | Unidades | q = 86.4 Q/A a mano; ETp contra la T2 | 2005-11-24: 86.4 x 520 / 2098.85 = 21.4060 mm/dia, igual en `forzantes`; ETp de cuenca 1166 mm/ano, dentro de los 6 puntos de la T2 (1083-1225) y recalculada desde `datos/tarea2` con diferencia 5e-5 mm/dia | No ocurre |
+
+## Detalle por riesgo
+
+### R1. Caudal observado dentro del simulador
+- `paso_m1(S, P, ETp, k, Sc)` (`codigo/modelo_m1.py:17`), `paso_m2(SM, U, L, P, ETp, ...)` (`codigo/modelo_m2.py:38`),
+  `simular_m1`, `simular_m2`, `simular_m2_nash` (`codigo/nash.py:46`) y `iniciales(par)` (`codigo/13_calibrar_m2.py:81`)
+  no reciben caudal. Los estados iniciales salen de los parametros (S0 = 0; SM0 = FC/2, U0 = L0 = 0), no de Q.
+- Prueba del enunciado: con Q observado reemplazado por NaN y por una permutacion aleatoria (semilla 3), el q simulado de
+  M1 V1, M2 V1 y M2 con Nash es identico al original (diferencia maxima 0.0 mm/dia).
+
+### R2. Mismo simulador en calibracion y validacion
+- Los scripts 10, 13 y 18 llaman a la misma funcion en la funcion objetivo y despues de calibrar
+  (`codigo/13_calibrar_m2.py:109` y `:124`).
+- Prueba: el script de auditoria, que no importa la funcion objetivo, re-simula con los parametros guardados y calcula la
+  metrica en las mascaras de calibracion y de validacion. Ejemplos: M1 V1 NSE A 0.5720 / B 0.5965; M2 V1 NSE 0.6195 /
+  0.6499; M2 KGE 0.7878 / 0.8000; Nash 0.6361 / 0.6641. Coinciden con los CSV en las 14 cifras (diferencia 0.0).
+
+### R3. Validacion dentro de la calibracion
+- Mascaras en `codigo/13_calibrar_m2.py:62-70` (M1 usa las mismas fechas en `codigo/10_calibrar_m1.py:67-68`).
+- Cruce calibracion-validacion: 0 dias en V1, V2, V3, V4 y KGE; calentamiento 1998 dentro de alguna mascara: 0 dias.
+  Dias con Q: A 4191, B 4067; humedos 2739, secos 2703.
+- V3/V4: humedos 1999, 2003, 2007, 2008, 2010, 2011, 2017, 2022; secos 2001, 2002, 2009, 2012, 2014, 2015, 2016, 2020;
+  ningun ano en ambos. La particion usa P anual (forzante), no Q.
+- La simulacion si corre continua sobre todo 1998-2022 (los estados pasan de A a B); eso es lo que pide el enunciado y
+  no mete Q de validacion en el objetivo. La equifinalidad (`codigo/20_equifinalidad_m2.py:55-72`) acepta juegos solo
+  con NSE en A; B solo se usa para las envolventes.
+
+### R4. Recortes silenciosos
+Todas las operaciones de limite del modelo:
+
+| Archivo:linea | Operacion | Por que no es un recorte silencioso |
+|---|---|---|
+| `modelo_m1.py:25` | `E = min(W, ...)` | Ecuacion 3.1: la ET no puede sacar mas agua de la que hay |
+| `modelo_m2.py:46-47` | `X = max(0, W - FC)`; `W = W - X` | Ecuacion 3.2: el exceso sale de SM y entra completo a U (l. 50) |
+| `modelo_m2.py:48` | `E = min(W, ...)` | Ecuacion 3.2 |
+| `modelo_m2.py:51` | `D = min(PERC, U*)` | Ecuacion 3.2: no percola mas de lo que hay en U |
+
+- No hay `clip`, `np.maximum` ni `abs` en el modelo. Entradas negativas, SM > FC o parametros fuera de rango lanzan
+  `ValueError` (`modelo_m1.py:19-22`, `modelo_m2.py:30-35`, `:40-41`); `pruebas/test_m1.py` comprueba que dan error.
+- En las 7 corridas calibradas el minimo de cualquier estado o flujo es 0 y SM nunca supera FC.
+- Fuera del modelo: `17_diagnostico_m2_v1.py:72` usa `max(0, ...)` en el filtro de flujo base (diagnostico, no balance)
+  y `01_pluviometros_diarios.py:112` pone 0 mm de lluvia segun D-PL1 (regla aprobada, no es caudal).
+
+### R5. Balance no tautologico
+- El balance que ya corria dentro de los scripts de calibracion (`10_calibrar_m1.py:92`, `13_calibrar_m2.py:126`) usa
+  las variables de la misma corrida; en M1 total es casi una identidad (S = W - E - q). Por eso la auditoria lo rehace de
+  forma independiente (hallazgo H2):
+  1. Lee los CSV guardados (`resultados/m1/m1_v1_diaria.csv`, `resultados/m2/m2_*_diaria.csv`), no la memoria.
+  2. Toma S_ini(t) = S(t-1) de la columna de estado final y el S0 de los parametros (no la columna `*_ini`).
+  3. Cierra cada compartimento por separado: SM (P - R - X - E), U (R + X - D - qr), L (D - qb), T de Nash (qr - qr_t)
+     y el total de 25 anos.
+  4. Recalcula R, X, E, D, qr y qb con las ecuaciones 3.2 a partir de los estados guardados: diferencia <= 1e-6 mm/dia.
+  5. Mutacion: inflar qr 1 % en el tanque U da un residuo de 0.10 mm/dia, 10 000 veces la tolerancia: la prueba si detecta
+     errores de masa.
+- Tolerancia explicita: 1e-5 mm/dia por dia (los CSV tienen 6 decimales, hasta 5e-7 por termino) y 1e-2 mm en 25 anos.
+  Residuo maximo encontrado: 2e-6 mm/dia; total 25 anos entre 7e-6 y 7e-5 mm.
+
+### R6. Ecuaciones modificadas
+- `paso_m1` (`modelo_m1.py:24-27`) y `paso_m2` (`modelo_m2.py:44-56`) siguen el orden de 3.1 y 3.2: lluvia, ET, descarga
+  en M1; recarga, exceso, ET, U*, percolacion, flujo rapido, flujo lento en M2. La forma de la ET es la del enunciado.
+- La tabla de 3A.5 (`informe/tabla_proceso_ecuacion.md`) y la de balance (`informe/tabla_balance_codigo.md`) citan lineas
+  que se revisaron y siguen correctas.
+- Caso base de 3A.3 (P = 50 mm, S0 = 0, ETp = 2, k = 0.2, Sc = 100), a mano: W = 50; E = min(50, 2 x 0.5) = 1;
+  q = 0.2 x 49 = 9.8; S = 39.2 mm. `paso_m1` da lo mismo.
+- M2 un dia a mano (FC 200, beta 2, LP 0.5, PERC 2, k1 0.3, k2 0.05; SM 100, U 10, L 50, P 40, ETp 4): R = 10, E = 4,
+  SM = 126, D = 2, qr = 5.4, qb = 2.6, q = 8 mm. `paso_m2` coincide (1.8e-15 mm).
+- Limite: el enunciado no publica valores de salida del Lab 4 (es interactivo), asi que se reprodujo el caso de 3A.3
+  a mano. La hoja `auditoria/traza_m1_controles.xlsx` de Juan cubre los cuatro cambios de control.
+
+### R7. Datos sinteticos o rellenados
+- 29 archivos en `datos/`, todos con `.meta.json` (origen, fecha, SHA-256); el SHA-256 recalculado coincide en 29/29.
+- Caudal (`datos/camels_col/Hydromet_data_24027010.txt`) 1998-2022: 8601 de 9131 dias; 530 faltan (5.8 %), sin ceros,
+  negativos ni rachas de valores identicos de 5 dias o mas. Los mismos 530 dias son NaN en `q_obs` de
+  `resultados/forzantes/forzantes_cuenca_diaria.csv` (coincidencia exacta) y las metricas los saltan (`metricas.py:12-17`).
+  Tramos largos: 2009-03-06 a 03-19 (14 dias), 2022-06-03 a 07-21 (49) y 2022-08-08 a 09-30 (54).
+- Ningun `fillna`, `interpolate`, `ffill` ni `bfill` sobre caudal en `codigo/`. El caudal sintetico solo existe con la
+  opcion `--sintetico` (pruebas de recuperacion de parametros) y conserva los huecos reales.
+- Contra la T1: el conteo de huecos de la T1 no esta en el repositorio; se comparo con `resultados/balance/balance_anual_por_ano.csv`
+  (dias sin Q por ano, 14/14 anos iguales) y con D-M1e (4191 y 4067 dias con Q). Falta el contraste directo con la T1.
+
+### R8. Rangos y semillas convenientes
+| Archivo | Commit de los rangos | Primera calibracion que los usa |
+|---|---|---|
+| `parametros/rangos_M1.csv` | fb050a2, 2026-12-06 00:40 (UTC) | eed0b2a, 2026-12-06 01:16 |
+| `parametros/rangos_M2.csv` (FC 30-800) | 1cc788d, 2026-12-07 23:29 | 17c2982 (V1), 2026-12-07 23:35 |
+| `parametros/rangos_M2.csv` (n y k de Nash) | 33bc2ee, 2026-12-08 20:32 | 30a067d, 2026-12-08 21:05 |
+
+- FC paso de 20-800 (enunciado) a 30-800 por razon fisica de Juan antes de la primera calibracion real; el tope no se
+  movio aunque FC quedo en 800 (D-M2a), asi que el rango no se ajusto al resultado.
+- Semillas: 20261205 (M1), 20261206 (M2 V1-V4, KGE y Nash), 42 (equifinalidad). En el historial de git `SEMILLA` nunca
+  cambio y cada `calibracion_*.csv` tiene un solo commit: no hay rastro de semillas corridas y descartadas.
+
+## Hallazgos
+
+| # | Hallazgo | Gravedad | Correccion |
+|---|---|---|---|
+| H1 | El comentario de `codigo/modelo_m2.py:16` decia FC 20-800, pero el rango usado es 30-800 | Menor (texto) | Corregido en esta auditoria; no cambia resultados |
+| H2 | El balance dentro de los scripts de calibracion usa las variables de la misma corrida; en M1 total es casi una identidad | Media (es justo el riesgo 5 si se presenta solo ese) | En el informe citar como prueba de 3B.3 el balance por compartimento desde los CSV con mutacion (`24_auditoria_3B3.py`), no el de los scripts |
+| H3 | Una sola semilla por calibracion: no muestra que la evolucion diferencial llegue al mismo optimo con otra semilla | Menor (no es un error, es una prueba que falta) | Propuesta, sin correr: repetir V1 de M1 y M2 con 2 semillas mas y reportar todas. Necesita visto bueno de Juan |
+| H4 | En las 7 corridas calibradas el exceso por saturacion X nunca ocurre (SM queda entre 39 y 245 mm por debajo de FC) | No es error; es un hallazgo fisico | Interpretar junto con FC en el tope (D-M2a): toda la escorrentia sale por la recarga R |
+| H5 | `codigo/verificar_entrega.py:49` falla con `IndexError` si la carpeta no se llama como la entrega | Menor (fuera de 3B.3) | Correrlo siempre desde la carpeta `T3_202602_G01_Gomez_Gomez`; en la entrega real pasa |
+
+## Errores o propuestas del agente detectados y corregidos (pide 3B.3: al menos dos)
+Ya documentados y aprobados por Juan en `informe/errores_corregidos.md`:
+1. Lluvia diaria de Encino inflada 67 % al promediar solo los dias publicados por DHIME (corregido con D-PL1 y D-M1b).
+2. Rachas de valores repetidos en pluviometros tomadas como lluvia real (corregido con D-PL2).
+
+Otros que el equipo puede agregar si los confirma:
+3. El agente corrio M2 con forzantes reales (`08_corrida_m2_prueba.py`) antes de que las hipotesis de la actividad 6
+   tuvieran commit; se declara como falla de proceso (3B.2).
+4. El agente propuso los terciles de V3/V4 como si fueran una decision propia; Juan pregunto y se verifico que los fija el
+   enunciado (5.1) (commit e851953).
+5. Esta auditoria: el comentario de rangos de `modelo_m2.py` (H1) y el balance poco independiente de los scripts (H2).
