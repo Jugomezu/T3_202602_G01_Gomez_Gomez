@@ -1,0 +1,95 @@
+\borradorIA
+
+\subsubsection{3A.1 Arquitectura del programa}
+
+Referencias a la rama de M2 (\texttt{claude/project-thread-z3crla}, commit
+db4bbb3). El enunciado pide cuatro piezas separadas y cuatro reglas; abajo,
+donde esta cada una y como se comprueba.
+
+\paragraph{Las cuatro piezas}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pieza
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+M1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+M2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+M2 con Nash
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Que hace
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Paso de un dia & \texttt{modelo\_m1.py}, \texttt{paso\_m1(S,\ P,\ ETp,\ k,\ Sc)}
+& \texttt{modelo\_m2.py},
+\texttt{paso\_m2(SM,\ U,\ L,\ P,\ ETp,\ FC,\ beta,\ LP,\ PERC,\ k1,\ k2)} &
+igual que M2 & Recibe los estados del dia anterior, la lluvia y la ETp de un dia
+y los parametros; devuelve estados y flujos del dia. Nada mas. \\
+Ciclo en el tiempo & \texttt{simular\_m1(P,\ ETp,\ k,\ Sc,\ S0)} &
+\texttt{simular\_m2(P,\ ETp,\ par,\ SM0,\ U0,\ L0)} & \texttt{nash.py},
+\texttt{simular\_m2\_nash(...)}: corre \texttt{simular\_m2} y despues transita
+qr (\texttt{transitar}) & \texttt{for} dia por dia que llama al paso y guarda
+todo. \\
+Optimizador & \texttt{10\_calibrar\_m1.py} & \texttt{13\_calibrar\_m2.py} &
+\texttt{18\_calibrar\_m2\_nash.py} & \texttt{differential\_evolution} (scipy)
+propone parametros, llama al simulador y evalua la metrica solo en los dias de
+calibracion. \\
+Visualizacion y diagnostico & \texttt{17\_diagnostico\_m2\_v1.py}, scripts 16 y
+21 (esquemas), generador del documento de trabajo & & & Leen las series
+guardadas en \texttt{resultados/}; no corren el modelo por su cuenta. \\
+\end{longtable}
+
+Funciones de apoyo compartidas: \texttt{forzantes.py} (P, ETp y q observado),
+\texttt{metricas.py} (NSE, KGE, log-NSE, PBIAS) y \texttt{balance.py} (residuo
+de masa, aparte del modelo).
+
+\paragraph{Las cuatro reglas}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{El paso de un dia no lee caudales observados.} \texttt{paso\_m1} y
+  \texttt{paso\_m2} solo reciben estados, P, ETp y parametros: no tienen ningun
+  argumento de caudal. \texttt{simular\_m1} y \texttt{simular\_m2} tampoco. El
+  caudal observado solo existe en \texttt{forzantes.q\_obs\_mm()} y lo usan los
+  optimizadores y las metricas. Los estados iniciales no salen de Q: S0 = 0 en
+  M1, SM0 = FC/2, U0 = L0 = 0 en M2 (\texttt{13\_calibrar\_m2.py},
+  \texttt{iniciales}), mas un ano de calentamiento (1998). Prueba de auditoria
+  (3B.3): correr con Q observado reemplazado por huecos o permutado y verificar
+  que la simulacion sale identica.
+\item
+  \textbf{El optimizador llama al mismo simulador que la validacion.} En cada
+  script de calibracion la funcion objetivo llama a \texttt{simular\_m1} /
+  \texttt{simular\_m2} / \texttt{simular\_m2\_nash}, y con los parametros
+  optimos se vuelve a llamar la misma funcion para calcular las metricas de
+  calibracion y de validacion (por ejemplo \texttt{13\_calibrar\_m2.py}, l. 109
+  y l. 124). Prueba de auditoria: recalcular la metrica de calibracion desde la
+  serie guardada y obtener el mismo valor.
+\item
+  \textbf{Estados y flujos no se esconden.} \texttt{simular\_m2} devuelve un
+  DataFrame con, para cada dia, SM\_ini, U\_ini, L\_ini, P, ETp, R, X, E, D, qr,
+  qb, q y los estados finales; \texttt{simular\_m1} devuelve S\_ini, P, ETp, E,
+  q y S. Se guardan en \texttt{resultados/m1/m1\_v1\_diaria.csv} y
+  \texttt{resultados/m2/m2\_*\_diaria.csv}.
+\item
+  \textbf{El balance de masa se revisa aparte.} El paso no calcula su propio
+  residuo; \texttt{balance.py} (\texttt{residuo\_diario}) lo recalcula con las
+  series guardadas, por compartimento y en total, con tolerancia explicita (1e-9
+  mm/dia). Ver \texttt{informe/tabla\_balance\_codigo.md}.
+\end{enumerate}
+
+\paragraph{Que no aplica}
+
+Sacramento (3A.1 lo menciona) es del modulo A; si el equipo no escoge el modulo
+A, esta parte no aplica.

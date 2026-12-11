@@ -1,0 +1,125 @@
+\borradorIA
+
+\subsubsection{Ecuaciones de balance por compartimento y donde se implementan
+(3A, esquema de compartimentos)}
+
+Lineas segun la rama de M2 (\texttt{claude/project-thread-z3crla}, commit
+db4bbb3); hay que revisarlas si el codigo cambia. Los esquemas estan en
+\texttt{figuras/esquema\_m1}, \texttt{figuras/esquema\_m2} y
+\texttt{figuras/esquema\_m2\_nash} (scripts 16 y 21). Todo en mm/dia.
+``Comprobacion independiente'' es donde se recalcula el balance con las series
+guardadas (\texttt{codigo/balance.py}, \texttt{residuo\_diario}, tolerancia 1e-9
+mm/dia), fuera de la funcion de paso.
+
+\paragraph{\texorpdfstring{M1, embalse lineal (\texttt{codigo/modelo\_m1.py},
+\texttt{paso\_m1})}{M1, embalse lineal (codigo/modelo\_m1.py, paso\_m1)}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Compartimento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuacion de balance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Instruccion que la implementa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comprobacion independiente
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S (tanque unico) & S(t) = S(t-1) + P - E - q & l. 24 \texttt{W\ =\ S\ +\ P}; l.
+25 \texttt{E\ =\ min(W,\ ETp\ *\ min(1.0,\ W\ /\ Sc))}; l. 26
+\texttt{q\ =\ k\ *\ (W\ -\ E)}; l. 27 \texttt{S\_nuevo\ =\ W\ -\ E\ -\ q} &
+\texttt{pruebas/test\_m1.py} l. 40; \texttt{07\_corrida\_m1\_prueba.py} l. 24 \\
+\end{longtable}
+
+\paragraph{\texorpdfstring{M2, HBV simplificado (\texttt{codigo/modelo\_m2.py},
+\texttt{paso\_m2})}{M2, HBV simplificado (codigo/modelo\_m2.py, paso\_m2)}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Compartimento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuacion de balance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Instruccion que la implementa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comprobacion independiente
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SM (suelo) & SM(t) = SM(t-1) + P - R - X - E & l. 44
+\texttt{R\ =\ P\ *\ (SM\ /\ FC)\ **\ beta}; l. 45 \texttt{W\ =\ SM\ +\ P\ -\ R};
+l. 46 \texttt{X\ =\ max(0.0,\ W\ -\ FC)}; l. 47 \texttt{W\ =\ W\ -\ X}; l. 48
+\texttt{E\ =\ min(W,\ ETp\ *\ min(1.0,\ W\ /\ (LP\ *\ FC)))}; l. 49
+\texttt{SM\_n\ =\ W\ -\ E} & \texttt{pruebas/test\_m2.py} l. 19;
+\texttt{08\_corrida\_m2\_prueba.py} l. 32 \\
+U (rapido) & U(t) = U(t-1) + R + X - D - qr & l. 50
+\texttt{U\_ast\ =\ U\ +\ R\ +\ X}; l. 51 \texttt{D\ =\ min(PERC,\ U\_ast)}; l.
+52 \texttt{qr\ =\ k1\ *\ (U\_ast\ -\ D)}; l. 53
+\texttt{U\_n\ =\ U\_ast\ -\ D\ -\ qr} & \texttt{pruebas/test\_m2.py} l. 20;
+\texttt{08\_corrida\_m2\_prueba.py} l. 33 \\
+L (lento) & L(t) = L(t-1) + D - qb & l. 54 \texttt{L\_ast\ =\ L\ +\ D}; l. 55
+\texttt{qb\ =\ k2\ *\ L\_ast}; l. 56 \texttt{L\_n\ =\ L\_ast\ -\ qb} &
+\texttt{pruebas/test\_m2.py} l. 21; \texttt{08\_corrida\_m2\_prueba.py} l. 34 \\
+Total & (SM+U+L)(t) - (SM+U+L)(t-1) = P - E - q, con q = qr + qb & suma de las
+tres filas (R, X y D son transferencias internas y se cancelan) &
+\texttt{pruebas/test\_m2.py} l. 22; \texttt{13\_calibrar\_m2.py} l. 126 \\
+\end{longtable}
+
+Nota: \texttt{max(0.0,\ W\ -\ FC)} (l. 46) no es un recorte silencioso: es la
+definicion del exceso X del enunciado, y el agua que sale de SM entra completa a
+U (l. 50). Lo mismo con \texttt{min(PERC,\ U\_ast)} y \texttt{min(W,\ ...)}:
+limitan un flujo a lo que hay, no corrigen un estado.
+
+\paragraph{\texorpdfstring{M2 con cascada de Nash (\texttt{codigo/nash.py},
+\texttt{transitar} y
+\texttt{simular\_m2\_nash})}{M2 con cascada de Nash (codigo/nash.py, transitar y simular\_m2\_nash)}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Compartimento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuacion de balance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Instruccion que la implementa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comprobacion independiente
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+T (agua en transito en la cascada) & T(t) = T(t-1) + qr - qr\_transitado & l. 41
+\texttt{salida\ =\ np.convolve(qr,\ w){[}:\ len(qr){]}}; l. 42
+\texttt{transito\ =\ np.convolve(qr,\ 1.0\ -\ np.cumsum(w)){[}:\ len(qr){]}}; l.
+51 \texttt{T\_ini} & \texttt{pruebas/test\_nash.py} l. 49;
+\texttt{09\_nash\_prueba.py} l. 31 \\
+Total & (SM+U+L+T)(t) - (SM+U+L+T)(t-1) = P - E - q\_t, con q\_t =
+qr\_transitado + qb & l. 52 \texttt{sim{[}"q\_t"{]}\ =\ sim.qr\_t\ +\ sim.qb} &
+\texttt{pruebas/test\_nash.py} l. 51; \texttt{18\_calibrar\_m2\_nash.py} l.
+78 \\
+\end{longtable}
+
+La cascada no se escribe tanque por tanque: se usa su respuesta equivalente
+(pesos w\_j de la distribucion gamma, \texttt{pesos\_nash}), que da el mismo
+caudal que n tanques lineales iguales en serie. Por eso T es el agua de toda la
+cascada, no la de cada tanque.

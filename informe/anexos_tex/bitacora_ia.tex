@@ -1,0 +1,157 @@
+\subsubsection{Bitacora de uso de IA (3B.4)}
+
+Herramienta: Claude (Anthropic), Claude Code en proyecto de claude.ai. Una fila
+por uso.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Fecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Quien
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Herramienta y modelo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Que se pidio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Que se verifico y como
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado (aceptado, corregido, rechazado)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2026-12-04 & Juan & Claude Opus 5.5 & Estructura de la entrega de la T3, copia
+de insumos de T1 y T2 con SHA-256 y adaptacion de \texttt{verificar\_entrega.py}
+& \emph{Pendiente: revisar que los SHA-256 coinciden con los de la T2 y correr
+el verificador} & \emph{Pendiente} \\
+2026-12-04 & Juan & Claude Opus 5.5 (con Claude in Chrome) & Descargar de DHIME
+la lluvia diaria 1998-2022 de las 8 estaciones y depurarla
+(\texttt{codigo/01\_pluviometros\_diarios.py}) & La suma diaria de cada mes
+completo coincide con el total mensual de la T1 (0 meses distintos, verificado
+en el script); medias anuales comparadas con la T1 & D-PL1 aceptada por Juan
+tras dos controles (mensual vs dias publicados; lluvia de vecinas en los dias
+rellenados). D-PL3: Juan saca Pueblo Viejo. D-PL2: Juan deja los aguaceros
+aislados y pide reemplazar las rachas por el promedio del mes \\
+2026-12-05 & Juan & Claude Opus 5.5 (con Claude in Chrome) & Script de GEE para
+IMERG V07 de 30 min sumada por dia local sobre las 6 cuencas
+(\texttt{codigo/02\_imerg\_dia\_local\_gee.js}), exportacion y validacion
+(\texttt{codigo/03\_imerg\_diaria.py}) & 9131 dias x 6 cuencas, 48 imagenes por
+dia, sin vacios; suma mensual vs IMERG mensual de la T1: razon 0.979-0.998 y r
+0.987-0.996 & \emph{Pendiente: revision de Juan} \\
+2026-12-05 & Juan & Claude Opus 5.5 & Configurar subagentes por modelo (Opus,
+Sonnet, Haiku) en \texttt{.claude/agents/} y reglas del proyecto en
+\texttt{CLAUDE.md} & Las reglas copian las del enunciado ya escritas en el
+repositorio (3B.1, 3B.3, 3B.4) y las de \texttt{verificar\_entrega.py} &
+\emph{Pendiente de revision de Juan} \\
+2026-12-05 & Juan & Claude Opus 5.5 & Cerrar la F0: README con fuentes y orden
+de scripts, prueba del ZIP desde un clon limpio, seccion F0 del documento de
+trabajo (inventario de \texttt{datos/}, pluviometros e IMERG diaria) & ZIP de
+prueba de 11 MB construido desde un clon limpio; \texttt{verificar\_entrega.py}
+marca \texttt{CLAUDE.md} y \texttt{.claude/} en la raiz (decide Juan) &
+\emph{Pendiente de revision de Juan} \\
+2026-12-05 & Juan & Claude Opus 5.5 & M1 paso a paso: \texttt{modelo\_m1.py},
+\texttt{balance.py}, pruebas fisicas, traza en Excel
+(\texttt{05\_traza\_m1\_excel.py}), forzantes de cuenca (\texttt{forzantes.py},
+\texttt{04\_forzantes\_cuenca.py}: area del poligono, ETp Voronoi, PL Thiessen
+diario, P = (IMERG+PL)/2) y corrida de prueba
+(\texttt{07\_corrida\_m1\_prueba.py}) & 7 pruebas fisicas; Excel = Python en la
+traza; balance con residuo 0 (tolerancia 1e-9 mm/dia); area geodesica = tabla T1
+& Juan elige Thiessen diario (D-M1a), saca Encino de toda la T3 (D-M1b) y pide
+calcular el area con el poligono (D-M1c) \\
+2026-12-06 & Juan & Claude Opus 5.5 & Calibracion V1 de M1 lista para correr
+(\texttt{metricas.py}, \texttt{10\_calibrar\_m1.py},
+\texttt{parametros/rangos\_M1.csv}); plantilla vacia de la hipotesis H01 & 5
+pruebas de metricas a mano; con caudal fabricado la evolucion diferencial
+recupera Sc = 60 y k = 0.08 exactos & Juan pidio implementarla; la hipotesis la
+escribe el equipo antes de la corrida real \\
+2026-12-06 & Juan & Claude Opus 5.5 & M2 paso a paso: \texttt{modelo\_m2.py}
+(HBV sin nieve), pruebas fisicas, traza de dos dias en Excel
+(\texttt{06\_traza\_m2\_excel.py}), corrida de prueba con forzantes reales
+(\texttt{08\_corrida\_m2\_prueba.py}), cascada de Nash (\texttt{nash.py},
+\texttt{09\_nash\_prueba.py}) y calibracion V1-V4 y KGE
+(\texttt{13\_calibrar\_m2.py}, \texttt{parametros/rangos\_M2.csv}); plantillas
+vacias H10-H14 & 10 pruebas de M2 y 7 de Nash; Excel = Python en la traza;
+residuo por tanque \textless{} 1e-13 mm/dia; calentamiento con estados
+contrastantes; prueba sintetica de la calibracion & Juan pidio implementarlo
+mientras lo estudia; las hipotesis las escribe el equipo; la particion
+humedos/secos (terciles) la fija el enunciado 5.1 \\
+2026-12-07 & Juan & Claude Opus 5.5 & Guia de las secciones 2, 3.1-3.2, 3A y
+3B.2; balance anual medio de la seccion 2
+(\texttt{codigo/14\_balance\_anual.py}) & P - q \textless= ETp en los 14 anos;
+P, ETp y q sobre los mismos dias; sensibilidad al umbral de dias sin Q (0, 5, 10
+\%) & \emph{Pendiente de revision de Juan} \\
+2026-12-07 & Juan & Claude Opus 5.5 & Esquema de compartimentos de M2
+(\texttt{codigo/16\_esquema\_m2.py} -\textgreater{}
+\texttt{figuras/esquema\_m2.pdf/png/svg}) a partir de un esquema de referencia
+que mostro Juan & Revision visual de que cada flujo y ecuacion coincide con
+\texttt{modelo\_m2.py} y 3.2; sin datos ni corridas (niveles ilustrativos) &
+\emph{Pendiente: revision de Juan} \\
+2026-12-07 & Juan & Claude Sonnet 5.5 & Corrida real de M2 V1
+(\texttt{13\_calibrar\_m2.py\ V1}) y diagnostico posterior
+(\texttt{17\_diagnostico\_m2\_v1.py}: sesgo por percentil, maximos anuales,
+sesgo mensual, BFI con filtro, planitud de la funcion objetivo) & Balance de
+masa con residuo 0 (tolerancia 1e-9); misma semilla y calibracion converge (80
+generaciones, 4 860 simulaciones); comparacion con M1 V1 sobre los mismos dias &
+Juan autorizo la corrida con H10 cerrada (2026-12-07); resultados contrastados
+con su prediccion sin cambiarla \\
+2026-12-08 & Juan & Claude Sonnet 5.5 & Corridas reales de M2 V2, V3, V4 y KGE
+(\texttt{13\_calibrar\_m2.py}) y diagnostico
+(\texttt{17\_diagnostico\_m2\_v1.py\ V1..KGE}) con H11-H14 cerradas por Juan
+antes de correr & Balance con residuo 0; las cinco calibraciones convergen con
+la misma semilla; V3/V4 con los anos de H12-H13 (terciles del enunciado 5.1) &
+Juan autorizo cada corrida (7 y 8 dic); resultados contrastados con sus
+hipotesis sin modificarlas \\
+2026-12-08 & Juan & Claude Sonnet 5.5 & Corrida real de M2 con cascada de Nash
+(\texttt{18\_calibrar\_m2\_nash.py}, H15 cerrada por Juan antes de correr) y su
+seccion en el documento de trabajo & Balance con agua en transito cierra
+(residuo 1e-13 mm); mismos bloques, objetivo y semilla que V1; prueba sintetica
+(caudal fabricado) ajusta pero no recupera n*k & \\
+2026-12-09 & Juan & Claude Sonnet 5.5 & Sensibilidad de M2 y comparacion con M1
+(\texttt{19\_sensibilidad\_m2.py}, H16 cerrada por Juan antes de correr) &
+Balance diario cierra en cada corrida (residuo \textasciitilde1e-13 mm);
+parametros base de V1 sin recalibrar; calentamiento repetido en perturbaciones
+permanentes & \\
+2026-12-10 & Juan & Claude Sonnet 5.5 & Equifinalidad de M2
+(\texttt{20\_equifinalidad\_m2.py}, H17 cerrada por Juan antes de correr,
+semilla 42) & Muestra LHS de 2000 juegos, 1717 con k2\textless k1; criterio de
+aceptables fijado en H17 antes de correr; envolventes rotuladas como rangos, no
+IC & \\
+2026-12-10 & Juan & Claude Sonnet 5.5 & Prueba de robustez de equifinalidad con
+200 000 juegos (\texttt{20\_equifinalidad\_m2.py\ 200000}, D-M2c), salidas
+\texttt{\_200k} & Mismo metodo y semilla 42 que la muestra oficial de 2000 (que
+se reprodujo identica); 171 234 validos; en el CSV de muestra solo van los
+aceptables & \\
+2026-12-10 & Juan & Claude Sonnet 5.5 & Envolventes 5-95 \% de los juegos
+aceptables (D-M2d) en las muestras de 2000 y 200 000
+(\texttt{20\_equifinalidad\_m2.py}) & Columnas \_p05/\_p95 agregadas; los
+resultados min-max no cambiaron; rotuladas como envolventes, no IC & \\
+2026-12-05 & Juan & Claude Opus 5.5 (busqueda web) & Investigar embalses,
+derivaciones y trasvases que alteren el caudal en San Gil y su efecto en la
+calibracion (\texttt{informe/regulacion\_caudal\_fonce.md}) & Cada obra con
+fuente enlazada; cota de la estacion (catalogo IDEAM, 1113 msnm) contra cota de
+la bocatoma de La Cascada (1050 msnm); demanda del ENA 2022 (y de la CAS como
+contraste) contra Q medio y Q95 de CAMELS-COL; balance E/ETp & \emph{Pendiente
+de revision de Juan} \\
+2026-12-11 & Juan & Claude Opus 5.5 & Unir a main las ramas de M1, M2,
+secciones/hipotesis y nota de regulacion; registrar el modulo B (D1) en README y
+decisiones & Conflictos solo en \texttt{ia/bitacora\_ia.md} e
+\texttt{informe/decisiones.md} (union de filas); 32 pruebas de
+\texttt{codigo/pruebas} pasan; sin correr calibraciones & \\
+2026-12-11 & Juan & Claude Opus 5.5 & Armar el informe en LaTeX
+(\texttt{informe/T3\_202602\_G01\_informe.tex}, \texttt{informe/compilar.sh})
+con figuras y tablas generadas desde \texttt{resultados/}
+(\texttt{codigo/25\_figuras\_informe.py},
+\texttt{codigo/26\_tablas\_informe.py}); sin correr calibraciones & Cada tabla
+se escribe desde su CSV (ninguna cifra copiada a mano); referencias revisadas
+con busqueda web (DOI o enlace legible); textos de Juan tal cual o con
+VerbatimInput; texto IA marcado \borradorIA; huecos marcados para lo pendiente &
+\emph{Pendiente de revision de Juan} \\
+\end{longtable}
