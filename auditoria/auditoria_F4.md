@@ -7,7 +7,7 @@ Hecha el 2026-12-11 sobre `main` (con M1, M2 y secciones ya unidas) por una sesi
 
 Las pruebas numericas estan en `codigo/24_auditoria_3B3.py` (corre en ~3 s, no calibra: solo vuelve a simular con los
 parametros ya guardados) y su salida en `resultados/auditoria/auditoria_3B3.csv` (44 pruebas, 44 cumplen). Los riesgos 7
-y 8 se revisaron con git y SHA-256. Ademas `pytest codigo/pruebas` pasa (32 pruebas).
+y 8 se revisaron con git y SHA-256, y el 8 ademas con dos semillas nuevas (`codigo/25_semillas_v1.py`). Ademas `pytest codigo/pruebas` pasa (32 pruebas).
 
 ## Resumen
 
@@ -20,7 +20,7 @@ y 8 se revisaron con git y SHA-256. Ademas `pytest codigo/pruebas` pasa (32 prue
 | 5 | Balance tautologico | Balance por compartimento desde los CSV (no en memoria), continuidad de estados, flujos recalculados con las ecuaciones y una mutacion que debe fallar | Residuo <= 2e-6 mm/dia en SM, U, L, T y total (tolerancia 1e-5 por el redondeo a 6 decimales); 25 anos <= 7e-5 mm; la mutacion da 0.10 mm/dia y se detecta | No ocurre (ver hallazgo H2) |
 | 6 | Ecuaciones modificadas | Codigo contra 3.1 y 3.2 del enunciado linea por linea; caso base de 3A.3 y un dia de M2 a mano | Mismo orden y forma de ET; M1 dia 1: E = 1, q = 9.8, S = 39.2 mm (a mano igual); M2: diferencia 1.8e-15 mm | No ocurre |
 | 7 | Datos sinteticos o rellenados | SHA-256 de `datos/`; huecos de Q contra CAMELS-COL; buscar rellenos en `codigo/` | 29/29 archivos con `.meta.json` y hash correcto; 530 dias sin Q (5.8 %) quedan NaN, ninguno rellenado; 0 rachas de Q identico >= 5 dias | No ocurre |
-| 8 | Rangos o semillas convenientes | Fecha de commit de `parametros/` contra la primera calibracion; historial de semillas | Rangos con commit antes de cada calibracion; una semilla por script, nunca cambiada, todas en `README.md` | No ocurre (ver hallazgo H3) |
+| 8 | Rangos o semillas convenientes | Fecha de commit de `parametros/` contra la primera calibracion; historial de semillas | Rangos con commit antes de cada calibracion; semillas nunca cambiadas, todas en `README.md`; V1 de M1 y M2 con 2 semillas mas llega al mismo optimo (NSE A igual al sexto decimal) | No ocurre |
 | 9 | Unidades | q = 86.4 Q/A a mano; ETp contra la T2 | 2005-11-24: 86.4 x 520 / 2098.85 = 21.4060 mm/dia, igual en `forzantes`; ETp de cuenca 1166 mm/ano, dentro de los 6 puntos de la T2 (1083-1225) y recalculada desde `datos/tarea2` con diferencia 5e-5 mm/dia | No ocurre |
 
 ## Detalle por riesgo
@@ -113,6 +113,21 @@ Todas las operaciones de limite del modelo:
   movio aunque FC quedo en 800 (D-M2a), asi que el rango no se ajusto al resultado.
 - Semillas: 20261205 (M1), 20261206 (M2 V1-V4, KGE y Nash), 42 (equifinalidad). En el historial de git `SEMILLA` nunca
   cambio y cada `calibracion_*.csv` tiene un solo commit: no hay rastro de semillas corridas y descartadas.
+- Robustez a la semilla (H3, aprobado por Juan 2026-12-11): V1 de M1 y M2 repetida con las semillas 20261211 y
+  20261212 (`codigo/25_semillas_v1.py`, mismo diseno que la oficial; salidas `resultados/auditoria/semillas_v1_*.csv`).
+  Las tres semillas llegan al mismo optimo:
+
+| Modelo | Semilla | Parametros | NSE A | NSE B |
+|---|---|---|---|---|
+| M1 | 20261205 (oficial) | Sc 54.561, k 0.06697 | 0.5720 | 0.5965 |
+| M1 | 20261211 | Sc 54.561, k 0.06697 | 0.5720 | 0.5965 |
+| M1 | 20261212 | Sc 54.562, k 0.06697 | 0.5720 | 0.5965 |
+| M2 | 20261206 (oficial) | FC 800.0, beta 1.281, LP 0.751, PERC 3.730, k1 0.1861, k2 0.0818 | 0.6195 | 0.6499 |
+| M2 | 20261211 | FC 800.0, beta 1.284, LP 0.752, PERC 3.730, k1 0.1861, k2 0.0819 | 0.6195 | 0.6500 |
+| M2 | 20261212 | FC 800.0, beta 1.284, LP 0.751, PERC 3.729, k1 0.1860, k2 0.0818 | 0.6195 | 0.6500 |
+
+  Mayor diferencia entre semillas: beta 0.3 %; NSE de A igual hasta el sexto decimal. El optimo no depende de la semilla,
+  y FC queda en el tope de 800 mm con las tres (D-M2a no es un efecto de la semilla).
 
 ## Hallazgos
 
@@ -120,7 +135,7 @@ Todas las operaciones de limite del modelo:
 |---|---|---|---|
 | H1 | El comentario de `codigo/modelo_m2.py:16` decia FC 20-800, pero el rango usado es 30-800 | Menor (texto) | Corregido en esta auditoria; no cambia resultados |
 | H2 | El balance dentro de los scripts de calibracion usa las variables de la misma corrida; en M1 total es casi una identidad | Media (es justo el riesgo 5 si se presenta solo ese) | En el informe citar como prueba de 3B.3 el balance por compartimento desde los CSV con mutacion (`24_auditoria_3B3.py`), no el de los scripts |
-| H3 | Una sola semilla por calibracion: no muestra que la evolucion diferencial llegue al mismo optimo con otra semilla | Menor (no es un error, es una prueba que falta) | Propuesta, sin correr: repetir V1 de M1 y M2 con 2 semillas mas y reportar todas. Necesita visto bueno de Juan |
+| H3 | Una sola semilla por calibracion: no mostraba que la evolucion diferencial llegue al mismo optimo con otra semilla | Menor (prueba que faltaba) | Juan aprobo (2026-12-11) repetir V1 de M1 y M2 con 2 semillas mas: mismo optimo (ver R8); semillas en `README.md` |
 | H4 | En las 7 corridas calibradas el exceso por saturacion X nunca ocurre (SM queda entre 39 y 245 mm por debajo de FC) | No es error; es un hallazgo fisico | Interpretar junto con FC en el tope (D-M2a): toda la escorrentia sale por la recarga R |
 | H5 | `codigo/verificar_entrega.py:49` falla con `IndexError` si la carpeta no se llama como la entrega | Menor (fuera de 3B.3) | Correrlo siempre desde la carpeta `T3_202602_G01_Gomez_Gomez`; en la entrega real pasa |
 
@@ -129,9 +144,9 @@ Ya documentados y aprobados por Juan en `informe/errores_corregidos.md`:
 1. Lluvia diaria de Encino inflada 67 % al promediar solo los dias publicados por DHIME (corregido con D-PL1 y D-M1b).
 2. Rachas de valores repetidos en pluviometros tomadas como lluvia real (corregido con D-PL2).
 
-Otros que el equipo puede agregar si los confirma:
-3. El agente corrio M2 con forzantes reales (`08_corrida_m2_prueba.py`) antes de que las hipotesis de la actividad 6
-   tuvieran commit; se declara como falla de proceso (3B.2).
-4. El agente propuso los terciles de V3/V4 como si fueran una decision propia; Juan pregunto y se verifico que los fija el
-   enunciado (5.1) (commit e851953).
-5. Esta auditoria: el comentario de rangos de `modelo_m2.py` (H1) y el balance poco independiente de los scripts (H2).
+Otros dos, confirmados por Juan (2026-12-11):
+3. El agente presento los terciles de P anual de V3/V4 como si fueran una decision propia. Juan pregunto si era invento;
+   se verifico que los fija el enunciado (5.1) y el codigo y el texto pasaron a citar la seccion (commit e851953).
+4. Esta auditoria encontro que el comentario de rangos de `modelo_m2.py` decia FC 20-800 cuando el usado es 30-800 (H1,
+   corregido) y que el balance dentro de los scripts de calibracion no era independiente de la corrida (H2); la prueba
+   de 3B.3 paso a ser el balance por compartimento desde los CSV, con una mutacion que debe fallar.
