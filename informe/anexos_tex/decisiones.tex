@@ -1,0 +1,158 @@
+\subsubsection{Registro de decisiones}
+
+Cada decision con su fecha, quien la tomo y la razon en una o dos frases.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fecha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Decision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Razon
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D0 & 2026-12-04 & Repositorio nuevo y privado solo para la T3
+(Jugomezu/T3\_202602\_G01\_Gomez\_Gomez). Decide Juan. & El ZIP lleva el
+\texttt{.git} completo y el del repositorio de las tareas 1 y 2 pesa 914 MB;
+extraer la historia despues reescribiria los commits. \\
+D1 & 2026-12-11 & Modulo B (suelos y flujo subsuperficial): actividades 2, 3 y 6
+de 6.0A. Decide Juan. & Se hace solo lo que exige la rubrica para el modulo,
+para dedicar el tiempo al nucleo. \\
+D3 & 2026-12-04 & Lluvia de cuenca P = (IMERG + pluviometros)/2; la diferencia
+es la incertidumbre. & Regla de la T2: ninguno de los dos productos es
+referencia y su diferencia (12 \%) mide la incertidumbre. \\
+D5 & 2026-12-04 & Dia local (UTC-5). & La ETo de la T2 ya esta en dia local;
+IMERG se agrega desde 30 min y el desfase del dia pluviometrico se declara. \\
+-- & 2026-12-04 & El DEM ALOS de 12 m no se copia a \texttt{datos/}. & 31 MB que
+irian al \texttt{.git} del ZIP; el nucleo no lo usa (M5 quedo fuera). \\
+D-PL1 & 2026-12-04 & Aprobada por Juan. Dias que DHIME no publica: valen 0 mm
+solo si (a) la suma de los dias publicados del mes iguala el total mensual de
+DHIME (diferencia \textless= 1 mm) y (b) ese dia la mediana de lo publicado por
+las demas estaciones es \textless{} 1 mm (al menos 3 con dato; condicion de
+Juan: TODOS los rellenos con vecinas secas). Si no, quedan sin dato. & DHIME
+omite casi todos los dias secos de Encino, Pueblo Viejo, Valle de San Jose y
+Charala. En ningun mes los dias suman mas que el total mensual y en la mayoria
+lo igualan. Sin la regla, Encino parece tener 5249 mm/ano; con ella, 3141, como
+en la T1. Sin la condicion (b), entre 6 y 14 \% de los rellenos caian en dias
+con vecinas \textgreater= 5 mm; con ella, el 100 \% de los 4583 rellenos tiene
+vecinas \textless{} 1 mm
+(\texttt{resultados/pluviometros/pl\_verificacion\_rellenos.csv}, comprobado con
+assert). Cobertura final: Encino 69 \%, Valle de San Jose 83 \%, el resto 86-100
+\%. \\
+D-PL2 & 2026-12-04 & Decide Juan. De los 39 dias sospechosos: los 24 aguaceros
+aislados (\textgreater= 80 mm con la mediana de las demas estaciones \textless{}
+5 mm) se dejan; las 15 rachas de 3 o 4 dias con el mismo valor (48 dias) toman
+el promedio diario de su mes en esa estacion. Detalle en
+\texttt{resultados/pluviometros/pl\_candidatos\_revision.csv} y
+\texttt{pl\_rachas\_reemplazadas.csv}. & Los aguaceros caben en el total mensual
+y pueden ser tormentas locales. Las rachas parecen un acumulado repartido en
+partes iguales por el observador. El reemplazo cambia el total de 16 meses entre
+-30 y +17 mm (neto +57 mm en 25 anos). \\
+-- & 2026-12-04 & Se aplican al diario las exclusiones mensuales aprobadas en la
+T1 (Encino 2016-2018, siete meses en 0 mm). & Ya decididas por Juan el
+2026-09-28; el diario hereda la misma serie depurada. \\
+D-PL3 & 2026-12-04 & Pueblo Viejo (24020230) queda fuera de la PL de la T3 en
+todo el periodo. Decide Juan. & Salto de nivel hasta 2004-11 (Pettitt, T1),
+registro erratico 1983-2004 y solo 56 \% de dias utiles en 1998-2022 despues de
+depurar. La serie cruda se conserva en \texttt{datos/}. \\
+D-IA1 & 2026-12-05 & \texttt{CLAUDE.md} y \texttt{.claude/} (reglas y subagentes
+de Claude Code) van dentro del ZIP. Decide Juan. & Muestran como se uso la IA
+(3B.4) y de todos modos quedan en el historial \texttt{.git} que lleva el ZIP.
+\texttt{verificar\_entrega.py} los permite en la raiz. \\
+D-M1a & 2026-12-05 & Lluvia areal de pluviometros: Thiessen recalculado cada dia
+con las estaciones que tienen dato ese dia (poligonos de Voronoi recortados a la
+cuenca, area geodesica). Decide Juan. & No pierde dias cuando falta una estacion
+y respeta el area de cada una; el promedio simple pesa igual estaciones de 3 y
+11 mm/dia, y el Thiessen fijo deja sin dato el 56 \% de los dias. Mamonal El
+Hacienda (fuera de la cuenca, a 3.2 km) se usa como en la T1; pesa 0.03. \\
+D-M1b & 2026-12-05 & Encino (24020040) fuera de la T3 por completo, como Pueblo
+Viejo: no entra a la PL areal ni cuenta como vecina en la depuracion
+(\texttt{01\_pluviometros\_diarios.py}). Decide Juan. & Registro poco confiable:
+69 \% de dias utiles y un total que solo cuadra tras rellenar dias omitidos
+(D-PL1). Al sacarlo como vecina se rellenan con 0 mas dias secos (Valle de San
+Jose +128, Charala +42) y los candidatos D-PL2 bajan de 39 a 25. Con 6
+estaciones Pavas Las pasa de 0.18 a 0.36 de peso; la PL de cuenca baja de 2 703
+a 2 469 mm/ano (IMERG 2 195; P = 2 332; diferencia PL - IMERG = 12 \%). \\
+D-M1c & 2026-12-05 & Area de la cuenca para q = 86.4 Q/A: 2 098.85 km2,
+calculada en \texttt{codigo/forzantes.py} sobre el poligono (elipsoide WGS84),
+no leida de una tabla. Pide Juan. & Coincide con la tabla de la T1 al
+centesimo. \\
+D-M1d & 2026-12-05 & Propuesta, falta visto bueno de Juan. Offset del log-NSE:
+0.1 mm/dia, el mismo para todos los modelos (\texttt{codigo/metricas.py}). & El
+enunciado pide un offset comun y explicito. 0.1 mm/dia esta muy por debajo del
+caudal minimo observado, asi que no aplana las recesiones, y evita log(0) si un
+modelo da q = 0. \\
+D-M1e & 2026-12-06 & Bloques de V1: 1998 calentamiento (365 dias, fuera de las
+metricas), A = 1999-2010 calibracion, B = 2011-2022 validacion. Propuesto por
+Claude; Juan pidio implementarlo (2026-12-05). & Dos bloques de 12 anos sin
+traslape y con cobertura de Q parecida (4 191 y 4 067 dias con Q); cada uno trae
+anos Nino y Nina. \\
+D-M1f & 2026-12-06 & Calibracion de M1: evolucion diferencial (scipy), semilla
+20261205, popsize 15 (30 juegos por generacion), hasta 300 generaciones (9 030
+simulaciones), tol = 1e-8, sin pulido final (polish = False). Objetivo:
+maximizar NSE en A. & Presupuesto documentado como pide la seccion 5. Sin pulido
+el numero de simulaciones queda fijo y reproducible. Con caudal fabricado (Sc =
+60 mm, k = 0.08) recupera los dos parametros exactos en 65 generaciones (1 980
+simulaciones). \\
+D-S2a & 2026-12-07 & Balance anual medio (seccion 2): anos calendario con a lo
+sumo 5 \% de dias sin Q (14 anos: 2002-2004, 2006, 2007, 2010-2012, 2016-2021);
+P, ETp y q promediados solo sobre los dias con Q
+(\texttt{codigo/14\_balance\_anual.py}). Decide Juan (opcion (a) anos calendario
+completos, umbral 5 \%). & Mismo criterio de anos completos de la T2. Con 0 \%
+quedan 6 anos y con 10 \% 19; C cambia entre 0.56 y 0.58, mucho menos que entre
+productos de lluvia (0.54 con PL, 0.62 con IMERG). Promediar en los mismos dias
+evita que un mes lluvioso sin Q infle P. \\
+D-M2a & 2026-12-08 & El tope de FC se queda en 800 mm
+(\texttt{parametros/rangos\_M2.csv}); no se recalibra con un tope mas alto. Que
+FC quede en el tope en V1-V4 se reporta como hallazgo (posible compensacion de
+errores), no se corrige. Decide Juan (opcion 1 de 3). & El rango dice lo
+fisicamente posible y se fijo con commit antes de calibrar; subirlo despues de
+ver el resultado seria ajustar el rango al resultado. 800 mm ya es generoso para
+el suelo de la cuenca. Indicios de compensacion: FC = 800 en V1-V4 sin importar
+los anos de calibracion, y con KGE FC = 123 mm con ajuste parecido
+(equifinalidad). Alternativas descartadas: experimento de sensibilidad con tope
+de 1500 mm, y recalibrar con tope mas alto como calibracion oficial. \\
+D-M2b & 2026-12-08 & Cascada de Nash (H15): n\emph{k mal identificado (objetivo
+plano, n}k 0.89-1.41 dias entre juegos a \textless{} 0.005 de NSE del mejor;
+n\emph{k y k1 se compensan; la prueba sintetica no recupera n}k) se reporta como
+hallazgo de equifinalidad. No se fija n*k con el Tc ni se amplia el rango de n
+(n = 6 queda en el tope y se reporta). Decide Juan (opcion a de 3). & Con paso
+diario y Tc de 4-10 h, el retraso de la cascada solo reparte agua entre el dia t
+y el t+1; k1 hace el mismo trabajo y el error de lluvia diaria es del mismo
+tamano. Datos horarios lo resolverian, pero no se tienen. Alternativas
+descartadas: fijar n*k con el Tc y calibrar el resto; datos horarios. \\
+D-M2c & 2026-12-10 & Equifinalidad de M2: ademas de la muestra oficial de H17
+(2000 juegos LHS, semilla 42, 61 aceptables), se corre una prueba de robustez
+con 200 000 juegos LHS (semilla 42, mismo umbral NSE en A \textgreater= optimo
+de V1 - 0.06, misma restriccion k2 \textless{} k1). Se contrasta contra la misma
+H17. Decide Juan (``hazla con 200000''). & Con 61 aceptables el error de una
+correlacion es \textasciitilde+-0.13, asi que FC-LP (0.38) y FC-k2 (0.32) quedan
+en el limite; con \textasciitilde6000 aceptables baja a \textasciitilde+-0.01.
+La muestra de 2000 se ve antes de decidir ampliar, por eso queda como la oficial
+y la grande se reporta como robustez, no como reemplazo. \\
+D-M2d & 2026-12-10 & Envolventes de equifinalidad en el informe: percentiles
+5-95 de los juegos aceptables (q, ET y SM en validacion B), ademas del min-max
+ya calculado. Se rotulan como envolventes, no como intervalos de confianza.
+Decide Juan. & El min-max depende del tamano de la muestra: con 200 000 juegos
+las envolventes se ensancharon frente a 2000 (SM 1.70 -\textgreater{} 1.92, q
+0.51 -\textgreater{} 0.72 en ancho diario). Los percentiles 5-95 dependen mucho
+menos del numero de juegos. \\
+D-Q1 & 2026-12-05 & Decide Juan (``ok, ten eso en cuenta''). El caudal de San
+Gil (24027010) se trata como regimen natural en 1998-2022, sin corregir por usos
+del agua. Fuente de la demanda: ENA 2022 del IDEAM (no las diapositivas de la
+CAS). & No hay embalses ni trasvases; La Cascada (ESSA) capta aguas abajo de la
+estacion (1050 vs 1113 msnm). Los usos del agua son 0.6-1.4 \% del caudal medio
+y 1.8-4.4 \% de Q95, muy por debajo del \textasciitilde12 \% de incertidumbre de
+la lluvia. Detalle y fuentes en
+\texttt{informe/regulacion\_caudal\_fonce.md}. \\
+\end{longtable}
