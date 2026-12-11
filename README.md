@@ -56,6 +56,8 @@ python codigo/15_traza_m1_controles_excel.py                               # hoj
 python codigo/21_esquemas_m1_m2nash.py                                     # esquemas de compartimentos de M1 y de M2 con Nash (figuras/)
 python codigo/22_tabla_pruebas_fisicas.py                                 # tabla de 3A.4: entradas, esperado y obtenido de cada prueba fisica
 python codigo/23_et_modelos_vs_balance.py                                 # seccion 2: ET real de cada modelo contra P - q, Budyko-Fu y la T2
+python codigo/24_auditoria_3B3.py                                        # auditoria 3B.3: una prueba por riesgo, salida en resultados/auditoria/
+python codigo/25_semillas_v1.py m1 20261211                                # (y m1 20261212, m2 20261211, m2 20261212) robustez a la semilla de V1
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
@@ -69,6 +71,7 @@ _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
 | `codigo/13_calibrar_m2.py` | 20261206 | evolucion diferencial de M2 (V1, V2, V3, V4, KGE) |
 | `codigo/18_calibrar_m2_nash.py` | 20261206 | evolucion diferencial de M2 con cascada de Nash (8 parametros, H15) |
 | `codigo/20_equifinalidad_m2.py` | 42 | hipercubo latino de 2000 juegos de M2 (H17; semilla escogida por Juan) |
+| `codigo/25_semillas_v1.py` | 20261211, 20261212 | robustez a la semilla de V1 de M1 y M2 (auditoria 3B.3, H3; aprobado por Juan); no reemplaza la calibracion oficial |
 
 ## Fuentes de datos
 | Dato | Origen |

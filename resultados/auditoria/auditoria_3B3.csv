@@ -1,0 +1,45 @@
+riesgo,prueba,cifra,cumple
+R1,argumentos de caudal en paso/simular/iniciales,0 funciones con argumento de caudal,si
+R1,M1 V1: q con Q obs en blanco y permutado,max |dif| = 0.0e+00 mm/dia,si
+R1,M2 V1: q con Q obs en blanco y permutado,max |dif| = 0.0e+00 mm/dia,si
+R1,M2 Nash: q con Q obs en blanco y permutado,max |dif| = 0.0e+00 mm/dia,si
+R2,M1 V1: metrica de cal y val re-simulando con los parametros guardados,A_NSE 0.5720 vs 0.5720; B_NSE 0.5965 vs 0.5965; max |dif| = 0.0e+00; serie guardada vs re-simulada 5.0e-07 mm/dia,si
+R2,M2 V1: metrica de cal y val re-simulando con los parametros guardados,cal_NSE 0.6195 vs 0.6195; val_NSE 0.6499 vs 0.6499; max |dif| = 0.0e+00; serie guardada vs re-simulada 5.0e-07 mm/dia,si
+R2,M2 V2: metrica de cal y val re-simulando con los parametros guardados,cal_NSE 0.6572 vs 0.6572; val_NSE 0.6112 vs 0.6112; max |dif| = 0.0e+00; serie guardada vs re-simulada 5.0e-07 mm/dia,si
+R2,M2 V3: metrica de cal y val re-simulando con los parametros guardados,cal_NSE 0.6325 vs 0.6325; val_NSE 0.5744 vs 0.5744; max |dif| = 0.0e+00; serie guardada vs re-simulada 5.0e-07 mm/dia,si
+R2,M2 V4: metrica de cal y val re-simulando con los parametros guardados,cal_NSE 0.5893 vs 0.5893; val_NSE 0.6222 vs 0.6222; max |dif| = 0.0e+00; serie guardada vs re-simulada 5.0e-07 mm/dia,si
+R2,M2 KGE: metrica de cal y val re-simulando con los parametros guardados,cal_KGE 0.7878 vs 0.7878; val_KGE 0.8000 vs 0.8000; max |dif| = 0.0e+00; serie guardada vs re-simulada 5.0e-07 mm/dia,si
+R2,M2 Nash: metrica de cal y val re-simulando con los parametros guardados,cal_NSE 0.6361 vs 0.6361; val_NSE 0.6641 vs 0.6641; max |dif| = 0.0e+00; serie guardada vs re-simulada 5.0e-07 mm/dia,si
+R3,mascaras de V1 (M1 V1 y Nash usan las de V1),"cal y val: 0 dias en comun; calentamiento dentro: 0; dias con Q cal/val = (4191, 4067)",si
+R3,mascaras de V2 (M1 V1 y Nash usan las de V1),"cal y val: 0 dias en comun; calentamiento dentro: 0; dias con Q cal/val = (4067, 4191)",si
+R3,mascaras de V3 (M1 V1 y Nash usan las de V1),"cal y val: 0 dias en comun; calentamiento dentro: 0; dias con Q cal/val = (2739, 2703); humedos [1999, 2003, 2007, 2008, 2010, 2011, 2017, 2022]; secos [2001, 2002, 2009, 2012, 2014, 2015, 2016, 2020]; en comun 0",si
+R3,mascaras de V4 (M1 V1 y Nash usan las de V1),"cal y val: 0 dias en comun; calentamiento dentro: 0; dias con Q cal/val = (2703, 2739); humedos [1999, 2003, 2007, 2008, 2010, 2011, 2017, 2022]; secos [2001, 2002, 2009, 2012, 2014, 2015, 2016, 2020]; en comun 0",si
+R3,mascaras de KGE (M1 V1 y Nash usan las de V1),"cal y val: 0 dias en comun; calentamiento dentro: 0; dias con Q cal/val = (4191, 4067)",si
+R3,V3/V4 parten los anos con P y no con Q,'q_obs' en anos_humedos_secos: False,si
+R5,"M1 V1: P - E - q - dS desde el CSV (S0 = 0, S del dia anterior)",max |residuo| = 1.0e-06 mm/dia; 25 anos: 2.4e-05 mm; continuidad S_ini(t) - S(t-1) = 0.0e+00,si
+R5,M1 V1: E y q recalculados con la ecuacion 3.1 y los estados guardados,max |dif| = 5.3e-07 mm/dia,si
+R4,M1 V1: estados y flujos >= 0,"min S = 1.17, min E = 0.1, min q = 0.0841 mm",si
+R5,M2 V1: residuo por compartimento desde el CSV (mm/dia) y total 25 anos,SM 1.0e-06; U 2.0e-06; L 1.0e-06; total 3.0e-05 mm; |qr + qb - q| = 1.0e-06,si
+R5,"M2 V1: R, X, E, D, qr, qb recalculados con las ecuaciones 3.2",max |dif| = 9.8e-07 mm/dia,si
+R4,M2 V1: estados y flujos >= 0 y SM <= FC sin recortar,min = 0 mm; max(SM - FC) = -178 mm; dias con X > 0: 0,si
+R5,M2 V2: residuo por compartimento desde el CSV (mm/dia) y total 25 anos,SM 1.0e-06; U 2.0e-06; L 1.0e-06; total 2.9e-05 mm; |qr + qb - q| = 1.0e-06,si
+R5,"M2 V2: R, X, E, D, qr, qb recalculados con las ecuaciones 3.2",max |dif| = 9.4e-07 mm/dia,si
+R4,M2 V2: estados y flujos >= 0 y SM <= FC sin recortar,min = 0 mm; max(SM - FC) = -72.5 mm; dias con X > 0: 0,si
+R5,M2 V3: residuo por compartimento desde el CSV (mm/dia) y total 25 anos,SM 1.0e-06; U 2.0e-06; L 1.0e-06; total -5.0e-05 mm; |qr + qb - q| = 1.0e-06,si
+R5,"M2 V3: R, X, E, D, qr, qb recalculados con las ecuaciones 3.2",max |dif| = 9.7e-07 mm/dia,si
+R4,M2 V3: estados y flujos >= 0 y SM <= FC sin recortar,min = 0 mm; max(SM - FC) = -120 mm; dias con X > 0: 0,si
+R5,M2 V4: residuo por compartimento desde el CSV (mm/dia) y total 25 anos,SM 1.0e-06; U 2.0e-06; L 1.0e-06; total 7.3e-06 mm; |qr + qb - q| = 1.0e-06,si
+R5,"M2 V4: R, X, E, D, qr, qb recalculados con las ecuaciones 3.2",max |dif| = 9.7e-07 mm/dia,si
+R4,M2 V4: estados y flujos >= 0 y SM <= FC sin recortar,min = 0 mm; max(SM - FC) = -43.2 mm; dias con X > 0: 0,si
+R5,M2 KGE: residuo por compartimento desde el CSV (mm/dia) y total 25 anos,SM 1.0e-06; U 1.0e-06; L 1.0e-06; total -5.0e-05 mm; |qr + qb - q| = 1.0e-06,si
+R5,"M2 KGE: R, X, E, D, qr, qb recalculados con las ecuaciones 3.2",max |dif| = 9.6e-07 mm/dia,si
+R4,M2 KGE: estados y flujos >= 0 y SM <= FC sin recortar,min = 0 mm; max(SM - FC) = -39 mm; dias con X > 0: 0,si
+R5,M2 NASH: residuo por compartimento desde el CSV (mm/dia) y total 25 anos,SM 1.0e-06; U 2.0e-06; L 1.0e-06; T 1.0e-06; total 7.3e-05 mm; |qr + qb - q| = 1.0e-06,si
+R5,"M2 NASH: R, X, E, D, qr, qb recalculados con las ecuaciones 3.2",max |dif| = 9.8e-07 mm/dia,si
+R4,M2 NASH: estados y flujos >= 0 y SM <= FC sin recortar,min = 0 mm; max(SM - FC) = -245 mm; dias con X > 0: 0,si
+R5,mutacion: qr inflado 1 % en el tanque U (la prueba debe fallar),max |residuo| = 0.10 mm/dia (> tolerancia 1e-05),si
+R6,"M1 dia 1 del caso base 3A.3 (a mano: E = 1, q = 9.8, S = 39.2 mm)","paso_m1: E = 1, q = 9.8, S = 39.2",si
+R6,"M2 un dia a mano (R 10, E 4, SM 126, D 2, qr 5.4, qb 2.6, q 8 mm)",max |dif| = 1.8e-15 mm,si
+R9,"q = 86.4 Q / A el 2005-11-24 (Q = 520 m3/s, A = 2098.85 km2)",a mano 21.4060 mm/dia; en forzantes 21.4060; en q_obs_mm() 21.4060,si
+R9,ETp de cuenca (mm/ano) dentro del rango de los 6 puntos ERA5-Land de la T2 (PM FAO-56),cuenca 1166; puntos 1083-1225; dias comunes 9131; ETp media 3.19 mm/dia,si
+R9,ETp guardada en forzantes vs recalculada desde datos/tarea2 (Voronoi),max |dif| = 5.0e-05 mm/dia,si
