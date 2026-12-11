@@ -17,8 +17,8 @@ Firmas que pide 6.1:
 
 Lee: resultados/m1/m1_v1_diaria.csv, resultados/m2/m2_V1_diaria.csv, resultados/m2/m2_NASH_diaria.csv
 Salidas: resultados/firmas/*.csv y figuras/firmas_*.png
-Uso: python codigo/24_firmas_hidrologicas.py            (series reales)
-     python codigo/24_firmas_hidrologicas.py sintetico  (prueba con las series de caudal fabricado; sufijo _sintetico)
+Uso: python codigo/26_firmas_hidrologicas.py            (series reales)
+     python codigo/26_firmas_hidrologicas.py sintetico  (prueba con las series de caudal fabricado; sufijo _sintetico)
 """
 import sys
 

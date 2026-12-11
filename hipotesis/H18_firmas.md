@@ -24,7 +24,7 @@ Que resultado me haria cambiar de idea:
 "Si los meses secos el modelo mostrara fallas de una magnitud parecida a la de los meses humedos, y si el BFI en M2
 fuera anormalmente alto" — umbral de Juan: "Más de 0.7".
 
-## Resultado (2026-12-11, corrida despues de «hipotesis final»; `codigo/24_firmas_hidrologicas.py`)
+## Resultado (2026-12-11, corrida despues de «hipotesis final»; `codigo/26_firmas_hidrologicas.py`)
 
 Validacion 2011-2022, solo dias con Q observado. Tablas en `resultados/firmas/`, figuras `figuras/firmas_*.png`.
 
