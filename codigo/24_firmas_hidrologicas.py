@@ -168,6 +168,15 @@ def main():
     curvas = pd.DataFrame({n: [caudal_excedido(q_mismos_dias[n], e) for e in excedencias] for n in nombres},
                           index=pd.Index(excedencias, name="excedencia_pct"))
     curvas.round(4).to_csv(SALIDA / f"firmas_curva_duracion{SUFIJO}.csv")
+    # la misma curva cada 0.5 % de excedencia, para dibujarla completa
+    excedencias_finas = np.arange(0.5, 100, 0.5)
+    curva_fina = pd.DataFrame({n: [caudal_excedido(q_mismos_dias[n], e) for e in excedencias_finas] for n in nombres})
+    curva_fina.insert(0, "exc", excedencias_finas)
+    curva_fina.round(4).to_csv(SALIDA / f"firmas_curva_duracion_fina{SUFIJO}.csv", index=False)
+    # serie diaria del bloque B (observado con sus huecos), para el hidrograma con zoom
+    hidrograma = serie[["q_obs"] + [m[0] for m in MODELOS]].rename(columns={"q_obs": "Observado"}).round(3)
+    hidrograma.insert(0, "fecha", hidrograma.index.strftime("%Y-%m-%d"))
+    hidrograma.to_csv(SALIDA / f"firmas_hidrograma_B{SUFIJO}.csv", index=False)
 
     # --- figuras (una por firma; apiladas en vertical cuando son varias) ---
     plt.rcParams.update({"font.size": 12})
