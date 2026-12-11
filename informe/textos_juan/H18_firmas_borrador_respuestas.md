@@ -34,3 +34,7 @@ d. "no hay d?" (Claude: los maximos diarios ya quedaron en la respuesta de picos
 e. "Si los meses secos el modelo mostrara fallas de una magnitud parecida a la de los meses humedos, y si el BFI en M2 fuera anormalmente alto"
 
 Dato pedido por Juan en b (Claude, del caudal observado de la estacion 24027010, 1998-2022; la tabla mensual de la T1 no esta en este repo): P media maxima en abril (9.19 mm/dia) y octubre (9.06); q medio maximo en mayo (5.12) y noviembre (5.56). El rio va un mes detras de la lluvia.
+
+## Cierre (2026-12-11, 6:14 p. m.)
+
+Juan, sobre la cifra de BFI "anormalmente alto" en M2: "Más de 0.7. Hipotesis final"
