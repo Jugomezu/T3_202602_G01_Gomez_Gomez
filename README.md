@@ -53,6 +53,9 @@ python codigo/20_equifinalidad_m2.py 200000                                  # p
 pytest codigo/pruebas                                                        # pruebas fisicas de los modelos
 python codigo/14_balance_anual.py                                          # balance anual medio, seccion 2 (D-S2a)
 python codigo/15_traza_m1_controles_excel.py                               # hoja de 3A.3: efecto de cada control de M1 (formulas)
+python codigo/21_esquemas_m1_m2nash.py                                     # esquemas de compartimentos de M1 y de M2 con Nash (figuras/)
+python codigo/22_tabla_pruebas_fisicas.py                                 # tabla de 3A.4: entradas, esperado y obtenido de cada prueba fisica
+python codigo/23_et_modelos_vs_balance.py                                 # seccion 2: ET real de cada modelo contra P - q, Budyko-Fu y la T2
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
