@@ -20,3 +20,17 @@ Juan (5:42 p. m.): "2: eso es como asumiendo que la P se está tomando en un pun
 Claude aclara: es el promedio diario de toda la cuenca, no un punto; ejemplo de 60 mm en 2 h sobre un tercio de la cuenca, que el modelo ve como 20 mm en 24 h.
 
 Juan (5:44 p. m.): "Aaaah okei, entonces el modelo no puede predecir los picos más altos porque solo recibe el promedio del dia de toda la cuenca, por lo que eventos extremos cortos por ejemplo no se pueden reproducir"
+
+## Respuestas de Juan (2026-12-11, 5:53 p. m.), tal cual
+
+Picos: "Creo que aunque el NSE los empuja hacia arriba deben quedar por debajo y deben verse más anchos además, porque solo consideran un dato de P promediado en tiempo y espacio."
+
+b. "Fallan los meses en los que más agua hay, que es un mes después del mes de mayor P (busca la cifra exacta en T1). Creo que fallarán menos en meses secos porque los tanques hacen los modelos resilientes a esas condiciones"
+
+c. "M2 puede con sus dos tanques L y U, U se encarga de la descarga rápida y L de la lenta. Creo que el filtro daría un BFI más cercano a 0.59"
+
+d. "no hay d?" (Claude: los maximos diarios ya quedaron en la respuesta de picos.)
+
+e. "Si los meses secos el modelo mostrara fallas de una magnitud parecida a la de los meses humedos, y si el BFI en M2 fuera anormalmente alto"
+
+Dato pedido por Juan en b (Claude, del caudal observado de la estacion 24027010, 1998-2022; la tabla mensual de la T1 no esta en este repo): P media maxima en abril (9.19 mm/dia) y octubre (9.06); q medio maximo en mayo (5.12) y noviembre (5.56). El rio va un mes detras de la lluvia.
