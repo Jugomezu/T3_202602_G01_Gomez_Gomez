@@ -38,3 +38,14 @@ Dato pedido por Juan en b (Claude, del caudal observado de la estacion 24027010,
 ## Cierre (2026-12-11, 6:14 p. m.)
 
 Juan, sobre la cifra de BFI "anormalmente alto" en M2: "Más de 0.7. Hipotesis final"
+
+## Interpretacion de enero y septiembre (2026-12-12, 5:40 p. m.), tal cual
+
+Preguntas guia de Claude (cifras de M2 V1, 2011-2022): en enero el 95 % del q de M2 sale del tanque lento L y M2 se
+vacia mas rapido que el rio (retiene 93 % por dia contra 95 %; mitad del agua en ~9 dias contra ~13); en septiembre
+SM de M2 se mueve solo entre 460 y 545 mm en todo el ano, con FC en el tope de 800 mm (D-M2a).
+
+1. (cuanta agua le queda al modelo para enero) "Le queeda menos"
+2. (que parte de la cuenca real guarda agua mas tiempo que L) "No s[e"
+3. (las primeras lluvias despues de junio-agosto) "Se van a humedad del suelo"
+4. (que hace el suelo de M2 con esas lluvias) "No se las esta chupando y si deberia estarselas chupando entonces da q mas altos en septiembre"
