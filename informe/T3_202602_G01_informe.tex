@@ -3,7 +3,7 @@
 % Convenciones:
 %   \borradorIA  -> texto redactado por Claude, pendiente de aprobacion del equipo (se quita al aprobarlo).
 %   \hueco{...}  -> parte pendiente; el informe no se entrega con huecos.
-%   \juan{...}   -> texto del equipo copiado tal cual (no se edita).
+%   \juan{...}   -> idea del equipo con la redaccion pulida (Juan, 12 dic); los registros de hipotesis/ y textos_juan/ van tal cual en anexos.
 \documentclass[11pt,letterpaper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -36,7 +36,7 @@
 \newcommand{\borradorIA}{{\color{orange!85!black}\sffamily\scriptsize\fbox{Borrador IA}}\ }
 \newcommand{\hueco}[2]{\par\noindent\fcolorbox{red!70!black}{red!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
   \small\textbf{\color{red!70!black}PENDIENTE: #1.} #2}}\par}
-\newcommand{\juan}[1]{«\textit{#1}»}
+\newcommand{\juan}[1]{\textit{#1}}
 \newcommand{\codigo}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\PM}{Penman--Monteith (FAO-56)}
 
@@ -167,15 +167,15 @@ separados. El paso no recibe caudales observados, el optimizador llama al mismo 
 estados y flujos se guardan d\'ia a d\'ia en \codigo{resultados/} y el balance se recalcula aparte en \codigo{codigo/balance.py}
 con tolerancia de $10^{-9}$~mm/d\'ia (detalle en el anexo~\ref{anx:tablas3A}).
 
-\textbf{Orden de las operaciones (3A.2), texto de Juan.} Por qu\'e la lluvia entra antes que la ET:
-\juan{La lluvia se calcula antes que la ET porque la ET depende en parte de la lluvia. Esto es especialmente cierto en
-zonas en las que la ET es limitada por agua, que no es el caso de nuestra cuenca, pues está limitada principalmente
-por energía.} Qu\'e pasa si $q$ se calcula antes que $E$:
-\juan{Si primero calcularamos q, esta variable subiría, porque se está calculando con el runoff total sin considerar el
-agua que se va en E. En cambio E bajaría, porque solo quedaría para calcularlo lo que sobre después de q.}
-Cu\'ando pesa m\'as el orden: \juan{El orden pesa más en epoca seca, porque es cuando la ET es más propensa a estar
-limitada por agua y no por energía.} Por qu\'e se revisa el balance aparte: \juan{Es importante revisar el balance
-independientemente porque puede ayudar a atrapar errores en el modelo}. La verificaci\'on num\'erica de Juan
+\textbf{Orden de las operaciones (3A.2), razonamiento de Juan.} Por qu\'e la lluvia entra antes que la ET:
+\juan{la ET depende en parte del agua que acaba de llover, sobre todo donde la ET est\'a limitada por agua; en nuestra
+cuenca pesa menos, porque la ET est\'a limitada principalmente por energ\'ia.} Qu\'e pasa si $q$ se calcula antes que $E$:
+\juan{$q$ subir\'ia, porque se calcular\'ia sobre toda el agua disponible sin descontar la que se va en $E$, y $E$ bajar\'ia,
+porque solo podr\'ia evaporarse lo que quede despu\'es de $q$.}
+Cu\'ando pesa m\'as el orden: \juan{en \'epoca seca, porque es cuando la ET tiende a estar limitada por agua
+y no por energ\'ia.} Por qu\'e se revisa el balance aparte: \juan{dentro del paso el balance se cumple
+por construcci\'on, as\'i que revisarlo con las mismas variables no prueba nada; revisarlo de forma independiente s\'i
+permite atrapar errores del modelo}. La verificaci\'on num\'erica de Juan
 ($S_c$ = 100~mm, $k$ = 0.2, $ET_p$ = 4~mm) da en un d\'ia h\'umedo ($W$ = 300~mm) $E$ = 4 en los dos \'ordenes y $q$ de
 59.2 a 60~mm; en un d\'ia seco ($W$ = 50~mm) $E$ baja de 2 a 1.6~mm y $q$ sube de 9.6 a 10~mm.
 
@@ -183,8 +183,8 @@ independientemente porque puede ayudar a atrapar errores en el modelo}. La verif
 tormenta del Lab~1 (50~mm, $S_0$ = 0, $ET_p$ = 2~mm/d\'ia, $k$ = 0.2, $S_c$ = 100~mm) y las verific\'o en
 \codigo{auditoria/traza_m1_controles.xlsx} (texto completo en el anexo~\ref{anx:cuaderno}). El error que m\'as ense\~n\'o fue
 el de $S_c$: predijo que al bajarlo bajar\'ia $E$, y la hoja mostr\'o $E$ total de 4.51 a 13.48~mm. Su conclusi\'on:
-\juan{Predije que con la disminución de Sc bajaría la E, esto porque leí Sc como un almacenamiento, pero realmente Sc es el
-umbral que se necesita para que se evapor todo el etp}.
+\juan{predije que al bajar $S_c$ bajar\'ia $E$ porque le\'i
+$S_c$ como un almacenamiento, pero en realidad es el umbral de agua a partir del cual se evapora toda la $ET_p$}.
 
 \textbf{Pruebas f\'isicas antes de calibrar (3A.4).} Las pruebas del cuadro~\ref{tab:pruebas} (casos sin lluvia, $ET_p$ mayor que
 el agua disponible, mismo pulso en suelo seco y h\'umedo, percolaci\'on nula y residuo de masa en 9\,000 d\'ias al azar) se
@@ -200,8 +200,8 @@ cumplen todas; \codigo{pytest codigo/pruebas} corre 32 pruebas.
 \textbf{Evidencia de comprensi\'on (3A.5).} Juan calcul\'o a mano dos d\'ias de HBV (FC = 200~mm, $\beta$ = 2, LP = 0.7,
 PERC = 2~mm/d\'ia, $k_1$ = 0.2, $k_2$ = 0.02) y obtuvo los mismos 20 valores que \codigo{simular_m2} y la hoja
 \codigo{auditoria/traza_m2_dos_dias.xlsx}; el balance de los dos d\'ias cierra en 18.4708~mm. Su explicaci\'on:
-\juan{El balance cierra porque la suma de las diferencias de los almacenamientos es igual a P-E-q, o sea, que lo que entra y
-no sale (P-E-q) es igual a lo que cambian los almacenamientos, y es porque este excedente se almacenó en los "tanques"}.
+\juan{el balance cierra porque lo que entra y no sale, $P - E - q$, es igual a la suma de los cambios de los
+almacenamientos: ese excedente qued\'o guardado en los tanques}.
 Los dos errores detectados y corregidos (lluvia de Encino inflada 67\,\% por d\'ias secos omitidos y rachas de valores
 repetidos) est\'an en el anexo~\ref{anx:errores}.
 
@@ -220,9 +220,9 @@ generaciones (cuadro~\ref{tab:parametros}). Se reportan NSE, KGE, PBIAS, MAE y l
 0.1~mm/d\'ia (D-M1d). Los estados iniciales salen de los par\'ametros ($S_0$ = 0; $SM_0$ = FC/2, $U_0 = L_0$ = 0), no del caudal.
 
 \textbf{Rangos de par\'ametros} (\codigo{parametros/rangos_M2.csv}, con commit antes de la primera calibraci\'on). El rango
-de FC lo justific\'o Juan con la profundidad de ra\'ices: \juan{Nuestras coberturas van más o menos en el rango de 0.3m de
-raiz en los pastos a 3m en el bosque, por lo tanto podemos poner de 30 a 600mm}; el tope se dej\'o en 800~mm para que la
-calibraci\'on pudiera contradecir la expectativa (\juan{no pienso que suba de 600}). LP va de 0.1 a 1 (todo lo f\'isicamente
+de FC lo justific\'o Juan con la profundidad de ra\'ices: \juan{las ra\'ices van de unos
+0.3~m en los pastos a 3~m en el bosque, lo que da entre 30 y 600~mm de agua aprovechable}; el tope se dej\'o en 800~mm para que la
+calibraci\'on pudiera contradecir la expectativa (\juan{no esperamos que pase de 600~mm}). LP va de 0.1 a 1 (todo lo f\'isicamente
 posible; la expectativa de LP bajo va en la hip\'otesis); $\beta$, PERC, $k_1$ y $k_2$ usan los rangos del enunciado
 (residencias de 1 a 100 d\'ias en U y de 3 a 1\,000 d\'ias en L, con $k_2 < k_1$). Para Nash, $n$ de 1 a 6 y $k_{Nash}$ de 0.05 a
 2~d\'ias: $n\,k_{Nash}$ cubre el tiempo de concentraci\'on de la T1 (3.7--10.2~h) y deja espacio para m\'as de un d\'ia.
@@ -323,7 +323,7 @@ validaci\'on, con La Ni\~na de 2011). Tres rasgos f\'isicos se leen directamente
   $E$ se aparta poco de $ET_p$: la cuenca est\'a limitada por energ\'ia tambi\'en dentro del modelo. En toda la simulaci\'on SM nunca
   baja de 373~mm (diagn\'ostico de V1). Con FC = 800~mm el suelo funciona como un amortiguador grande y casi inerte.
 \item \textbf{U responde a cada tormenta} y se vac\'ia en d\'ias ($k_1$ = 0.19/d\'ia, residencia de unos 5 d\'ias): es el tanque de
-  los picos, como predijo Juan en H10 (\juan{Despúes de un aguacero en epoca humeda el primer tanque en reaccionar sería U}).
+  los picos, como predijo Juan en H10 (\juan{despu\'es de un aguacero en \'epoca h\'umeda, el primer tanque en reaccionar ser\'ia U}).
 \item \textbf{L tiene un techo.} Mientras U tiene agua, la percolaci\'on es constante ($D$ = PERC = 3.73~mm/d\'ia) y L tiende al
   equilibrio en que sale lo que entra, $q_b = D$; de ah\'i la meseta de L cerca de 42~mm y la de $q_b$ cerca de 3.7~mm/d\'ia en
   cada temporada de lluvias. El flujo base del modelo no puede superar PERC: es un l\'imite de la estructura, no de la cuenca.
@@ -372,7 +372,7 @@ para el flujo base; como el BFI de la cuenca es 0.6, gana un $k$ lento que sosti
 
 \textbf{M2 V1 (H10).} M2 le gana a M1 en B (NSE 0.65 contra 0.60), pero no por los picos: los dos dejan el 1\,\% de d\'ias m\'as
 altos en 54\,\% del observado (cuadro~\ref{tab:picos}) y sobrestiman los caudales bajos en 17--23\,\%. El criterio de Juan
-(\juan{Me equivocaría por ejemplo si M2 sigue siendo incapaz de predecir los picos de caudal}) se cumple: H10 se rechaza. NSE
+(\juan{la hip\'otesis falla si M2 sigue sin reproducir los picos de caudal}) se cumple: H10 se rechaza. NSE
 en B qued\'o en 0.65, por debajo de lo esperado (0.75--0.8). PERC sali\'o alto, como se esperaba.
 
 \textbf{FC en el tope: compensaci\'on de errores.} FC qued\'o en 800~mm (el tope) en V1, V2, V3 y V4, sin importar los a\~nos de
@@ -444,7 +444,7 @@ Con los par\'ametros de V1 sin recalibrar, $q$ es m\'as sensible a la lluvia que
 (cuadro~\ref{tab:sensibilidad}, figura~\ref{fig:sensibilidad}). La elasticidad de $q$ a $P$ \cite{sankarasubramanian2001} es 1.43--1.51 en M2:
 con $P$ +10\,\% el caudal sube 14.9\,\% y la ET solo 3.4\,\%. Como la ET est\'a limitada por energ\'ia, el agua extra casi toda sale
 como caudal y, al ser $q$ una fracci\'on de $P$, su cambio relativo es mayor que el de $P$. Juan lo predijo con ese mecanismo
-(\juan{como q = P-ET y la ET no aumenta al introducir más agua, q aumentaría más de 10\%}). Con $ET_p$ +10\,\% la ET real sube
+(\juan{como $q = P - ET$ y la ET casi no aumenta al entrar m\'as agua, $q$ sube m\'as del 10\,\%}). Con $ET_p$ +10\,\% la ET real sube
 6.0\,\% y $q$ baja 4.5\,\%: el efecto es menor porque $E$ es una fracci\'on de $ET_p$. U es el tanque que m\'as cambia en
 proporci\'on (+42\,\% con $P$ +10\,\%, contra +3.5\,\% de SM).
 
@@ -591,19 +591,19 @@ distinta de la que program\'o. Regla de trabajo: ninguna calibraci\'on se corri\
 \textbf{Error del agente detectado.} La primera versi\'on del resultado de sensibilidad ten\'ia invertidos los efectos de $k_1$
 sobre caudal alto y bajo; se corrigi\'o el 9 de diciembre al revisar contra el CSV.
 
-\textbf{Dos ejemplos de razonamiento (3A.6), registro de Juan.}
+\textbf{Dos ejemplos de razonamiento (3A.6).}
 
-\emph{Ejemplo 1: orden de las operaciones en M1.} Predicci\'on de Juan: \juan{El orden pesa mas en epoca húmeda}. El asistente no
+\emph{Ejemplo 1: orden de las operaciones en M1.} Predicci\'on de Juan: \juan{el orden pesa m\'as en \'epoca h\'umeda}. El asistente no
 dio la respuesta; propuso verificar con dos d\'ias sint\'eticos ($S_c$ = 100~mm, $k$ = 0.2, $ET_p$ = 4~mm; $W$ = 300 y 50~mm). Juan
 calcul\'o: d\'ia h\'umedo $E$ 4 $\to$ 4, $q$ 59.2 $\to$ 60 (+1.4\,\%); d\'ia seco $E$ 2 $\to$ 1.6 ($-$20\,\%), $q$ 9.6 $\to$ 10 (+4\,\%).
-Conclusi\'on de Juan: \juan{El orden pesa más en epoca seca, porque es cuando la ET es más propensa a estar limitada por agua y no
-por energía.} La evidencia contradijo la predicci\'on y se corrigi\'o el texto de 3A.2.
+Conclusi\'on de Juan: \juan{el orden pesa m\'as en \'epoca seca, porque es cuando la ET tiende a estar limitada por agua y no
+por energ\'ia.} La evidencia contradijo la predicci\'on y se corrigi\'o el texto de 3A.2.
 
 \emph{Ejemplo 2: papel de $S_c$ en M1.} Predicci\'on de Juan antes de mover la hoja: al bajar $S_c$ de 100 a 20~mm \juan{se reduce
-la E}. La hoja dio $E$ total de 4.51 a 13.48~mm, con $E = ET_p$ los d\'ias 1 a 4. El asistente se\~nal\'o la contradicci\'on y pidi\'o
+$E$}. La hoja dio $E$ total de 4.51 a 13.48~mm, con $E = ET_p$ los d\'ias 1 a 4. El asistente se\~nal\'o la contradicci\'on y pidi\'o
 mirar esos d\'ias; a pedido de Juan explic\'o que $S_c$ es un umbral y no una capacidad (M1 no tiene tope). Conclusi\'on de Juan:
-\juan{Predije que con la disminución de Sc bajaría la E, esto porque leí Sc como un almacenamiento, pero realmente Sc es el
-umbral que se necesita para que se evapor todo el etp}.
+\juan{predije que al bajar $S_c$ bajar\'ia $E$ porque le\'i
+$S_c$ como un almacenamiento, pero en realidad es el umbral de agua a partir del cual se evapora toda la $ET_p$}.
 
 \hueco{Uso de IA}{Juan revisa este resumen; Andrea G\'omez Mahecha agrega su uso de IA (suelos, M4, m\'odulo B) a la bit\'acora.}
 
@@ -662,7 +662,7 @@ approach for estimating mean annual evapotranspiration. \emph{Water Resources Re
 
 \subsection{Hip\'otesis registradas (3B.2)}
 \label{anx:hipotesis}
-Copia textual de \codigo{hipotesis/}, con el resultado agregado despu\'es de cada experimento.
+Copia textual de \codigo{hipotesis/} (registro con commit antes de cada experimento, por eso no se reescribe), con el resultado agregado despu\'es.
 \VerbatimInput{../hipotesis/H01_M1_V1.md}
 \VerbatimInput{../hipotesis/H10_M2_V1.md}
 \VerbatimInput{../hipotesis/H11_M2_V2.md}
