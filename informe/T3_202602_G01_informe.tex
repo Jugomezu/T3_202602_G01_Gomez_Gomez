@@ -75,8 +75,8 @@ cascada de Nash y al dividir la cuenca en unidades de suelo (M4a y M4b)? (4) \te
 par\'ametros con un solo registro de caudal diario?
 
 \textbf{Hip\'otesis.} Antes de cada experimento el equipo escribi\'o su predicci\'on con commit en \codigo{hipotesis/}
-(H01 para M1; H10 a H17 para M2: validaci\'on cruzada, a\~nos h\'umedos y secos, KGE, cascada de Nash, sensibilidad y
-equifinalidad). Cada resultado de la secci\'on~\ref{sec:resultados} se contrasta con la suya; los textos completos van en el
+(H01 para M1; H10 a H18 para M2: validaci\'on cruzada, a\~nos h\'umedos y secos, KGE, cascada de Nash, sensibilidad,
+equifinalidad y firmas). Cada resultado de la secci\'on~\ref{sec:resultados} se contrasta con la suya; los textos completos van en el
 anexo~\ref{anx:hipotesis}.
 
 \textbf{Alcance.} N\'ucleo: M1 (embalse lineal), M2 (HBV simplificado), M4a y M4b (HBV semidistribuido), cascada de Nash
@@ -216,7 +216,9 @@ solo cambia en qu\'e d\'ias se eval\'ua la m\'etrica \cite{klemes1986}.
 \textbf{Optimizaci\'on.} Evoluci\'on diferencial \cite{storn1997} de \texttt{scipy}, maximizando NSE \cite{nash1970} en el bloque
 de calibraci\'on (y KGE \cite{gupta2009} en el experimento H14), con semilla fija (20261205 para M1, 20261206 para M2 y M2
 con Nash) y presupuesto documentado: M1 hasta 300 generaciones de 30 juegos, sin pulido final (D-M1f); M2 hasta 200
-generaciones (cuadro~\ref{tab:parametros}). Se reportan NSE, KGE, PBIAS, MAE y log-NSE con un desplazamiento com\'un de
+generaciones (cuadro~\ref{tab:parametros}). Para comprobar que el \'optimo no depende de la semilla, V1 de M1 y de M2 se
+repiti\'o con las semillas 20261211 y 20261212 (hallazgo H3 de la auditor\'ia, aprobado por Juan): las tres llegan al mismo
+\'optimo (cuadro~\ref{tab:semillas}). Se reportan NSE, KGE, PBIAS, MAE y log-NSE con un desplazamiento com\'un de
 0.1~mm/d\'ia (D-M1d). Los estados iniciales salen de los par\'ametros ($S_0$ = 0; $SM_0$ = FC/2, $U_0 = L_0$ = 0), no del caudal.
 
 \textbf{Rangos de par\'ametros} (\codigo{parametros/rangos_M2.csv}, con commit antes de la primera calibraci\'on). El rango
@@ -244,9 +246,20 @@ rellenados, rangos o semillas convenientes y unidades. Las 44 pruebas de \codigo
 entre ellas, simular con el caudal observado borrado o permutado da exactamente la misma serie, y el balance se rehace desde
 los CSV guardados con una mutaci\'on de control (inflar $q_r$ 1\,\%) que la prueba s\'i detecta.
 
-\hueco{Auditor\'ia 3B.3}{Est\'a en el PR~4, sin fusionar. Al fusionarlo, agregar \codigo{auditoria/auditoria_F4.md} como
-anexo~\ref{anx:auditoria} y revisar los hallazgos H1--H3 (H3: repetir V1 con dos semillas m\'as, sin correr). Extender la
-auditor\'ia a M4 cuando exista.}
+Los nueve riesgos salen sin errores (detalle en el anexo~\ref{anx:auditoria}). La auditor\'ia dej\'o cinco hallazgos:
+el comentario de rangos de \codigo{modelo_m2.py} dec\'ia FC 20--800 cuando el rango usado es 30--800 (H1, corregido, no cambia
+resultados); el balance que corr\'ia dentro de los scripts de calibraci\'on usaba las variables de la misma corrida y en M1 es
+casi una identidad (H2), as\'i que la prueba de balance de este informe es la de la auditor\'ia, por compartimento desde los
+CSV y con mutaci\'on de control; faltaba mostrar que la calibraci\'on no depende de la semilla (H3, cuadro~\ref{tab:semillas});
+en ninguna corrida calibrada ocurre el exceso por saturaci\'on $X$ (H4, un hallazgo f\'isico que se discute en la
+secci\'on~\ref{sec:calibracion}), y \codigo{verificar_entrega.py} falla si la carpeta no se llama como la entrega (H5).
+
+\begin{table}[htbp]
+\centering\small
+\caption{V1 de M1 y M2 con tres semillas de la evoluci\'on diferencial (\codigo{codigo/25_semillas_v1.py}).}
+\label{tab:semillas}
+\input{tablas/tab_semillas.tex}
+\end{table}
 
 %=====================================================================
 \section{Resultados y discusi\'on f\'isica}
@@ -381,7 +394,9 @@ calibraci\'on, cuando la profundidad de ra\'ices sugiere a lo sumo 600~mm. No se
 hallazgo: con KGE el ajuste es parecido con FC = 123~mm y con Nash FC = 506~mm, y la equifinalidad muestra juegos aceptables
 en todo el rango de FC (secci\'on~\ref{sec:equifinalidad}). Un buen NSE global con FC en el tope puede estar compensando otros
 errores (por ejemplo los de la lluvia diaria o la meseta de $q_b$); por eso FC de V1 no se interpreta como capacidad de agua
-del suelo.
+del suelo. La auditor\'ia lo refuerza: en las siete corridas calibradas el exceso por saturaci\'on $X$ nunca ocurre (SM
+queda entre 39 y 245~mm por debajo de FC), as\'i que toda la escorrent\'ia sale por la recarga $R = P\,(SM/FC)^\beta$ y FC solo
+act\'ua a trav\'es del cociente $SM/FC$.
 
 \begin{table}[htbp]
 \centering\small
@@ -433,9 +448,59 @@ el bloque B. En el ciclo mensual, M2 V1 subestima enero (-18\,\%) y diciembre (-
 
 \FloatBarrier
 \subsection{Firmas hidrol\'ogicas (6.1)}
-\hueco{Firmas 6.1}{Resultados de \codigo{codigo/24_firmas_hidrologicas.py} (PR~5: curvas de duraci\'on, Q5/Q50/Q95, BFI,
-pendiente de la curva, recesiones, observado contra M1 V1, M2 V1 y M2 con Nash en el bloque B) y contraste con la hip\'otesis
-H18. La interpretaci\'on f\'isica la escribe Juan.}
+\borradorIA
+Las firmas se calculan en el bloque de validaci\'on B, solo en d\'ias con caudal observado, para M1 V1, M2 V1 y M2 con Nash sin
+recalibrar (cuadro~\ref{tab:firmas}, figuras~\ref{fig:firmas_fdc} a~\ref{fig:firmas_hid}). Contraste con H18:
+\begin{itemize}
+\item \textbf{Picos por debajo: se cumple.} La mediana del m\'aximo anual queda 27--38\,\% abajo y Q5 7--14\,\% abajo; la cascada
+  de Nash es la que menos se queda corta. Que los picos se vean m\'as anchos se aprecia en los hidrogramas, pero no se midi\'o con
+  una cifra.
+\item \textbf{Caudales bajos: la direcci\'on no se cumple.} Q95 queda por debajo del observado en los tres modelos (9--22\,\%), no por
+  encima; los caudales medios (Q50) s\'i quedan por encima (+11 a +18\,\%).
+\item \textbf{Ciclo mensual: no se cumple.} Los meses de m\'as caudal (mayo y noviembre) fallan poco en M2; los errores grandes est\'an
+  en enero ($-$18 a $-$26\,\%), septiembre (+22 a +26\,\%) y diciembre. Los meses secos fallan tanto o m\'as que los h\'umedos: se
+  cumple la primera condici\'on de cambio de idea de Juan.
+\item \textbf{Recesiones y BFI.} Los tres modelos se vac\'ian m\'as r\'apido que el r\'io (mediana de $q(t+1)/q(t)$ 0.908--0.927 contra
+  0.950). El filtro aplicado al caudal de M2 da un BFI de 0.64--0.65, por debajo del umbral de 0.7 de Juan, pero la fracci\'on que M2
+  manda por su tanque lento es 0.75--0.79: el filtro y los tanques no separan el mismo ``flujo lento''.
+\end{itemize}
+
+\textbf{Interpretaci\'on de Juan.} \juan{En enero M2 da menos caudal que el r\'io porque su tanque lento se vac\'ia m\'as r\'apido que la
+cuenca y al llegar enero le queda menos agua. En la cuenca real, el agua que sostiene el r\'io en temporada seca se guarda en las
+cuarzoarenitas y en las rocas metam\'orficas fracturadas; un tercer tanque, m\'as lento, que represente el agua almacenada en la roca
+podr\'ia corregirlo. En septiembre M2 da m\'as caudal que el r\'io: despu\'es de los meses menos lluviosos de junio a agosto, las
+primeras lluvias deber\'ian ir a recargar la humedad del suelo, pero el suelo del modelo casi no se seca, no se las ``chupa'' y las
+manda al r\'io.} Esto coincide con lo que muestran la secci\'on~\ref{sec:calibracion} (SM nunca baja de 373~mm en V1) y la
+recesi\'on m\'as r\'apida que la observada.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Firmas en el bloque B (2011--2022), solo d\'ias con caudal observado; entre par\'entesis, error frente al observado
+(\codigo{codigo/26_firmas_hidrologicas.py}).}
+\label{tab:firmas}
+\input{tablas/tab_firmas.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{firmas_curva_duracion.png}
+\caption{Curva de duraci\'on observada y simulada en el bloque B.}
+\label{fig:firmas_fdc}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{firmas_ciclo_y_maximos.png}
+\caption{Ciclo mensual y m\'aximos anuales observados y simulados en el bloque B.}
+\label{fig:firmas_ciclo}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{firmas_hidrogramas.png}
+\caption{Hidrogramas observados y simulados de las firmas (a\~nos h\'umedo y seco del bloque B).}
+\label{fig:firmas_hid}
+\end{figure}
 
 \FloatBarrier
 \subsection{Sensibilidad y experimentos controlados (6.2)}
@@ -588,8 +653,13 @@ que decidi\'o Juan, y redactar borradores (marcados como tales). No se delegaron
 decisiones de m\'etodo (registradas en el anexo~\ref{anx:decisiones} con qui\'en decide) ni la auditor\'ia, que hizo una sesi\'on
 distinta de la que program\'o. Regla de trabajo: ninguna calibraci\'on se corri\'o antes de que Juan diera su hip\'otesis por cerrada.
 
-\textbf{Error del agente detectado.} La primera versi\'on del resultado de sensibilidad ten\'ia invertidos los efectos de $k_1$
-sobre caudal alto y bajo; se corrigi\'o el 9 de diciembre al revisar contra el CSV.
+\textbf{Errores del agente detectados y corregidos.} (1) La lluvia diaria de Encino sal\'ia inflada 67\,\% porque se promediaban
+solo los d\'ias que DHIME publica (corregido con D-PL1 y D-M1b). (2) Rachas de valores repetidos en los pluvi\'ometros se tomaban
+como lluvia real (corregido con D-PL2). (3) El agente present\'o los terciles de $P$ anual de V3 y V4 como una decisi\'on propia;
+Juan pregunt\'o si era invento, se verific\'o que los fija el enunciado (5.1) y el c\'odigo y el texto pasaron a citarlo. (4) La
+auditor\'ia encontr\'o el rango de FC mal escrito en un comentario y un balance no independiente en los scripts de calibraci\'on
+(hallazgos H1 y H2). Adem\'as, la primera versi\'on del resultado de sensibilidad ten\'ia invertidos los efectos de $k_1$ sobre caudal
+alto y bajo y se corrigi\'o al revisar contra el CSV. Detalle de (1) y (2) en el anexo~\ref{anx:errores}.
 
 \textbf{Dos ejemplos de razonamiento (3A.6).}
 
@@ -662,17 +732,12 @@ approach for estimating mean annual evapotranspiration. \emph{Water Resources Re
 
 \subsection{Hip\'otesis registradas (3B.2)}
 \label{anx:hipotesis}
-Copia textual de \codigo{hipotesis/} (registro con commit antes de cada experimento, por eso no se reescribe), con el resultado agregado despu\'es.
-\VerbatimInput{../hipotesis/H01_M1_V1.md}
-\VerbatimInput{../hipotesis/H10_M2_V1.md}
-\VerbatimInput{../hipotesis/H11_M2_V2.md}
-\VerbatimInput{../hipotesis/H12_M2_V3.md}
-\VerbatimInput{../hipotesis/H13_M2_V4.md}
-\VerbatimInput{../hipotesis/H14_M2_KGE.md}
-\VerbatimInput{../hipotesis/H15_M2_Nash.md}
-\VerbatimInput{../hipotesis/H16_M2_sensibilidad.md}
-\VerbatimInput{../hipotesis/H17_M2_equifinalidad.md}
-\hueco{Hip\'otesis faltantes}{H18 (firmas), 6.4, M4a/M4b y m\'odulo B act.~6.}
+Redacci\'on aprobada por Juan (12 dic) de las hip\'otesis H01 y H10--H18, sin cambiar su contenido
+(\codigo{informe/hipotesis_redaccion.md}). Los originales, con commit antes de cada experimento y con el resultado agregado
+despu\'es, est\'an sin cambios en \codigo{hipotesis/} y en \codigo{informe/textos_juan/}: son la evidencia de que se escribieron
+antes de correr.
+{\small\input{anexos_tex/hipotesis_redaccion.tex}}
+\hueco{Hip\'otesis faltantes}{6.4, M4a/M4b y m\'odulo B act.~6.}
 
 \subsection{Cuaderno de predicciones y textos del equipo (3A.2--3A.6)}
 \label{anx:cuaderno}
@@ -697,9 +762,7 @@ Copia textual de \codigo{informe/textos_juan/}.
 
 \subsection{Auditor\'ia del c\'odigo del agente (3B.3)}
 \label{anx:auditoria}
-\hueco{Anexo de auditor\'ia}{Se agrega \codigo{auditoria/auditoria_F4.md} cuando se fusione el PR~4 (en \codigo{compilar.sh}
-ya est\'a la conversi\'on; solo falta descomentar la l\'inea).}
-% \input{anexos_tex/auditoria_F4.tex}
+{\small\input{anexos_tex/auditoria_F4.tex}}
 
 \subsection{Regulaci\'on del caudal (D-Q1)}
 \label{anx:regulacion}

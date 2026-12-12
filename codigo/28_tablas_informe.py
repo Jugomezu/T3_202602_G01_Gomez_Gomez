@@ -199,6 +199,52 @@ def tabla_almacenamientos_mes():
     escribir("tab_almacenamientos_mes", lineas)
 
 
+def tabla_firmas():
+    """Firmas hidrologicas 6.1 en validacion B, solo dias con Q (codigo/26_firmas_hidrologicas.py), con error relativo."""
+    firmas = pd.read_csv(RES / "firmas" / "firmas_resumen.csv").set_index("serie")
+    filas = [("Q5, caudal alto (mm/d\\'ia)", "Q5_mm_dia", 2, True), ("Q50 (mm/d\\'ia)", "Q50_mm_dia", 2, True),
+             ("Q95, caudal bajo (mm/d\\'ia)", "Q95_mm_dia", 2, True),
+             ("M\\'aximo anual, mediana (mm/d\\'ia)", "max_anual_mediano_mm_dia", 1, True),
+             ("$C = q/P$", "coef_escorrentia", 3, False), ("$k$ de recesi\\'on, mediana de $q(t+1)/q(t)$", "k_recesion_dia", 3, False),
+             ("BFI, filtro Lyne--Hollick", "BFI_filtro_LH", 3, False), ("Tanque lento / $q$ del modelo", "lento_sobre_q_modelo", 3, False)]
+    series = ["Observado", "M1 V1", "M2 V1", "M2 Nash"]
+    lineas = [r"\begin{tabular}{lrrrr}", r"\toprule", "Firma & " + " & ".join(series) + r" \\", r"\midrule"]
+    for rotulo, col, d, con_error in filas:
+        celdas = []
+        for serie in series:
+            valor = firmas.loc[serie, col]
+            if pd.isna(valor):
+                celdas.append("--")
+                continue
+            texto = f"{valor:.{d}f}"
+            if con_error and serie != "Observado":
+                texto += f" ({firmas.loc[serie, col + '_err_pct']:+.0f}\\,\\%)"
+            celdas.append(texto)
+        lineas.append(rotulo + " & " + " & ".join(celdas) + r" \\")
+    lineas += [r"\bottomrule", r"\end{tabular}"]
+    escribir("tab_firmas", lineas)
+
+
+def tabla_semillas():
+    """Robustez a la semilla de V1 (hallazgo H3 de la auditoria, codigo/25_semillas_v1.py)."""
+    filas = []
+    m1 = leer_valores(RES / "m1" / "calibracion_v1.csv")
+    filas.append(("M1", "20261205 (oficial)", f"$S_c$ {float(m1['Sc_mm']):.2f}; $k$ {float(m1['k_dia']):.4f}", float(m1["A_NSE"]), float(m1["B_NSE"])))
+    for semilla in (20261211, 20261212):
+        r = pd.read_csv(RES / "auditoria" / f"semillas_v1_m1_{semilla}.csv").iloc[0]
+        filas.append(("M1", str(semilla), f"$S_c$ {r.Sc:.2f}; $k$ {r.k:.4f}", r.NSE_A, r.NSE_B))
+    m2 = leer_valores(RES / "m2" / "calibracion_V1.csv")
+    filas.append(("M2", "20261206 (oficial)", f"FC {float(m2['FC']):.1f}; $\\beta$ {float(m2['beta']):.3f}; $k_1$ {float(m2['k1']):.4f}",
+                  float(m2["cal_NSE"]), float(m2["val_NSE"])))
+    for semilla in (20261211, 20261212):
+        r = pd.read_csv(RES / "auditoria" / f"semillas_v1_m2_{semilla}.csv").iloc[0]
+        filas.append(("M2", str(semilla), f"FC {r.FC:.1f}; $\\beta$ {r.beta:.3f}; $k_1$ {r.k1:.4f}", r.NSE_A, r.NSE_B))
+    lineas = [r"\begin{tabular}{lllrr}", r"\toprule", r"Modelo & Semilla & Par\'ametros & NSE A & NSE B \\", r"\midrule"]
+    lineas += [f"{a} & {b} & {c} & {d:.6f} & {e:.4f} \\\\" for a, b, c, d, e in filas]
+    lineas += [r"\bottomrule", r"\end{tabular}"]
+    escribir("tab_semillas", lineas)
+
+
 def tabla_pruebas():
     pruebas = pd.read_csv(RES / "pruebas" / "tabla_pruebas_fisicas.csv")
     lineas = [r"\begin{tabular}{p{0.7cm}p{3.0cm}p{3.4cm}p{3.4cm}p{3.6cm}p{0.6cm}}", r"\toprule",
@@ -225,4 +271,6 @@ if __name__ == "__main__":
     tabla_equifinalidad()
     tabla_envolventes()
     tabla_almacenamientos_mes()
+    tabla_firmas()
+    tabla_semillas()
     tabla_pruebas()
