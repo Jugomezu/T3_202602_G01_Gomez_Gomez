@@ -1,12 +1,12 @@
 # Hipotesis H01 y H10-H18: redaccion para el informe
 
-**Borrador IA (Claude Opus 5.5), pendiente del visto bueno de Juan.** Juan pidio (2026-12-12) pulir la redaccion de
+**Redaccion asistida por IA (Claude Opus 5.5), aprobada por Juan el 2026-12-12 ("gol").** Juan pidio (2026-12-12) pulir la redaccion de
 sus hipotesis. Aqui solo se corrige la redaccion: el contenido, las predicciones y las razones son las de Juan, incluso
 donde el resultado despues le dio la contra. No se agrega ninguna idea nueva.
 
 Los textos originales, con commit antes de cada experimento, siguen sin cambios en `hipotesis/` y en
 `informe/textos_juan/`: son la evidencia de que las hipotesis se escribieron antes (3B.1). En el informe va esta
-redaccion marcada `\borradorIA` hasta que Juan la apruebe, con referencia al original.
+redaccion, aprobada, con referencia al original.
 
 ---
 
