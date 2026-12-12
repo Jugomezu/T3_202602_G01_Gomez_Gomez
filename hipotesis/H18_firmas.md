@@ -57,3 +57,12 @@ Contraste con la prediccion:
   por debajo del umbral de 0.7 de Juan. Pero la parte que M2 manda por su tanque lento es 0.75-0.79, por encima de 0.7:
   si "BFI en M2" se lee como la division interna del modelo, se cumple la segunda condicion de cambio de idea. El filtro
   y los tanques de M2 no separan el mismo "flujo lento".
+
+## Interpretacion de Juan (2026-12-12), tal cual
+
+Dialogo completo en `informe/textos_juan/H18_firmas_borrador_respuestas.md`.
+- Enero (M2 da menos que el rio): "Le queeda menos"; lo que guarda agua mas tiempo: "Las cuarzoarenitas y las
+  metamorficas fracturadas. Si, supongo que se podr[ia adicionar un tercer tanque mas lento que represente la humedad
+  en la roca"
+- Septiembre (M2 da mas que el rio): las primeras lluvias "Se van a humedad del suelo"; en M2 "No se las esta chupando
+  y si deberia estarselas chupando entonces da q mas altos en septiembre"

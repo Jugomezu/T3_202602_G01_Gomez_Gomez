@@ -49,3 +49,9 @@ SM de M2 se mueve solo entre 460 y 545 mm en todo el ano, con FC en el tope de 8
 2. (que parte de la cuenca real guarda agua mas tiempo que L) "No s[e"
 3. (las primeras lluvias despues de junio-agosto) "Se van a humedad del suelo"
 4. (que hace el suelo de M2 con esas lluvias) "No se las esta chupando y si deberia estarselas chupando entonces da q mas altos en septiembre"
+
+Claude, para la 2: geologia de la T1 (39 % shales con yeso, cherts, calizas y arenitas; 16 % cuarzoarenitas;
+metamorficas fracturadas) y si a M2 le faltaria un tercer tanque mas lento que L.
+
+Juan (2026-12-12, 5:42 p. m.): "Las cuarzoarenitas y las metamorficas fracturadas
+Si, supongo que se podr[ia adicionar un tercer tanque mas lento que represente la humedad en la roca"
