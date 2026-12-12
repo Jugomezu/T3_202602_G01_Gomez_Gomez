@@ -57,6 +57,7 @@ python codigo/21_esquemas_m1_m2nash.py                                     # esq
 python codigo/22_tabla_pruebas_fisicas.py                                 # tabla de 3A.4: entradas, esperado y obtenido de cada prueba fisica
 python codigo/23_et_modelos_vs_balance.py                                 # seccion 2: ET real de cada modelo contra P - q, Budyko-Fu y la T2
 python codigo/26_firmas_hidrologicas.py                                   # seccion 6.1: firmas hidrologicas, observado contra M1 V1, M2 V1 y M2 Nash (H18)
+python codigo/27_balance_eventos_m1.py                                 # seccion 6.0: balance de masa de M1 por bloque (calentamiento, A, B) y por evento (10 dias pico de P)
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
