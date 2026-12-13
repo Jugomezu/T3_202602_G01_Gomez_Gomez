@@ -1,0 +1,38 @@
+{
+  "archivo": "soilgrids/soc_5-15cm_mean.tif",
+  "origen": "ISRIC SoilGrids v2.0 WCS (https://maps.isric.org/mapserv?map=/map/soc.map)",
+  "url_consulta": "https://maps.isric.org/mapserv?map=/map/soc.map&SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=soc_5-15cm_mean&FORMAT=image%2Ftiff&SUBSET=long%28-73.258996%2C-72.850905%29&SUBSET=lat%285.917768%2C6.625512%29&SUBSETTINGCRS=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F4326&OUTPUTCRS=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F4326",
+  "coverage_id": "soc_5-15cm_mean",
+  "variable": "soc",
+  "descripcion": "Contenido de carbono organico del suelo (tierra fina)",
+  "profundidad_cm": "5-15cm",
+  "estadistico": "mean",
+  "crs": "EPSG:4326",
+  "resolucion_grados": [
+    0.002254646408839831,
+    0.0023910270270270264
+  ],
+  "dimensiones_px": [
+    288,
+    173
+  ],
+  "dtype": "int16",
+  "nodata_recorte": -32768,
+  "pixeles_dentro_cuenca": 31813,
+  "pixeles_cero_sin_suelo": 19,
+  "rango_crudo_gt0": [
+    292,
+    1089
+  ],
+  "media_cruda_gt0": 577.47,
+  "unidades_crudas": "dg/kg",
+  "factor_conversion": 10,
+  "unidades_convencionales": "g/kg",
+  "media_convencional_gt0": 57.7471,
+  "nota_ceros_soilgrids": "SoilGrids v2.0 asigna 0 a pixeles urbanos o cuerpos de agua sin prediccion de suelo; no se aplicaron recortes silenciosos.",
+  "uso_en_t3": "Calculo de AWC, propiedades fisicas por capa y parametros Rosetta para F3, F7 y M4",
+  "fecha_descarga": "2026-12-07",
+  "tamano_bytes": 47781,
+  "sha256": "5be7ef5ee3644fb1e34500cd376e37d58aa77630a819c75115a880914c676b10",
+  "escrito_por": "codigo/31_descargar_soilgrids.py"
+}

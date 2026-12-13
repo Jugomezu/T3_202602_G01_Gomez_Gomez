@@ -1,0 +1,38 @@
+{
+  "archivo": "soilgrids/wv1500_5-15cm_mean.tif",
+  "origen": "ISRIC SoilGrids v2.0 WCS (https://maps.isric.org/mapserv?map=/map/wv1500.map)",
+  "url_consulta": "https://maps.isric.org/mapserv?map=/map/wv1500.map&SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=wv1500_5-15cm_mean&FORMAT=image%2Ftiff&SUBSET=long%28-73.258996%2C-72.850905%29&SUBSET=lat%285.917768%2C6.625512%29&SUBSETTINGCRS=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F4326&OUTPUTCRS=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F4326",
+  "coverage_id": "wv1500_5-15cm_mean",
+  "variable": "wv1500",
+  "descripcion": "Contenido volumetrico de agua a 1500 kPa (~15 000 cm, punto de marchitez)",
+  "profundidad_cm": "5-15cm",
+  "estadistico": "mean",
+  "crs": "EPSG:4326",
+  "resolucion_grados": [
+    0.002254646408839831,
+    0.0023910270270270264
+  ],
+  "dimensiones_px": [
+    288,
+    173
+  ],
+  "dtype": "int16",
+  "nodata_recorte": -32768,
+  "pixeles_dentro_cuenca": 31813,
+  "pixeles_cero_sin_suelo": 19,
+  "rango_crudo_gt0": [
+    149,
+    249
+  ],
+  "media_cruda_gt0": 204.02,
+  "unidades_crudas": "10^-3 cm3/cm3 (0.1 vol%)",
+  "factor_conversion": 10,
+  "unidades_convencionales": "10^-2 cm3/cm3 (vol%); dividir por 1000 para cm3/cm3",
+  "media_convencional_gt0": 20.4017,
+  "nota_ceros_soilgrids": "SoilGrids v2.0 asigna 0 a pixeles urbanos o cuerpos de agua sin prediccion de suelo; no se aplicaron recortes silenciosos.",
+  "uso_en_t3": "Calculo de AWC, propiedades fisicas por capa y parametros Rosetta para F3, F7 y M4",
+  "fecha_descarga": "2026-12-07",
+  "tamano_bytes": 30157,
+  "sha256": "914144bc3b4560e2b809d07fe01a0f0d3c2a3a76004abbe2883ed7a73c81bae9",
+  "escrito_por": "codigo/31_descargar_soilgrids.py"
+}
