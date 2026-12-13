@@ -11,5 +11,7 @@ M2 & ETp mayor que el agua & SM = 1, U = L = 0, P = 0.5, ETp = 50 mm & E <= 1.5;
 M2 & Mismo pulso en suelo seco y humedo & P = 40 mm, SM = 0, 100 y 200 mm (FC = 200, beta = 2) & R = P (SM/FC)\^{}beta: 0, 10 y 40 mm & seco: R = 0, SM = 40; medio: R = 10, SM = 130; humedo: R = 40, SM = 200 & si \\
 M2 & Percolacion cero & 50 dias, P = 10, ETp = 2, PERC = 0, L0 = 40 mm & D = 0; L(50) = 40 (1-k2)\^{}50 = 14.5668 mm & max D = 0; L(50) = 14.5668 mm & si \\
 M2 & Residuo de masa diario por compartimento & 9000 dias de lluvia y ETp al azar (semilla 2) & $|$residuo$|$ <= 1e-09 mm/dia en SM, U, L y total & max $|$residuo$|$ (mm/dia): SM: 4.1e-14; U: 3.6e-15; L: 1.4e-14; total: 6.7e-14 & si \\
+M4a & Unidades identicas reproducen M2 (sin Nash) & 180 dias, 6 unidades con pesos 0.30-0.08 y la misma P, ETp y parametros & q, E y estados agregados iguales a M2 (dif < 1e-12 mm) & max $|$M4a - M2$|$ = 5.7e-14 mm; balance cierra: True & si \\
+M4a & Unidades identicas reproducen M2 (con Nash) & 180 dias, 6 unidades con pesos 0.30-0.08 y la misma P, ETp y parametros & q, E y estados agregados iguales a M2 (dif < 1e-12 mm) & max $|$M4a - M2$|$ = 5.7e-14 mm; balance cierra: True & si \\
 \bottomrule
 \end{tabular}

@@ -278,6 +278,89 @@ def tabla_pruebas():
     escribir("tab_pruebas", lineas)
 
 
+# --- Parte de Andrea Gomez Mahecha (F3 suelos, M4a/M4b, actividad 4, F8): solo se leen sus CSV ---
+
+def tabla_suelos():
+    suelos = pd.read_csv(RES / "suelos" / "suelos_unidades_fonce.csv")
+    lineas = [r"\begin{tabular}{llrrrrrrr}", r"\toprule",
+              r"Unidad & Nombre & \'Area (km$^2$) & Arena (\%) & Arcilla (\%) & SOC (g/kg) & AWC$_{60}$ & AWC$_{100}$ & AWC$_{200}$ \\",
+              r"\midrule"]
+    for _, fila in suelos.iterrows():
+        es_total = fila.unidad_id.endswith("_total")
+        unidad = "Cuenca" if es_total else fila.unidad_id.replace("_", r"\_")
+        nombre = "Ponderada por \\'area" if es_total else fila.nombre
+        if es_total:
+            lineas.append(r"\midrule")
+        lineas.append(f"{unidad} & {nombre} & {fila.area_km2:.1f} & {fila.sand_pct:.1f} & {fila.clay_pct:.1f} & "
+                      f"{fila.soc_g_kg:.1f} & {fila.awc_60cm_mm:.1f} & {fila.awc_100cm_mm:.1f} & {fila.awc_200cm_mm:.1f} \\\\")
+    lineas += [r"\bottomrule", r"\end{tabular}"]
+    escribir("tab_suelos", lineas)
+
+
+def tabla_m4():
+    """Metricas de M2, M4a y M4b en calibracion A y validacion B (configuraciones con un FC propio)."""
+    base = pd.read_csv(RES / "m4" / "comparacion_m2_m4a_m4b.csv")
+    lam = pd.read_csv(RES / "m4" / "comparacion_m4b_lambda_vs_m4a_hom.csv")
+    filas = pd.concat([base[base.modelo.isin(["M2_V1", "M2_NASH", "M4a_V1", "M4a_NASH", "M4b_V1"])],
+                       lam[lam.modelo.isin(["M4b_lambda_V1", "M4b_lambda_hom_FC"])]])
+    rotulos = {"M2_V1": "M2 V1", "M2_NASH": "M2 Nash", "M4a_V1": "M4a V1", "M4a_NASH": "M4a Nash",
+               "M4b_V1": "M4b a priori (FC$_i$ = AWC$_{200,i}$)", "M4b_lambda_V1": "M4b con $\\lambda^*$ (FC$_i = \\lambda$ AWC$_i$)",
+               "M4b_lambda_hom_FC": "Igual a M4b $\\lambda^*$ con FC homog\\'eneo"}
+    lineas = [r"\begin{tabular}{lrrrrrrr}", r"\toprule",
+              r"Configuraci\'on & NSE A & NSE B & log-NSE B & KGE B & PBIAS B (\%) & ET (mm/a\~no) & $q_b/q$ \\", r"\midrule"]
+    for _, fila in filas.iterrows():
+        lineas.append(f"{rotulos[fila.modelo]} & {fila.A_NSE:.3f} & {fila.B_NSE:.3f} & {fila.B_logNSE:.3f} & {fila.B_KGE:.3f} & "
+                      f"{fila.B_PBIAS_pct:+.1f} & {fila.E_mm_ano:.0f} & {fila.qb_sobre_q:.2f} \\\\")
+    lineas += [r"\bottomrule", r"\end{tabular}"]
+    escribir("tab_m4", lineas)
+
+
+def tabla_act4():
+    act4 = pd.read_csv(RES / "actividad4" / "comparacion_act4_suelos_y_oat.csv")
+    elegidos = ["Andisol_profundo_cabecera", "Arcilloso_somero_intercuenca", "OAT_FC_150", "OAT_FC_650",
+                "OAT_PERC_0.5", "OAT_PERC_6.0"]
+    act4 = act4[act4.escenario.isin(elegidos)]
+    lineas = [r"\begin{tabular}{lrrrrrrrr}", r"\toprule",
+              r"Escenario & FC (mm) & PERC (mm/d) & $Q$ & $E$ & $q_b/q$ & $q_{max}$ & $q_{95}$ & $q_{5}$ \\", r"\midrule"]
+    for _, fila in act4.iterrows():
+        nombre = fila.escenario.replace("_", " ")
+        lineas.append(f"{nombre} & {fila.FC_mm:.0f} & {fila.PERC_mm_d:.1f} & {fila.Q_mm_ano:.0f} & {fila.E_mm_ano:.0f} & "
+                      f"{fila.qb_sobre_q:.2f} & {fila.q_max_mm_d:.1f} & {fila.q_p95_mm_d:.2f} & {fila.q_p05_mm_d:.2f} \\\\")
+    lineas += [r"\bottomrule", r"\end{tabular}"]
+    escribir("tab_act4", lineas)
+
+
+def tabla_f8_balances():
+    bal = pd.read_csv(RES / "f8" / "balances_episodios_f8.csv")
+    lineas = [r"\begin{tabular}{llrrrrrrrrr}", r"\toprule",
+              r"Episodio & Modelo & $P$ & $E$ & $Q$ & $\Delta SM$ & $\Delta U$ & $\Delta L$ & $\Delta T$ & $\Delta S$ & Residuo \\",
+              r"\midrule"]
+    for _, fila in bal.iterrows():
+        episodio = {"1": "H\\'umedo", "2": "Seco", "3": "Transici\\'on"}[fila.episodio_id[0]]
+        modelo = fila.modelo.replace("_NASH", " Nash").replace("_lambda_V1", " $\\lambda^*$")
+        lineas.append(f"{episodio} & {modelo} & {fila.P_mm:.0f} & {fila.E_mm:.0f} & {fila.Q_mm:.0f} & {fila.dSM_mm:.1f} & "
+                      f"{fila.dSUZ_mm:.1f} & {fila.dSLZ_mm:.1f} & {fila.dT_mm:.1f} & {fila.dS_total_mm:.1f} & "
+                      f"{fila.residuo_mm:.0e} \\\\")
+    lineas += [r"\bottomrule", r"\end{tabular}"]
+    escribir("tab_f8_balances", lineas)
+
+
+
+def tabla_auditoria_m4():
+    """Pruebas de la auditoria 3B.3 extendidas a M4a/M4b (filas con riesgo = M4 en el CSV del script 24)."""
+    audit = pd.read_csv(RES / "auditoria" / "auditoria_3B3.csv")
+    audit = audit[audit.riesgo == "M4"]
+
+    def tex(texto):
+        return str(texto).replace("%", r"\%").replace("_", r"\_").replace("|", r"$|$").replace(">=", r"$\geq$").replace("<=", r"$\leq$")
+
+    lineas = [r"\begin{tabular}{p{6.2cm}p{8.0cm}p{0.7cm}}", r"\toprule", r"Prueba & Cifra & Cumple \\", r"\midrule"]
+    for _, fila in audit.iterrows():
+        lineas.append(f"{tex(fila.prueba)} & {tex(fila.cifra)} & {tex(fila.cumple)} \\\\")
+    lineas += [r"\bottomrule", r"\end{tabular}"]
+    escribir("tab_auditoria_m4", lineas)
+
+
 if __name__ == "__main__":
     SALIDA.mkdir(parents=True, exist_ok=True)
     tabla_balance()
@@ -293,3 +376,8 @@ if __name__ == "__main__":
     tabla_semillas()
     tabla_eventos_m1()
     tabla_pruebas()
+    tabla_suelos()
+    tabla_m4()
+    tabla_act4()
+    tabla_f8_balances()
+    tabla_auditoria_m4()

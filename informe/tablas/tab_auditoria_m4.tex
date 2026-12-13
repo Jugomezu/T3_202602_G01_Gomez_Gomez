@@ -1,0 +1,13 @@
+\begin{tabular}{p{6.2cm}p{8.0cm}p{0.7cm}}
+\toprule
+Prueba & Cifra & Cumple \\
+\midrule
+pesos de las 6 unidades = A\_i / A y suman 1 & suma 1.000000; areas 2098.85 vs 2098.85 km2; max $|$peso - A\_i/A$|$ = 4.7e-07 & si \\
+sum\_i (A\_i/A) P\_i y ETp\_i contra la P y ETp de cuenca de M1/M2 (media anual) & P 2332 vs 2332 mm/ano (dif +0); ETp dif -0 mm/ano & si \\
+R1: argumentos de caudal en el simulador de M4 & 0 funciones con argumento de caudal & si \\
+R2: M4a\_NASH re-simulado contra la serie y el NSE de B guardados & serie max $|$dif$|$ 5.0e-06 mm/dia (CSV con 5 decimales); NSE B 0.6640 vs 0.6640; balance cierra True & si \\
+R2: M4b\_V1 re-simulado contra la serie y el NSE de B guardados & serie max $|$dif$|$ 5.0e-06 mm/dia (CSV con 5 decimales); NSE B 0.6436 vs 0.6436; balance cierra True & si \\
+R3: lambda calibrado solo con el bloque A (1999-2010) y es maximo local de NSE\_A & lambda 2.1578: NSE\_A 0.59808 / 0.59809 / 0.59808 (lambda -0.05 / opt / +0.05) & si \\
+R4/R5: estados $\geq$ 0, SM\_i $\leq$ FC\_i y balance por unidad desde el CSV (24 series) & 0 valores negativos; 0 dias con SM > FC; max $|$residuo$|$ 3.2e-13 mm/dia & si \\
+\bottomrule
+\end{tabular}
