@@ -6,7 +6,7 @@ Hecha el 2026-12-11 sobre `main` (con M1, M2 y secciones ya unidas) por una sesi
 (rama `z3crla`) y las secciones (rama `3liisb`); se audito la union de esas tres ramas. Pendiente de revision de Juan.
 
 Las pruebas numericas estan en `codigo/24_auditoria_3B3.py` (corre en ~3 s, no calibra: solo vuelve a simular con los
-parametros ya guardados) y su salida en `resultados/auditoria/auditoria_3B3.csv` (44 pruebas, 44 cumplen). Los riesgos 7
+parametros ya guardados) y su salida en `resultados/auditoria/auditoria_3B3.csv` (49 pruebas, 49 cumplen; las 5 de D-M1a a D-M1g se agregaron el 13 dic). Los riesgos 7
 y 8 se revisaron con git y SHA-256, y el 8 ademas con dos semillas nuevas (`codigo/25_semillas_v1.py`). Ademas `pytest codigo/pruebas` pasa (32 pruebas).
 
 ## Resumen
@@ -138,6 +138,37 @@ Todas las operaciones de limite del modelo:
 | H3 | Una sola semilla por calibracion: no mostraba que la evolucion diferencial llegue al mismo optimo con otra semilla | Menor (prueba que faltaba) | Juan aprobo (2026-12-11) repetir V1 de M1 y M2 con 2 semillas mas: mismo optimo (ver R8); semillas en `README.md` |
 | H4 | En las 7 corridas calibradas el exceso por saturacion X nunca ocurre (SM queda entre 39 y 245 mm por debajo de FC) | No es error; es un hallazgo fisico | Interpretar junto con FC en el tope (D-M2a): toda la escorrentia sale por la recarga R |
 | H5 | `codigo/verificar_entrega.py:49` falla con `IndexError` si la carpeta no se llama como la entrega | Menor (fuera de 3B.3) | Correrlo siempre desde la carpeta `T3_202602_G01_Gomez_Gomez`; en la entrega real pasa |
+
+## Complemento M1 (2026-12-13, pedido de Juan)
+
+Alcance pedido desde el hilo de M1: `modelo_m1.py`, `balance.py`, `metricas.py`, `forzantes.py`, scripts 04, 05, 07, 10 y
+27, `pruebas/test_m1.py`, las trazas Excel y las decisiones D-M1a a D-M1g. El codigo de M1 no cambio desde la auditoria del
+11 dic (los riesgos 1-9 de arriba ya lo cubren); lo nuevo es el script 27 y las decisiones aprobadas el 13 dic. No se corrio
+ninguna calibracion.
+
+| Que se reviso | Prueba | Resultado |
+|---|---|---|
+| `pruebas/test_m1.py` y `test_metricas.py` | `pytest` | 12 de 12 pasan (7 de M1, 5 de metricas) |
+| `auditoria/traza_m1_tormenta.xlsx` (script 05) | Recalcular las formulas con LibreOffice y comparar E, q y S con `simular_m1` | 10 dias, diferencia maxima 2.3e-14 mm; columnas K y L (diferencia y residuo) = 0 |
+| `auditoria/traza_m1_controles.xlsx` (script 15, 3A.3) | Lo mismo en las 5 hojas (base, k 0.4, Sc 20, ETp 6, S0 100) | 15 dias por hoja, diferencia maxima 5.0e-14 mm; residuo 0 en todas |
+| Script 04 (forzantes) | P_pl recalculada con `forzantes.p_pluviometros()` contra la columna guardada | diferencia maxima 5e-5 mm/dia (redondeo a 4 decimales) |
+| Script 07 (corrida de prueba) | Lectura: solo P y ETp entran a `simular_m1`; balance aparte | Correcto; es una corrida con parametros fijos, no un experimento |
+| Script 27 (balance por bloque y evento) | Correrlo de nuevo y comparar los CSV; revisar el criterio de eventos | Reproduce `balance_bloques_m1.csv` y `balance_eventos_m1.csv` sin cambios; los 4 bloques cierran (residuo acumulado 1998-2022 = 2.4e-5 mm) |
+| D-M1a | Thiessen diario recalculado; pesos de cada combinacion | 23 combinaciones de estaciones, pesos suman 1 (9.9e-12); Mamonal pesa 0.029 con las 6 (la decision dice 0.03) |
+| D-M1b | Encino fuera de la PL y como vecina | Fuera en `forzantes.py:19` (`EXCLUIDAS_PL`) y en `01_pluviometros_diarios.py:47`, `:109` y `:206` |
+| D-M1c | Area del poligono contra la T1 | 2098.853 km2 contra 2098.85 |
+| D-M1d | Offset del log-NSE | 0.1 mm/dia en `metricas.py:9`, unico para todos; q_obs minimo 0.716 mm/dia |
+| D-M1e y D-M1f | Constantes de `10_calibrar_m1.py` contra la decision; prueba sintetica | Iguales (semilla, popsize 15, 300 generaciones, tol 1e-8, bloques); el sintetico recupera Sc 60.0000 y k 0.080000 en 65 generaciones y 1980 simulaciones |
+| D-M1g | Escribir de nuevo el criterio de eventos (sin importar el script 27) | Mismos 10 dias pico y ventanas de -2/+7 dias |
+
+### Hallazgos de M1 (reportados, no corregidos)
+
+| # | Hallazgo | Gravedad | Correccion propuesta |
+|---|---|---|---|
+| M1-1 | `datos/ideam/pluviometros/catalogo_pl_t3.csv` tiene `usada_t3 = True` para Encino (24020040), y su `.meta.json` dice que solo Pueblo Viejo queda fuera. El codigo si lo excluye (`forzantes.py:19`), asi que el resultado no cambia, pero el archivo contradice D-M1b | Menor (metadatos) | Poner `usada_t3 = False` y la nota "fuera de la T3 (D-M1b)" en Encino, y actualizar el SHA-256 del `.meta.json`. Juan decide |
+| M1-2 | 2 de los 10 eventos de D-M1g caen en 1998 (5 de mayo y 27 de julio), el ano de calentamiento, cuando S todavia depende de S0 = 0 | Menor (interpretacion) | Para la lectura fisica del cociente q/P por evento, tomar solo 1999-2022 o decir que esos dos estan en calentamiento. El balance cierra igual |
+| M1-3 | `balance_eventos_m1.csv` guarda el residuo con 4 decimales y aparece como 0.0 o -0.0 | Cosmetico | Guardar el residuo con notacion cientifica (o 9 decimales) para que se vea que es ~1e-6 y no un cero forzado |
+| M1-4 | El script 27 usa la columna `S_ini` del CSV, no S(t-1); por si solo no comprueba la continuidad de S | Ninguna en la practica | Ya lo cubre la prueba R5 (continuidad S_ini(t) - S(t-1) = 0.0) |
 
 ## Errores o propuestas del agente detectados y corregidos (pide 3B.3: al menos dos)
 Ya documentados y aprobados por Juan en `informe/errores_corregidos.md`:
