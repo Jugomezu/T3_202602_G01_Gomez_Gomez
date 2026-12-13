@@ -1,0 +1,410 @@
+% Presentacion de la Tarea 3 de Hidrologia (2026-02), grupo G01. Sustentacion: 10 min de exposicion + 5 de preguntas (3B.5).
+% Compilar desde informe/: pdflatex T3_202602_G01_presentacion.tex (dos veces). Figuras en ../figuras/ (scripts 27 y 29).
+% Todas las cifras salen del informe (T3_202602_G01_informe.tex); la presentacion no agrega cifras nuevas.
+% Convenciones:
+%   \borradorIAtrue  -> cada diapositiva lleva la marca "Borrador IA" en el pie. Juan aprueba el texto y cambia a \borradorIAfalse.
+%   \pendiente{...}  -> recuadro rojo: falta contenido; no se entrega con recuadros rojos.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs,array}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+
+\usetheme{default}
+\usecolortheme{dove}
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
+\graphicspath{{../figuras/}}
+
+\newif\ifborradorIA
+\borradorIAtrue
+\setbeamertemplate{footline}{%
+  \hspace{0.6cm}{\scriptsize\color{gray}T3 Hidrolog\'ia 2026-02 · G01 · r\'io Fonce en San Gil}%
+  \hfill\ifborradorIA{\scriptsize\color{orange!85!black}\textsf{Borrador IA: pendiente de aprobaci\'on de Juan}}\hspace{0.4cm}\fi
+  {\scriptsize\color{gray}\insertframenumber}\hspace{0.6cm}\vspace{0.25cm}}
+
+\newcommand{\pendiente}[2]{\par\noindent\fcolorbox{red!70!black}{red!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \small\textbf{\color{red!70!black}PENDIENTE: #1.} #2}}\par}
+\newcommand{\PM}{Penman--Monteith (FAO-56)}
+\newcommand{\dato}[1]{\textbf{\color{blue!60!black}#1}}
+
+\title{Simulaci\'on continua lluvia--caudal del r\'io Fonce en San Gil}
+\subtitle{Tarea 3 · Hidrolog\'ia 2026-02 · grupo G01}
+\author{Juan Pablo G\'omez \and Andrea G\'omez Mahecha}
+\date{Diciembre de 2026}
+
+\begin{document}
+
+%---------------------------------------------------------------------
+\begin{frame}
+\titlepage
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{La cuenca y las preguntas}
+\begin{columns}[T]
+\column{0.40\textwidth}
+\centering\includegraphics[height=0.86\textheight]{mapa_cuenca.pdf}
+\column{0.58\textwidth}
+\small
+\begin{itemize}
+\item San Gil (IDEAM 24027010, CAMELS-COL): \dato{2\,098.85~km$^2$}, monta\~na h\'umeda.
+\item T1: BFI \dato{0.595}; Tc \dato{4--10~h} con pendiente del DEM ($<$ 1 d\'ia).
+\item T2: limitada por energ\'ia, $ET_p/P \approx 0.5$.
+\end{itemize}
+\vspace{0.3em}
+\textbf{Preguntas}
+\begin{enumerate}
+\item \textquestiondown Cu\'anta lluvia sale como caudal y cu\'anta como ET?
+\item \textquestiondown Qu\'e tanque hace los picos y cu\'al sostiene el estiaje?
+\item \textquestiondown Sirve pasar de 1 a 3 tanques, transitar con Nash, dividir la cuenca?
+\item \textquestiondown Se identifican los par\'ametros con caudal diario?
+\end{enumerate}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Datos y forzantes (1998--2022, diario, d\'ia local UTC$-$5)}
+\small
+\begin{itemize}
+\item \textbf{Caudal}: CAMELS-COL, $q = 86.4\,Q/A$. Faltan \dato{5.8\,\%} de d\'ias: \textbf{no se rellenan}, salen de m\'etricas.
+  R\'egimen natural (D-Q1): usos del agua 0.6--1.4\,\% del caudal medio.
+\item \textbf{Lluvia}: dos productos independientes.
+  \begin{itemize}
+  \item IMERG Final V07 (GEE, media ponderada por fracci\'on de p\'ixel).
+  \item 6 pluvi\'ometros DHIME, Thiessen recalculado cada d\'ia; Encino y Pueblo Viejo fuera (D-PL3, D-M1b).
+  \end{itemize}
+  $P = (P_{IMERG} + P_{PL})/2$; la diferencia (\dato{$\approx$12\,\%}) es el \textbf{rango de escenarios de lluvia} (D3).
+\item \textbf{$ET_p$}: ETo \PM{} de la T2 con ERA5-Land en 6 puntos, ponderada por Voronoi.
+\item 1998 = calentamiento (no entra a ninguna m\'etrica). Sin nieve.
+\end{itemize}
+\vspace{0.4em}
+\textbf{Errores de datos que encontramos y corregimos}: Encino inflada \dato{67\,\%} (d\'ias secos que DHIME omite, D-PL1) y
+rachas de valores repetidos (D-PL2).
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Balance de largo plazo: la lluvia es la mayor incertidumbre}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\includegraphics[width=\linewidth]{fig_balance_anual.pdf}
+\column{0.40\textwidth}
+\scriptsize
+14 a\~nos con $\le$5\,\% de d\'ias sin $Q$ (mm/a\~no):\\[0.3em]
+\begin{tabular}{lrrr}
+\toprule
+& $P$ media & solo IMERG & solo PL\\
+\midrule
+$P$ & 2\,310 & 2\,157 & 2\,462\\
+$q$ & 1\,332 & 1\,332 & 1\,332\\
+$C$ & \textbf{0.58} & 0.62 & 0.54\\
+$P-q$ & 978 & 826 & 1\,130\\
+\bottomrule
+\end{tabular}\\[0.5em]
+\small
+\begin{itemize}
+\item $ET_p$ = 1\,170 $>$ $P-q$; Budyko--Fu 1\,034.
+\item 300~mm/a\~no entre productos = \textbf{rango de escenarios}, no intervalo de confianza.
+\item A\~no calendario: m\'inimo de $q$ y de agua guardada en ene--feb.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Suelos y capacidad de agua (secci\'on 2, 6.0A act.~1)}
+\pendiente{Suelos y AWC}{Textura, profundidad, CC, PMP y conductividad (SoilGrids), mapa de unidades y capacidad de
+almacenamiento. \textbf{Lo presenta Andrea G\'omez Mahecha}; esta diapositiva la llena ella.}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{M1: embalse lineal (2 par\'ametros)}
+\begin{columns}[c]
+\column{0.58\textwidth}
+\includegraphics[width=\linewidth]{esquema_m1.png}
+\column{0.40\textwidth}
+\small
+Un solo tanque $S$. Cada d\'ia:
+\begin{align*}
+W &= S + P\\
+E &= \min[W,\ ET_p\min(1, W/S_c)]\\
+q &= k\,(W-E)\\
+S' &= W - E - q
+\end{align*}
+\end{columns}
+\small
+\begin{itemize}
+\item $S_c$ es un \textbf{umbral} de ET (con $W \ge S_c$, $E = ET_p$), no una capacidad.
+\item Lab 3A.3: Juan predijo que bajar $S_c$ bajaba $E$; la hoja dio $E$ de 4.51 a \dato{13.48~mm}. Ah\'i se entendi\'o el umbral.
+\item Orden (3A.2): lluvia antes que ET; pesa m\'as en \'epoca seca ($E$ 2 $\to$ 1.6~mm).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{M2: HBV simplificado (6 par\'ametros, tres tanques)}
+\centering\includegraphics[width=0.80\linewidth]{esquema_m2.pdf}\\[0.2em]
+\small\raggedright
+$R = P(SM/FC)^\beta$ (recarga), $X$ = exceso sobre FC, $E = \min[W, ET_p\min(1, W/(\text{LP}\cdot\text{FC}))]$,
+$D = \min(\text{PERC}, \cdot)$, $q_r = k_1(\cdot)$, $q_b = k_2(L+D)$. Orden del enunciado (3.2).
+Juan calcul\'o 2 d\'ias a mano: los 20 valores coinciden con el c\'odigo y el balance cierra en 18.4708~mm.
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Cascada de Nash sobre el flujo r\'apido}
+\begin{columns}[c]
+\column{0.70\textwidth}
+\includegraphics[width=\linewidth]{esquema_m2_nash.pdf}
+\column{0.29\textwidth}
+\small
+\begin{itemize}
+\item $n$ embalses lineales iguales en serie sobre $q_r$ ($n$ 1--6, $k_{Nash}$ 0.05--2~d).
+\item Mismo volumen, m\'as tarde y m\'as bajo; el agua en tr\'ansito entra al balance.
+\item $n\,k_{Nash}$ cubre el Tc de la T1 (3.7--10.2~h) y deja espacio para m\'as de un d\'ia.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Del proceso al c\'odigo y auditor\'ia 3B.3}
+\small
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Arquitectura (3A)}
+\begin{itemize}
+\item Paso de un d\'ia, ciclo en el tiempo, optimizador y diagn\'osticos separados.
+\item El paso \textbf{no recibe} caudal observado; calibraci\'on y validaci\'on usan el mismo simulador.
+\item Balance recalculado aparte (\texttt{balance.py}), tolerancia $10^{-9}$~mm/d\'ia.
+\item 32 pruebas f\'isicas antes de calibrar (sin lluvia, $ET_p$ $>$ agua, suelo seco vs h\'umedo\ldots).
+\item Trazas a mano en Excel: M1 (Lab 1) y 2 d\'ias de HBV, 20 valores iguales.
+\end{itemize}
+\column{0.49\textwidth}
+\textbf{Auditor\'ia (sesi\'on distinta)}
+\begin{itemize}
+\item 9 riesgos del enunciado, \dato{44/44} pruebas, \textbf{sin errores}.
+\item Borrar o permutar $Q_{obs}$ $\Rightarrow$ misma serie simulada.
+\item Mutaci\'on de control ($q_r$ +1\,\%) s\'i la detecta el balance.
+\item Hallazgos: H1 comentario FC 20--800 (corregido), H2 balance no independiente en scripts de calibraci\'on, H3 semillas
+  (3 semillas, \textbf{mismo \'optimo}), H4 $X$ nunca ocurre, H5 nombre de carpeta.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Calibraci\'on y validaci\'on}
+\small
+Bloques A = 1999--2010, B = 2011--2022 (Ni\~no y Ni\~na en los dos). V1: A$\to$B; V2: B$\to$A; V3/V4: h\'umedos $\leftrightarrow$
+secos (terciles de $P$, enunciado 5.1). Evoluci\'on diferencial, NSE (KGE en H14), semilla fija. Hip\'otesis con commit \textbf{antes} de correr.\\[0.4em]
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\centering
+\begin{tabular}{lrrrr|rrrr|rr}
+\toprule
+& \multicolumn{4}{c|}{Validaci\'on} & & & & & \multicolumn{2}{c}{} \\
+Config. & NSE & KGE & PBIAS & logNSE & FC & $\beta$ & LP & $k_1$ & $k_2$ & $n\,k_{Nash}$ \\
+\midrule
+M1 V1 & 0.60 & 0.73 & 6.6 & 0.58 & \multicolumn{6}{l}{$S_c$ = 54.6 mm; $k$ = 0.067/d (14 d)} \\
+M2 V1 & 0.65 & 0.70 & 1.0 & 0.68 & \textbf{800} & 1.28 & 0.75 & 0.186 & 0.0818 & -- \\
+M2 V2 & 0.61 & 0.73 & $-$1.4 & 0.67 & \textbf{800} & 2.70 & 0.93 & 0.181 & 0.0722 & -- \\
+M2 V3 & 0.57 & 0.67 & 5.0 & 0.59 & \textbf{800} & 1.73 & 0.88 & 0.178 & 0.0726 & -- \\
+M2 V4 & 0.62 & 0.71 & $-$3.3 & 0.71 & \textbf{800} & 3.99 & 0.99 & 0.162 & 0.0045 & -- \\
+M2 KGE & 0.62 & 0.80 & 0.2 & 0.58 & 123 & 0.50 & 0.27 & 0.233 & 0.0892 & -- \\
+M2 Nash & 0.66 & 0.72 & $-$0.2 & 0.69 & 506 & 0.50 & 0.34 & 0.291 & 0.0821 & 1.12 d \\
+\bottomrule
+\end{tabular}\\[0.4em]
+\small\raggedright
+H01 (M1) rechazada: $k$ lento para sostener el BFI de 0.6. H10 rechazada: M2 mejora el NSE (0.60$\to$0.65) pero
+\textbf{no los picos}. H11: el desempe\~no se transfiere, los par\'ametros no ($\beta$ +110\,\%).
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Qu\'e tanque hace qu\'e (M2 V1, 2011--2012)}
+\begin{columns}[c]
+\column{0.52\textwidth}
+\centering\includegraphics[height=0.90\textheight]{fig_series_m2_v1.pdf}
+\column{0.46\textwidth}
+\small
+\begin{itemize}
+\item \textbf{SM casi no se seca}: 450--620~mm, cerca de LP$\cdot$FC = 600; nunca baja de 373~mm. $E$ cerca de $ET_p$.
+\item \textbf{U hace los picos}: se vac\'ia en $\sim$5 d\'ias ($k_1$ = 0.19/d), como predijo Juan (H10).
+\item \textbf{L tiene un techo}: $q_b \to$ PERC = 3.73~mm/d\'ia (meseta de L $\approx$ 42~mm). L\'imite de la
+  \emph{estructura}, no de la cuenca. L nunca se vac\'ia (m\'in. 2.7~mm).
+\item $q_b/q$ = 0.75 en M2 vs BFI observado 0.60.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Picos y FC en el tope: compensaci\'on de errores}
+\begin{columns}[c]
+\column{0.56\textwidth}
+\includegraphics[width=\linewidth]{fig_hidrogramas.pdf}
+\column{0.42\textwidth}
+\small
+\begin{itemize}
+\item M1 y M2 dejan el 1\,\% de d\'ias m\'as altos en \dato{54\,\%} del observado.
+\item FC = \textbf{800~mm (el tope)} en V1--V4; las ra\'ices dan $\le$ 600~mm. No se subi\'o el tope (D-M2a).
+\item Con KGE FC = 123~mm; con Nash 506~mm; ajuste parecido.
+\item $X$ nunca ocurre: FC solo act\'ua v\'ia $SM/FC$.
+\item $\Rightarrow$ buen NSE global con FC en el tope = \textbf{compensaci\'on de errores}; FC no es la capacidad del suelo.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Firmas hidrol\'ogicas (6.1, H18), bloque B}
+\begin{columns}[c]
+\column{0.44\textwidth}
+\includegraphics[width=\linewidth]{firmas_ciclo_presentacion.png}\\
+{\scriptsize Ciclo mensual medio en B (m\'aximos anuales: tabla).}
+\column{0.55\textwidth}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Firma & Obs. & M1 V1 & M2 V1 & M2 Nash \\
+\midrule
+Q5 (mm/d) & 8.43 & $-$7\,\% & $-$14\,\% & $-$13\,\% \\
+Q50 (mm/d) & 2.70 & +18\,\% & +14\,\% & +11\,\% \\
+Q95 (mm/d) & 1.20 & $-$22\,\% & $-$9\,\% & $-$14\,\% \\
+M\'ax. anual (mediana) & 15.2 & $-$38\,\% & $-$35\,\% & $-$27\,\% \\
+$k$ recesi\'on & 0.950 & 0.908 & 0.926 & 0.926 \\
+BFI (Lyne--Hollick) & 0.593 & 0.611 & 0.645 & 0.639 \\
+\bottomrule
+\end{tabular}\\[0.5em]
+\small
+\begin{itemize}
+\item Picos abajo: se cumple. Caudal bajo arriba: \textbf{no} (Q95 queda abajo).
+\item Errores grandes en enero ($-$18 a $-$26\,\%) y septiembre (+22 a +26\,\%).
+\item Juan: en enero el tanque lento se vac\'ia antes que el acu\'ifero real (cuarzoarenitas, roca fracturada); en
+  septiembre el suelo del modelo no se ``chupa'' las primeras lluvias.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Sensibilidad (6.2, H16): manda la lluvia}
+\begin{columns}[c]
+\column{0.64\textwidth}
+\includegraphics[width=\linewidth]{fig_sensibilidad.pdf}
+\column{0.35\textwidth}
+\small
+\begin{itemize}
+\item $P$ +10\,\% $\Rightarrow$ $q$ \dato{+14.9\,\%}, ET +3.4\,\%. Elasticidad 1.43--1.51 (M2), 1.27--1.40 (M1).
+\item $ET_p$ +10\,\% $\Rightarrow$ $q$ $-$4.5\,\%: ET limitada por energ\'ia.
+\item FC $\times$0.5 mueve el caudal bajo ($-$10.5\,\%), no el alto: criterio~3 de Juan se cumple.
+\item $k_2$ controla el estiaje, $k_1$ los altos; ninguno cambia $q$ medio.
+\item SM inicial 10/50/90\,\% $\Rightarrow$ 104/224/366~mm en un evento de 30~d.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Equifinalidad (6.3, H17)}
+\begin{columns}[c]
+\column{0.56\textwidth}
+\includegraphics[width=\linewidth,trim=0 330 0 0,clip]{fig_equifinalidad.pdf}\\
+\includegraphics[width=\linewidth,trim=0 0 0 192,clip,height=0.42\textheight,keepaspectratio]{fig_equifinalidad.pdf}
+\column{0.42\textwidth}
+\small
+\begin{itemize}
+\item 2\,000 juegos (hipercubo latino, semilla 42); aceptable si NSE A a $<$ 0.06 del \'optimo.
+\item Pasan \dato{61} (3.6\,\%); con 200\,000: 5\,069 (3.0\,\%).
+\item FC aceptable de \dato{54 a 791~mm} con caudales casi iguales: el caudal diario \textbf{no identifica} el tama\~no del suelo.
+\item $k_1$ el mejor identificado; SM la envolvente m\'as ancha.
+\item Envolventes 5--95\,\% de juegos aceptables: \textbf{no} son intervalos de confianza.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Tr\'ansito con Nash (4.1, H15) y M1 vs M2}
+\small
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Nash sobre $q_r$}
+\begin{itemize}
+\item NSE B 0.650 $\to$ \dato{0.664}; KGE 0.697 $\to$ 0.723; picos 53.6 $\to$ 55.6\,\%.
+\item $n\,k_{Nash}$ = 1.12~d con $n$ = 6 (tope). H15 rechazada (m\'argenes chicos).
+\item \textbf{Por qu\'e:} Tc = 4--10~h $<$ 1 d\'ia; Nash solo reparte entre $t$ y $t+1$, y $k_1$ hace lo mismo.
+\item $n\,k_{Nash}$ no identificable: 4\,537 juegos a $<$ 0.005 del mejor con 0.89--1.41~d; sint\'etica 0.8 $\to$ 2.0 d (D-M2b).
+\end{itemize}
+\column{0.49\textwidth}
+\textbf{M1 contra M2 (bloque B)}
+\begin{itemize}
+\item NSE 0.60 $\to$ 0.65; log-NSE 0.58 $\to$ 0.68: mejora medios y bajos.
+\item Picos igual de bajos (54\,\%).
+\item ET real: M1 917 (61~mm bajo $P-q$, compensa con m\'as caudal); M2 993--1\,009 (a $<$ 31~mm).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{M4a y M4b: HBV semidistribuido (6.4)}
+\pendiente{M4a/M4b y comparaciones 6.4}{Unidades, par\'ametros por unidad, comparaci\'on M2--M4a (dividir la cuenca) y
+M4a--M4b (heterogeneidad del suelo), con su hip\'otesis. \textbf{Lo presenta Andrea G\'omez Mahecha}; esta diapositiva la llena ella.}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{M\'odulo B: suelos y flujo subsuperficial (6.0A act.~2, 3 y 6)}
+\pendiente{M\'odulo B}{$\theta(\psi)$ y $K(\theta)$ van Genuchten--Mualem en $\ge$2 perfiles; Darcy con dos cargas y
+$\Delta V = S_y A \Delta h$; cuatro preguntas de generaci\'on de escorrent\'ia. \textbf{Lo presenta Andrea G\'omez Mahecha}.}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Conclusiones}
+\small
+\begin{enumerate}
+\item \textbf{Reparto}: algo m\'as de la mitad de la lluvia sale como caudal ($C$ = 0.58; 0.54--0.62 seg\'un el producto de
+  lluvia). Limitada por energ\'ia $\Rightarrow$ $q$ responde a $P$ con elasticidad $>$ 1.
+\item \textbf{Qui\'en hace qu\'e}: U hace los picos, L sostiene el estiaje y nunca se vac\'ia; $q_b$ tiene un techo estructural (PERC).
+  Ning\'un modelo reproduce los picos diarios: apunta a la lluvia diaria promediada y a una respuesta m\'as r\'apida que un d\'ia.
+\item \textbf{M\'as tanques}: M1$\to$M2 mejora medios, bajos y el cierre de la ET, no los picos. Nash cambia poco (Tc $<$ 1 d\'ia).
+\item \textbf{Identificabilidad}: FC no se identifica con caudal diario (tope con NSE, 123 con KGE, todo el rango en
+  equifinalidad): compensaci\'on de errores. $k_1$ es el mejor identificado.
+\end{enumerate}
+\vspace{0.3em}
+\pendiente{Recomendaci\'on final (decide Juan)}{Candidata: \textbf{M2 con cascada de Nash}, con sus propias m\'etricas:
+NSE B 0.66, KGE B 0.72, FC = 506~mm dentro del rango f\'isico, ET real m\'as cercana a Budyko--Fu. Salvo que M4b resulte mejor.}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Uso de IA (3B.1, 3B.4)}
+\small
+\begin{itemize}
+\item Claude (Opus 5.5; subagentes Sonnet 5.5) en Claude Code: escribir y correr c\'odigo, depurar datos con reglas de Juan,
+  borradores marcados.
+\item \textbf{No se deleg\'o}: hip\'otesis, rangos de par\'ametros, decisiones de m\'etodo, auditor\'ia (sesi\'on distinta).
+  Ninguna calibraci\'on antes de que Juan cerrara su hip\'otesis.
+\item Errores del agente detectados: Encino +67\,\%, rachas repetidas, terciles de V3/V4 presentados como decisi\'on propia
+  (los fija el enunciado 5.1), hallazgos H1--H2 de la auditor\'ia, efectos de $k_1$ invertidos en un borrador.
+\item Bit\'acora con una fila por uso; \texttt{CLAUDE.md} y \texttt{.claude/} van en el ZIP (D-IA1).
+\end{itemize}
+\end{frame}
+
+%=====================================================================
+\appendix
+\begin{frame}{Respaldo: semillas y ET de los modelos}
+\small
+\textbf{V1 con tres semillas de la evoluci\'on diferencial} (hallazgo H3)\\[0.2em]
+\adjustbox{max width=\linewidth}{\input{tablas/tab_semillas.tex}}\\[0.8em]
+\textbf{ET real y $q$ simulados (mm/a\~no, 14 a\~nos)} y diferencia contra las estimaciones de la secci\'on~2\\[0.2em]
+\adjustbox{max width=\linewidth}{\input{tablas/tab_et_modelos.tex}}
+\end{frame}
+
+\begin{frame}{Respaldo: simulado/observado por grupo de d\'ias (picos)}
+\centering\small
+\adjustbox{max width=0.8\linewidth}{\input{tablas/tab_picos.tex}}\\[0.8em]
+\raggedright Los dos modelos sobrestiman los bajos (17--23\,\%) y dejan los picos en 54\,\%: M2 no gana por los picos.
+\end{frame}
+
+\begin{frame}{Respaldo: sensibilidad completa (sin recalibrar)}
+\centering
+\adjustbox{max width=\linewidth, max totalheight=0.84\textheight}{\input{tablas/tab_sensibilidad.tex}}
+\end{frame}
+
+\end{document}

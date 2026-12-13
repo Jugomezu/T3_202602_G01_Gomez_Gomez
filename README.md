@@ -62,6 +62,8 @@ python codigo/26_firmas_hidrologicas.py                                   # secc
 python codigo/27_figuras_informe.py                                       # figuras del informe desde resultados/ (no corre modelos)
 python codigo/28_tablas_informe.py                                        # tablas LaTeX del informe desde resultados/
 bash informe/compilar.sh                                                  # corre 27 y 28, convierte anexos (pandoc) y compila informe/T3_202602_G01_informe.pdf
+python codigo/29_mapa_presentacion.py                                    # mapa de la cuenca y panel de firmas para la presentacion (no corre modelos)
+cd informe && pdflatex T3_202602_G01_presentacion.tex && pdflatex T3_202602_G01_presentacion.tex && cd ..   # presentacion (dos pasadas)
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
