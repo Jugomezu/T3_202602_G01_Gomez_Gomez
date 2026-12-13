@@ -21,6 +21,10 @@ Este archivo es interno: no va en el ZIP de entrega.
       Si si: se deja la suya. Si no: Juan formula las suyas antes de ver resultados (preguntas a-d del 10 dic)
       y se contrastan con lo que ella haya corrido.
 
+## Recomendacion final
+- [ ] Elegir el modelo recomendado cuando existan M4a/M4b (Juan, 13 dic: esperar a M4). Hoy el mejor en validacion es M2 con Nash
+      (NSE B 0.666 vs M2 V1 0.650 y M1 0.60; KGE 0.72; ET coherente con el balance).
+
 ## Lo que es de ella y hay que verificar que exista
 - [ ] 3A.5: como se reutiliza el paso y como se pondera por area.
 - [ ] Modulo B (act. 2, 3 y 6 de 6.0A) e hipotesis del modulo en `hipotesis/`.
