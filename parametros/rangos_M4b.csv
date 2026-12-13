@@ -1,0 +1,2 @@
+parametro,minimo,maximo,unidad,justificacion
+lambda,0.5,6.0,adimensional,"Factor global sobre FC_i = lambda * AWC_200cm_i (D-M4b, codigo/38). 0.5 = suelo activo de solo 1 m; 6.0 = FC ponderado ~1290 mm, por encima del tope de M2 (800 mm). Registrado al unir la rama (13 dic), DESPUES de la calibracion: desviacion declarada de la regla de 3B.1 (los limites estaban fijos en el codigo, minimize_scalar acotado)."
