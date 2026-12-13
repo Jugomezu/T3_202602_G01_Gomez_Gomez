@@ -89,7 +89,8 @@ def poligonos_thiessen(puntos_xy, caja_limite):
 def calcular_pl_unidades(unidades_3116):
     """Calcula P_PL diaria por unidad usando Thiessen dinamico sobre las estaciones activas de cada dia."""
     cat = pd.read_csv(CSV_CATALOGO_PL)
-    cat = cat[cat["usada_t3"] == True].copy()  # excluye Pueblo Viejo (D-PL3)
+    # D-M1b (Juan 2026-12-05): Encino (24020040) queda fuera de la T3 por completo, igual que Pueblo Viejo.
+    cat = cat[(cat["usada_t3"] == True) & (cat["codigo"] != 24020040)].copy()
     gdf_est = gpd.GeoDataFrame(
         cat,
         geometry=gpd.points_from_xy(cat["longitud"], cat["latitud"]),
@@ -211,6 +212,12 @@ def main():
     p_comb_cuenca = 0.5 * (p_im_cuenca + p_pl_cuenca)
     assert np.allclose(p_comb_u @ pesos_u, p_comb_cuenca, atol=1e-5), "P combinada no coincide con 24027010"
     assert (p_comb_u >= 0).all() and (eto_u >= 0).all()
+
+    import forzantes as forz_ref
+    p_ref = forz_ref.p_cuenca("promedio").reindex(DIAS).values
+    etp_ref = forz_ref.etp_cuenca().reindex(DIAS).values
+    assert np.allclose(p_comb_cuenca, p_ref, atol=0.02), "P agregada difiere de forzantes.py"
+    assert np.allclose(eto_cuenca_t2, etp_ref, atol=1e-3), "ETp agregada difiere de forzantes.py"
 
     # Guardar series por unidad y cuenca completa
     partes = []

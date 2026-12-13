@@ -1,0 +1,7 @@
+unidad_id,nombre,area_km2,peso,bosque_pct,paramo_arbustal_pct,mosaico_agro_pasto_pct,urbano_sinveg_agua_pct,LP_m4b,FC_awc200cm_mm
+24027030,Nemizaque (Pienta),627.7195,0.29907785,42.21,22.54,35.06,0.2,0.5597,233.27
+24027050,Puente Llano (Taquiza),606.3402,0.28889165,48.59,12.8,38.5,0.12,0.5592,217.13
+24027070_int,Merida intermedio (Fonce),326.1583,0.15539859,14.89,0.31,84.25,0.55,0.6617,191.75
+24027040,Puente Cabra (Mogoticos),182.7241,0.08705914,23.55,10.93,65.07,0.45,0.6256,213.96
+24027060,Puente Arco (Monchia),164.3858,0.07832184,47.66,2.59,49.66,0.08,0.5765,206.53
+24027010_int,San Gil intermedio (Fonce),191.5221,0.09125092,16.36,2.6,80.35,0.7,0.6553,193.5
