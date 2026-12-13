@@ -1,0 +1,13 @@
+episodio_id,descripcion,modelo,NSE_ep,q_obs_med,q_sim_med,q_sim_max,SM_o_S_min,SM_o_S_med,SM_o_S_max,U_min,U_med,U_max,L_min,L_med,L_max
+1_humedo_creciente,Humedo (La Nina 2022),M1_V1,0.177,7.878,5.902,8.881,14.9,82.2,123.7,,,,,,
+1_humedo_creciente,Humedo (La Nina 2022),M2_NASH,0.068,7.878,5.507,10.286,171.8,211.1,230.8,0.0,4.11,16.37,17.0,42.4,48.7
+1_humedo_creciente,Humedo (La Nina 2022),M4a_NASH,0.064,7.878,5.505,10.256,172.7,212.1,232.1,0.0,4.33,16.51,16.8,41.4,48.1
+1_humedo_creciente,Humedo (La Nina 2022),M4b_V1,0.142,7.878,5.723,10.081,110.6,154.0,171.0,0.0,10.28,28.29,16.2,37.8,41.6
+2_seco_estiaje,Seco (El Nino 2015-2016),M1_V1,-0.389,1.137,1.189,3.052,3.1,16.6,42.5,,,,,,
+2_seco_estiaje,Seco (El Nino 2015-2016),M2_NASH,-0.557,1.137,1.086,2.834,69.9,95.1,143.3,0.0,0.05,1.63,3.6,11.9,27.9
+2_seco_estiaje,Seco (El Nino 2015-2016),M4a_NASH,-0.576,1.137,1.091,3.039,70.0,95.1,143.5,0.0,0.13,2.8,3.5,11.6,26.3
+2_seco_estiaje,Seco (El Nino 2015-2016),M4b_V1,-1.416,1.137,0.783,2.738,51.2,75.5,119.4,0.0,0.11,3.09,2.3,8.5,23.6
+3_transicion,Intermedio / Transicion (2017-2018),M1_V1,0.244,3.38,3.913,6.867,13.3,54.5,95.7,,,,,,
+3_transicion,Intermedio / Transicion (2017-2018),M2_NASH,0.499,3.38,3.73,8.077,136.2,162.4,184.8,0.0,1.28,10.24,16.3,35.8,46.6
+3_transicion,Intermedio / Transicion (2017-2018),M4a_NASH,0.5,3.38,3.736,8.075,137.3,163.2,185.6,0.0,1.61,10.65,15.7,34.3,44.2
+3_transicion,Intermedio / Transicion (2017-2018),M4b_V1,0.399,3.38,3.658,7.584,104.1,133.9,155.8,0.0,3.49,18.03,15.5,32.1,40.4
