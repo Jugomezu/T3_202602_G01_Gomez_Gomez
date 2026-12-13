@@ -5,3 +5,6 @@ Sc (2026-12-13, 10:18 a. m.): "En primer lugar creo que Sc representa no solo la
 Juan (mismo mensaje): "Oye no, sabes qué? Yo no sabía de esto, tengo que establacer limites yo mismo y después volveer a correr al modelo porque estos limites son muy generales y no me sirven"
 
 Sc, minimo y maximo (2026-12-13, 10:22 a. m., despues de la pregunta socratica de Claude sobre el agua al alcance de las raices): "Ok. El minimo son los 30mm que mencioné para SM y el máximo los 800mm, con la misma lógica que usé en ese entonces. Eso es lo que pueden tomar las raices según los valores que me diste de almacenamiento por metro de profundidad"
+
+Margen (2026-12-13, 10:25 a. m.): "Bien, a este le damos también margen jajjajajaja"
+Agua fuera del suelo (2026-12-13, 10:25 a. m.): "Si, esa agua la pueden usar las plantas si no está muy profunda. Por lo tanto Sc debería ser un poco mayor que lo que pueden alcanzar las raices."
