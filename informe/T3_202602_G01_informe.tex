@@ -186,7 +186,15 @@ propia $P_i$ y $ET_{p,i}$ (\codigo{codigo/34_forzantes_unidades_fonce.py}) y el 
 distribuye las forzantes. \textbf{M4b} usa suelo heterog\'eneo: $FC_i = \lambda\,\mathrm{AWC}_{200,i}$ y $LP_i$ a priori de la
 cobertura de MapBiomas, con $\beta$, PERC, $k_1$ y $k_2$ de M2 V1. El \'unico par\'ametro calibrado es el factor global
 $\lambda$, en V1 (\textbf{D-M4b}, \codigo{codigo/38_m4b_calibracion_y_act4.py}): un factor y no seis FC evita sumar
-equifinalidad y conserva el contraste entre unidades que da el suelo.
+equifinalidad y conserva el contraste entre unidades que da el suelo. El esquema de compartimentos est\'a en la figura~\ref{fig:esquema_m4}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{esquema_m4.pdf}
+\caption{\borradorIA Compartimentos de M4: seis unidades con sus tanques SM, U y L (y Nash sobre $q_{r,i}$), cada una con su $P_i$ y
+$E_i$; el caudal en San Gil es la suma de los $q_i$ ponderada por \'area. Niveles ilustrativos.}
+\label{fig:esquema_m4}
+\end{figure}
 
 \subsection{Del proceso f\'isico al c\'odigo (3A)}
 \label{sec:3A}
