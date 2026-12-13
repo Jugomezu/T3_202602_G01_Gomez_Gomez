@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from forzantes import q_obs_mm
+
 RAIZ = Path(__file__).resolve().parents[1]
 DIAS_POR_ANO = 365.25            # pasa de media diaria (mm/dia) a lamina anual (mm/ano), igual que en 14
 
@@ -24,6 +26,14 @@ MODELOS = {   # nombre: (archivo, columna de caudal simulado)
     "M2 (V1, NSE)": ("resultados/m2/m2_V1_diaria.csv", "q"),
     "M2 (KGE)": ("resultados/m2/m2_KGE_diaria.csv", "q"),
     "M2 con Nash": ("resultados/m2/m2_NASH_diaria.csv", "q_t"),
+}
+# M4 (Andrea Gomez Mahecha, scripts 36 y 39): series agregadas en San Gil; aqui se nombran las columnas de cada modelo.
+# M4b con lambda solo se guardo en validacion (2011-2022), asi que se promedia sobre los anos del balance de ese bloque.
+MODELOS_M4 = {   # nombre: (archivo, columna de caudal, columna de ET)
+    "M4a con Nash": ("resultados/m4/series_agregadas_m2_m4a_m4b.csv", "M4a_NASH_q_total", "M4a_NASH_E"),
+    "M4b sin escalar (FC = AWC)": ("resultados/m4/series_agregadas_m2_m4a_m4b.csv", "M4b_V1_q_total", "M4b_V1_E"),
+    "M4b con lambda (solo 2011-2022)": ("resultados/f8/series_validacion_2011_2022_f8.csv",
+                                        "M4b_lambda_V1_q_total_mm", "M4b_lambda_V1_E_mm"),
 }
 
 
@@ -37,6 +47,23 @@ def main():
         # mismos dias que el balance: anos de D-S2a y solo dias con caudal observado
         dias = sim.index.year.isin(anos_balance) & sim.q_obs.notna()
         e_mm_ano = sim.E[dias].mean() * DIAS_POR_ANO
+        q_sim_mm_ano = sim[col_q][dias].mean() * DIAS_POR_ANO
+        filas.append({
+            "modelo": nombre,
+            "ET_real_modelo_mm_ano": round(e_mm_ano, 1),
+            "q_sim_mm_ano": round(q_sim_mm_ano, 1),
+            "ET_modelo_sobre_ETp": round(e_mm_ano / medio.ETp_mm_ano, 3),
+            "dif_vs_P_menos_q_mm": round(e_mm_ano - medio.P_menos_q_mm_ano, 1),
+            "dif_vs_budyko_fu_mm": round(e_mm_ano - medio.ET_budyko_fu_mm_ano, 1),
+            "dif_vs_productos_T2_mm": round(e_mm_ano - medio.ET_real_productos_T2_mm_ano, 1),
+        })
+    q_obs = q_obs_mm()
+    for nombre, (archivo, col_q, col_e) in MODELOS_M4.items():
+        sim = pd.read_csv(RAIZ / archivo, parse_dates=["fecha"], index_col="fecha")
+        sim["q_obs"] = q_obs.reindex(sim.index)
+        # mismos dias que arriba: anos de D-S2a y solo dias con caudal observado
+        dias = sim.index.year.isin(anos_balance) & sim.q_obs.notna()
+        e_mm_ano = sim[col_e][dias].mean() * DIAS_POR_ANO
         q_sim_mm_ano = sim[col_q][dias].mean() * DIAS_POR_ANO
         filas.append({
             "modelo": nombre,
