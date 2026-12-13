@@ -63,6 +63,8 @@ python codigo/27_balance_eventos_m1.py                                 # seccion
 python codigo/28_figuras_informe.py                                       # figuras del informe desde resultados/ (no corre modelos)
 python codigo/29_tablas_informe.py                                        # tablas LaTeX del informe desde resultados/
 bash informe/compilar.sh                                                  # corre 28 y 29, convierte anexos (pandoc) y compila informe/T3_202602_G01_informe.pdf
+python codigo/30_mapa_presentacion.py                                    # mapa de la cuenca y panel de firmas para la presentacion (no corre modelos)
+cd informe && pdflatex T3_202602_G01_presentacion.tex && pdflatex T3_202602_G01_presentacion.tex && cd ..   # presentacion (dos pasadas)
 # Parte de Andrea Gomez Mahecha (F3 suelos, modulo B, M4a/M4b, F8); renumerados 28-36 -> 31-39 al unir (D-INT1)
 python codigo/31_descargar_soilgrids.py                                   # descarga SoilGrids v2.0 por WCS (6 capas hasta 2 m) a datos/soilgrids/
 python codigo/32_suelos_awc_unidades.py                                   # F3: CC, PMP y AWC por unidad (0-60, 0-100, 0-200 cm)
