@@ -13,7 +13,7 @@ anterior. Ecuaciones, en este orden:
     L*  = L + D;  qb = k2 * L*;  L' = L* - qb flujo base
     q   = qr + qb
 
-Parametros libres (6): FC (mm, 20-800), beta (0.5-6), LP (0.1-1), PERC (mm/dia, 0-10), k1 (0.01-0.99),
+Parametros libres (6): FC (mm, 30-800 en parametros/rangos_M2.csv; el enunciado sugiere 20-800), beta (0.5-6), LP (0.1-1), PERC (mm/dia, 0-10), k1 (0.01-0.99),
 k2 (0.001-0.3) con k2 < k1.
 
 paso_m2 no conoce el area ni las fechas: M4 la llama una vez por unidad con su propio P y ETp.
