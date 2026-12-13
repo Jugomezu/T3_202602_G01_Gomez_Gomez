@@ -28,6 +28,7 @@ Este archivo es interno: no va en el ZIP de entrega.
 
 ## Despues de unir
 - [ ] Extender la auditoria 3B.3 (`codigo/24_auditoria_3B3.py`) a M4 (la hace una sesion distinta de la que programo).
+- [ ] Revisar y fusionar el informe (PR 6) y la presentacion (PR 7) solo cuando ella entregue (Juan, 13 dic).
 - [ ] Informe LaTeX (PR 6): llenar los \hueco{} de M4 y modulo B.
 - [ ] Presentacion (PR 7): reemplazar las diapositivas de relleno de ella.
 - [ ] Unir su rama a main y actualizar el tablero y el documento de trabajo.
