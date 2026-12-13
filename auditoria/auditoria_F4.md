@@ -155,7 +155,7 @@ ninguna calibracion.
 | Script 07 (corrida de prueba) | Lectura: solo P y ETp entran a `simular_m1`; balance aparte | Correcto; es una corrida con parametros fijos, no un experimento |
 | Script 27 (balance por bloque y evento) | Correrlo de nuevo y comparar los CSV; revisar el criterio de eventos | Reproduce `balance_bloques_m1.csv` y `balance_eventos_m1.csv` sin cambios; los 4 bloques cierran (residuo acumulado 1998-2022 = 2.4e-5 mm) |
 | D-M1a | Thiessen diario recalculado; pesos de cada combinacion | 23 combinaciones de estaciones, pesos suman 1 (9.9e-12); Mamonal pesa 0.029 con las 6 (la decision dice 0.03) |
-| D-M1b | Encino fuera de la PL y como vecina | Fuera en `forzantes.py:19` (`EXCLUIDAS_PL`) y en `01_pluviometros_diarios.py:47`, `:109` y `:206` |
+| D-M1b | Encino fuera de la PL y como vecina | Fuera en `forzantes.py:20` (`EXCLUIDAS_PL`) y en `01_pluviometros_diarios.py:47`, `:109` y `:206` |
 | D-M1c | Area del poligono contra la T1 | 2098.853 km2 contra 2098.85 |
 | D-M1d | Offset del log-NSE | 0.1 mm/dia en `metricas.py:9`, unico para todos; q_obs minimo 0.716 mm/dia |
 | D-M1e y D-M1f | Constantes de `10_calibrar_m1.py` contra la decision; prueba sintetica | Iguales (semilla, popsize 15, 300 generaciones, tol 1e-8, bloques); el sintetico recupera Sc 60.0000 y k 0.080000 en 65 generaciones y 1980 simulaciones |
@@ -165,7 +165,7 @@ ninguna calibracion.
 
 | # | Hallazgo | Gravedad | Correccion propuesta |
 |---|---|---|---|
-| M1-1 | `datos/ideam/pluviometros/catalogo_pl_t3.csv` tiene `usada_t3 = True` para Encino (24020040), y su `.meta.json` dice que solo Pueblo Viejo queda fuera. El codigo si lo excluye (`forzantes.py:19`), asi que el resultado no cambia, pero el archivo contradice D-M1b | Menor (metadatos) | Poner `usada_t3 = False` y la nota "fuera de la T3 (D-M1b)" en Encino, y actualizar el SHA-256 del `.meta.json`. Juan decide |
+| M1-1 | `datos/ideam/pluviometros/catalogo_pl_t3.csv` tiene `usada_t3 = True` para Encino (24020040), y su `.meta.json` dice que solo Pueblo Viejo queda fuera. El codigo si lo excluye (`forzantes.py:20`), asi que el resultado no cambia, pero el archivo contradice D-M1b | Menor (metadatos) | Poner `usada_t3 = False` y la nota "fuera de la T3 (D-M1b)" en Encino, y actualizar el SHA-256 del `.meta.json`. Juan decide |
 | M1-2 | 2 de los 10 eventos de D-M1g caen en 1998 (5 de mayo y 27 de julio), el ano de calentamiento, cuando S todavia depende de S0 = 0 | Menor (interpretacion) | Para la lectura fisica del cociente q/P por evento, tomar solo 1999-2022 o decir que esos dos estan en calentamiento. El balance cierra igual |
 | M1-3 | `balance_eventos_m1.csv` guarda el residuo con 4 decimales y aparece como 0.0 o -0.0 | Cosmetico | Guardar el residuo con notacion cientifica (o 9 decimales) para que se vea que es ~1e-6 y no un cero forzado |
 | M1-4 | El script 27 usa la columna `S_ini` del CSV, no S(t-1); por si solo no comprueba la continuidad de S | Ninguna en la practica | Ya lo cubre la prueba R5 (continuidad S_ini(t) - S(t-1) = 0.0) |
