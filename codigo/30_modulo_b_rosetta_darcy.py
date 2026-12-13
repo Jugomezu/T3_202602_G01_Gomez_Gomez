@@ -264,6 +264,52 @@ def escribir_darcy_paso_a_paso(df_ros, unidad_id="24027040"):
             f"| {prof} | {int(r['espesor_mm'])} | {r['Ks_cm_dia']:.2f} | {ql5:.1f} | {ql15:.1f} | {ql25:.1f} |"
         )
 
+    # 3. Actividad 3 (Modulo B): flujo saturado entre dos cargas, almacenamiento libre Sy y j vs j/n_e
+    c_prof = sub.loc["100-200cm"]
+    ks_m_dia = float(c_prof["Ks_cm_dia"]) / 100.0
+    theta_s_prof = float(c_prof["theta_s"])
+    theta_cc_sg = float(c_prof["theta_fc_cm3_cm3"])
+    sy_estimado = theta_s_prof - theta_cc_sg  # drenaje gravitacional efectivo ~ n_e
+    n_e = sy_estimado
+
+    ancho_m, espesor_m = 100.0, 5.0
+    area_trans_m2 = ancho_m * espesor_m
+    longitud_m, dh_m = 200.0, 10.0
+    grad_sat = dh_m / longitud_m
+    j_darcy_m_dia = ks_m_dia * grad_sat
+    q_sat_m3_dia = j_darcy_m_dia * area_trans_m2
+    v_poro_m_dia = j_darcy_m_dia / n_e
+
+    area_parcela_m2 = 1.0e6  # 1 km2 de referencia
+    dh_freatico_m = -0.50
+    dv_m3 = sy_estimado * area_parcela_m2 * dh_freatico_m
+    dl_mm = sy_estimado * dh_freatico_m * 1000.0
+
+    lineas.extend([
+        "",
+        "## 3. Actividad 3 (Modulo B): flujo saturado, almacenamiento libre ($S_y$) y velocidad en poros ($j/n_e$)",
+        f"Tomando la capa profunda `100-200cm` de {unidad_id}: "
+        f"$K_s = {c_prof['Ks_cm_dia']:.2f}$ cm/dia $= {ks_m_dia:.4f}$ m/dia; "
+        f"$\\theta_s = {theta_s_prof:.4f}$ y $\\theta_{{CC,\\text{{SG}}}} = {theta_cc_sg:.4f}$ "
+        f"$\\Rightarrow S_y \\approx n_e = \\theta_s - \\theta_{{CC}} = {sy_estimado:.4f}$.",
+        "",
+        f"1. **Flujo saturado entre dos cargas hidraulicas ($Q = K_s A_{{\\text{{trans}}}} \\Delta H / L$):**",
+        f"   - Seccion transversal $A_{{\\text{{trans}}}} = {ancho_m:.0f}\\text{{ m}} \\times {espesor_m:.0f}\\text{{ m}} = {area_trans_m2:.0f}\\text{{ m}}^2$, "
+        f"distancia $L = {longitud_m:.0f}$ m, diferencia de carga $\\Delta H = {dh_m:.1f}$ m ($i = \\Delta H/L = {grad_sat:.3f}$).",
+        f"   - $Q = {ks_m_dia:.4f} \\times {area_trans_m2:.0f} \\times {grad_sat:.3f} = \\mathbf{{{q_sat_m3_dia:.2f}\\text{{ m}}^3/\\text{{dia}}}}$ "
+        f"(${q_sat_m3_dia * 1000.0 / 86400.0:.3f}$ L/s).",
+        f"2. **Cambio de almacenamiento en acuifero libre ($\\Delta V \\approx S_y A \\Delta h$):**",
+        f"   - Para $1\\text{{ km}}^2$ ($A = 10^6\\text{{ m}}^2$) y un descenso freatico $\\Delta h = {dh_freatico_m:.2f}$ m:",
+        f"   - $\\Delta V = {sy_estimado:.4f} \\times 10^6 \\times ({dh_freatico_m:.2f}) = \\mathbf{{{dv_m3:,.0f}\\text{{ m}}^3}}$ "
+        f"(lamina equivalente drenada $= {abs(dl_mm):.1f}$ mm).",
+        f"3. **Velocidad de Darcy ($j$) vs velocidad media real en los poros ($v = j/n_e$):**",
+        f"   - Flujo especifico (Darcy): $j = K_s (\\Delta H / L) = {ks_m_dia:.4f} \\times {grad_sat:.3f} = \\mathbf{{{j_darcy_m_dia:.5f}\\text{{ m/dia}}}}$ "
+        f"(trata toda la seccion como si fuera agua).",
+        f"   - Velocidad media en los poros: $v = j / n_e = {j_darcy_m_dia:.5f} / {n_e:.4f} = \\mathbf{{{v_poro_m_dia:.5f}\\text{{ m/dia}}}}$ "
+        f"(${v_poro_m_dia / j_darcy_m_dia:.2f}\\times$ mayor que $j$; tiempo de transito real en $L={longitud_m:.0f}$ m: "
+        f"${longitud_m / v_poro_m_dia / 365.25:.1f}$ anos vs ${longitud_m / j_darcy_m_dia / 365.25:.1f}$ anos aparente con $j$).",
+    ])
+
     ruta = DIR_OUT / f"darcy_paso_a_paso_{unidad_id}.md"
     ruta.write_text("\n".join(lineas) + "\n", encoding="utf-8")
     return ruta

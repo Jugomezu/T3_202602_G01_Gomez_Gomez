@@ -25,3 +25,16 @@ Pendientes parametricas representativas de laderas andinas (5, 15 y 25 grados):
 | 30-60cm | 300 | 57.96 | 50.5 | 150.0 | 245.0 |
 | 60-100cm | 400 | 44.64 | 38.9 | 115.5 | 188.7 |
 | 100-200cm | 1000 | 42.39 | 36.9 | 109.7 | 179.1 |
+
+## 3. Actividad 3 (Modulo B): flujo saturado, almacenamiento libre ($S_y$) y velocidad en poros ($j/n_e$)
+Tomando la capa profunda `100-200cm` de 24027040: $K_s = 42.39$ cm/dia $= 0.4239$ m/dia; $\theta_s = 0.5250$ y $\theta_{CC,\text{SG}} = 0.3424$ $\Rightarrow S_y \approx n_e = \theta_s - \theta_{CC} = 0.1826$.
+
+1. **Flujo saturado entre dos cargas hidraulicas ($Q = K_s A_{\text{trans}} \Delta H / L$):**
+   - Seccion transversal $A_{\text{trans}} = 100\text{ m} \times 5\text{ m} = 500\text{ m}^2$, distancia $L = 200$ m, diferencia de carga $\Delta H = 10.0$ m ($i = \Delta H/L = 0.050$).
+   - $Q = 0.4239 \times 500 \times 0.050 = \mathbf{10.60\text{ m}^3/\text{dia}}$ ($0.123$ L/s).
+2. **Cambio de almacenamiento en acuifero libre ($\Delta V \approx S_y A \Delta h$):**
+   - Para $1\text{ km}^2$ ($A = 10^6\text{ m}^2$) y un descenso freatico $\Delta h = -0.50$ m:
+   - $\Delta V = 0.1826 \times 10^6 \times (-0.50) = \mathbf{-91,295\text{ m}^3}$ (lamina equivalente drenada $= 91.3$ mm).
+3. **Velocidad de Darcy ($j$) vs velocidad media real en los poros ($v = j/n_e$):**
+   - Flujo especifico (Darcy): $j = K_s (\Delta H / L) = 0.4239 \times 0.050 = \mathbf{0.02119\text{ m/dia}}$ (trata toda la seccion como si fuera agua).
+   - Velocidad media en los poros: $v = j / n_e = 0.02119 / 0.1826 = \mathbf{0.11607\text{ m/dia}}$ ($5.48\times$ mayor que $j$; tiempo de transito real en $L=200$ m: $4.7$ anos vs $25.8$ anos aparente con $j$).

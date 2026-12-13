@@ -25,6 +25,7 @@ from datetime import date
 from pathlib import Path
 
 import geopandas as gpd
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import rasterio
@@ -370,6 +371,34 @@ def escribir_ejemplo_paso_a_paso(df_capas, unidad_id="24027040"):
     return ruta
 
 
+def graficar_mapa_unidades_awc(gdf_unidades, df_resumen):
+    """Genera mapa espacial de las 6 unidades disjuntas (2 098.85 km2) con su AWC_200cm."""
+    m = gdf_unidades.merge(df_resumen[["unidad_id", "awc_200cm_mm"]], on="unidad_id", how="left")
+    m_proj = m.to_crs("EPSG:3116")
+    fig, ax = plt.subplots(figsize=(7.2, 6.8), dpi=160)
+    m.plot(column="awc_200cm_mm", cmap="YlGnBu", edgecolor="black", linewidth=0.9,
+           legend=True, legend_kwds={"label": "AWC 0-200 cm (mm)", "shrink": 0.75}, ax=ax)
+
+    for idx, row in m.iterrows():
+        pt = m_proj.loc[idx, "geometry"].representative_point()
+        pt_deg = gpd.GeoSeries([pt], crs="EPSG:3116").to_crs("EPSG:4326").iloc[0]
+        ax.text(
+            pt_deg.x, pt_deg.y,
+            f"{row['unidad_id']}\n{row['area_km2']:.1f} km2\n{row['awc_200cm_mm']:.1f} mm",
+            ha="center", va="center", fontsize=7.5, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.2", facecolor="white", alpha=0.78, edgecolor="none"),
+        )
+
+    ax.set_xlabel("Longitud (grados)")
+    ax.set_ylabel("Latitud (grados)")
+    ax.set_title("Cuenca del rio Fonce (2 098.85 km2): 6 unidades disjuntas y AWC (0-200 cm)")
+    fig.tight_layout()
+    ruta_fig = DIR_OUT / "fig_mapa_unidades_awc.png"
+    fig.savefig(ruta_fig)
+    plt.close(fig)
+    return ruta_fig
+
+
 def main():
     DIR_OUT.mkdir(parents=True, exist_ok=True)
     gdf_unidades = construir_unidades_disjuntas()
@@ -392,6 +421,8 @@ def main():
     df_camels.to_csv(DIR_OUT / "comparacion_camels_col.csv", index=False)
 
     ruta_ej = escribir_ejemplo_paso_a_paso(df_capas, unidad_id="24027040")
+    ruta_mapa = graficar_mapa_unidades_awc(gdf_unidades, df_resumen)
+    print(f"Mapa espacial guardado en: {ruta_mapa.relative_to(RAIZ)}")
 
     print("=== RESUMEN 6 UNIDADES DISJUNTAS (0-200 cm) ===")
     print(df_resumen.to_string(index=False))
