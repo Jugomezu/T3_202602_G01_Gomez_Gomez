@@ -121,3 +121,41 @@ La cascada no se escribe tanque por tanque: se usa su respuesta equivalente
 (pesos w\_j de la distribucion gamma, \texttt{pesos\_nash}), que da el mismo
 caudal que n tanques lineales iguales en serie. Por eso T es el agua de toda la
 cascada, no la de cada tanque.
+
+\paragraph{\texorpdfstring{M4a y M4b, semidistribuido
+(\texttt{codigo/36\_modelos\_m4a\_m4b.py})}{M4a y M4b, semidistribuido (codigo/36\_modelos\_m4a\_m4b.py)}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Compartimento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuacion de balance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Instruccion que la implementa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comprobacion independiente
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SM\_i, U\_i, L\_i (cada unidad) & las mismas de M2, unidad por unidad & l. 133
+\texttt{dia\ =\ paso\_m2(sm,\ u,\ l,\ ...)}; l. 140 actualiza estados & l. 157
+\texttt{residuo\_diario} por unidad con \texttt{assert};
+\texttt{pruebas/test\_m4.py} \\
+T\_i (Nash por unidad) & T\_i(t) = T\_i(t-1) + qr\_i - qr\_t,i &
+\texttt{transitar(df{[}"qr"{]}.values,\ w)} & l. 157 (incluye T en S) \\
+Total en San Gil & sum\_i (A\_i/A)(S\_i(t) - S\_i(t-1)) = P - E - q & l. 177
+\texttt{acum{[}col{]}\ +=\ peso\ *\ df\_u{[}col{]}} (flujos y estados) & l. 185
+\texttt{residuo\_diario} agregado;
+\texttt{resultados/m4/comparacion\_m2\_m4a\_m4b.csv} (residuo max \textless{}
+4e-13 mm) \\
+\end{longtable}
+
+Como los pesos suman 1 y la suma es lineal, el balance agregado cierra si cierra
+cada unidad.

@@ -354,7 +354,8 @@ y anomal\'ia del agua total guardada frente a su media anual (\codigo{codigo/29_
 \textbf{ET de los modelos contra el balance.} \borradorIA
 La ET real simulada por M2 (993--1\,009~mm/a\~no seg\'un la configuraci\'on) queda a menos de 31~mm de $P - q$; la de M1 (917)
 queda 61~mm por debajo, y M1 compensa entregando m\'as caudal (1\,399 contra 1\,332 observado). Todos los modelos quedan por
-debajo de la ET de los productos de la T2 (cuadro~\ref{tab:et_modelos}).
+debajo de la ET de los productos de la T2 (cuadro~\ref{tab:et_modelos}). M4a Nash queda igual que M2 Nash; M4b, con el LP bajo de las coberturas,
+evapora 1\,051--1\,093~mm/a\~no y pasa 73--115~mm por encima de $P - q$, que es su sesgo de volumen visto desde la ET.
 
 \begin{table}[htbp]
 \centering\small
@@ -413,7 +414,7 @@ con residuo $\le 3\times10^{-13}$~mm (cuadro~\ref{tab:f8}, \codigo{codigo/39_f8_
 cuenca pierde agua almacenada: en el h\'umedo sale m\'as de lo que entra porque los tanques venían llenos, y el que m\'as cede es L
 (29~mm en M2 Nash); en el seco casi todo lo pone el suelo (SM cae 48~mm), U se vac\'ia y L apenas baja, que es lo que sostiene el
 estiaje. M4b, con un suelo m\'as chico y LP m\'as bajo, evapora 49~mm m\'as en el episodio seco y entrega 18~mm menos de caudal:
-ah\'i se ve su sesgo de volumen (figura~\ref{fig:f8}).
+ah\'i se ve su sesgo de volumen. En lo observado el episodio h\'umedo entrega m\'as caudal que la lluvia que cae ($Q/P$ = 1.01 con $P$ = 702~mm), se\~nal de que la cuenca venía cargada, y el seco solo 0.47 ($P$ = 219~mm) (\textbf{D-INT2}). El cuadro usa M4b con $\lambda^*$; la figura~\ref{fig:f8} usa M4b a priori (FC$_i$ = AWC$_{200,i}$, sin escalar), por eso su SM es m\'as bajo.
 
 \begin{table}[htbp]
 \centering\scriptsize
@@ -426,7 +427,7 @@ residuo $= P - E - Q - \Delta S$.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.95\linewidth]{fig_episodios_almacenamientos_f8.png}
-\caption{Caudal y almacenamientos SM, U y L en los tres episodios de F8 para M2 Nash, M4a Nash y M4b.}
+\caption{Caudal y almacenamientos SM, U y L en los tres episodios de F8 para M2 Nash, M4a Nash y M4b a priori (FC$_i$ = AWC$_{200,i}$, sin escalar; no es el M4b con $\lambda^*$ del cuadro~\ref{tab:f8}).}
 \label{fig:f8}
 \end{figure}
 
@@ -698,7 +699,7 @@ M4b con un FC homog\'eneo de 463~mm da las mismas m\'etricas (diferencias $< 0.0
 ($\pm 10$\,\%) no aporta nada en San Gil, y lo que s\'i cuenta es el tama\~no total del suelo, que la calibraci\'on lleva muy por
 encima de lo medido: el almacenamiento real incluye saprolito y agua por debajo de 2~m, o el FC alto compensa otro error (secci\'on~\ref{sec:calibracion}).
 El KGE de M4b a priori (0.770) es el m\'as alto de todos solo porque su suelo chico aumenta la variabilidad de los picos; no se
-lee como mejor modelo porque empeora el log-NSE y el sesgo.
+lee como mejor modelo porque empeora el log-NSE y el sesgo. M4b a priori con los par\'ametros de M2 Nash tambi\'en se corri\'o y falla (NSE B 0.58, sesgo +16\,\%), por eso no se muestra.
 
 \begin{table}[htbp]
 \centering\scriptsize
@@ -838,7 +839,7 @@ con las ra\'ices solo para acotar su rango. Conclusi\'on de Juan:
 \juan{predije que al bajar $S_c$ bajar\'ia $E$ porque le\'i
 $S_c$ como un almacenamiento, pero en realidad es el umbral de agua a partir del cual se evapora toda la $ET_p$}.
 
-\hueco{Uso de IA}{Juan revisa este resumen; Andrea G\'omez Mahecha agrega su uso de IA (suelos, M4, m\'odulo B) a la bit\'acora.}
+\hueco{Uso de IA de Andrea G\'omez Mahecha}{PENDIENTE DE ANDREA: no hay registro de su uso de IA en la bit\'acora (suelos, M4a/M4b, m\'odulo B, F8). Debe agregar sus filas en \codigo{ia/bitacora_ia.md} (herramienta y modelo, qu\'e pidi\'o, c\'omo verific\'o) y un p\'arrafo aqu\'i. Juan revisa el resumen de arriba.}
 
 %=====================================================================
 \begin{thebibliography}{99}
