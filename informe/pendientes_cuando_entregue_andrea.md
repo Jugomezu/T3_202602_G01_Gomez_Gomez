@@ -11,7 +11,7 @@ Este archivo es interno: no va en el ZIP de entrega.
 - [x] **Tabla balance-codigo** (`informe/tabla_balance_codigo.md`): balance por unidad y agregado, con lineas de codigo.
 - [x] **Pruebas fisicas 3A.4** (`codigo/22_tabla_pruebas_fisicas.py`): agregar la prueba «unidades identicas
       reproducen M2» y las que ella haya hecho.
-- [ ] **Esquemas** (`codigo/21_esquemas_m1_m2nash.py`): mismo estilo para M4 si ella no lo hizo igual.
+- [x] **Esquemas** (`codigo/21_esquemas_m1_m2nash.py`): esquema de M4a/M4b en `figuras/esquema_m4` (13 dic).
 - [x] **ET contra balance, seccion 2** (`codigo/23_et_modelos_vs_balance.py`): agregar M4a y M4b.
 - [x] **Tabla de insumos, seccion 2**: suelos (CC, PMP, textura, profundidad, fuente).
 - [x] Mismo estilo de codigo (CLAUDE.md), nombres con unidades, scripts numerados sin chocar con 01-28.

@@ -1,9 +1,11 @@
-"""Esquemas de compartimentos de M1 (embalse lineal, 3.1) y de M2 con cascada de Nash sobre qr (3.2 y 4.1).
+"""Esquemas de compartimentos de M1 (embalse lineal, 3.1), de M2 con cascada de Nash sobre qr (3.2 y 4.1) y de
+M4a/M4b (semidistribuido, 6 unidades que reutilizan el paso de M2).
 
 Mismo estilo que el esquema de M2 (`16_esquema_m2.py`): tanques, flujos y, junto a cada flujo, la ecuacion que lo
 calcula y el parametro que lo controla. Los niveles de agua son ilustrativos (no son resultados de ninguna corrida):
 no usa datos ni corre el modelo.
-Salidas: figuras/esquema_m1.{pdf,png,svg} y figuras/esquema_m2_nash.{pdf,png,svg}
+Salidas: figuras/esquema_m1.{pdf,png,svg}, figuras/esquema_m2_nash.{pdf,png,svg} y figuras/esquema_m4.{pdf,png,svg}
+Las 6 unidades y sus pesos A_i/A se leen de resultados/m4/coberturas_mapbiomas_unidades.csv (script 36).
 Uso: python codigo/21_esquemas_m1_m2nash.py
 """
 from pathlib import Path
@@ -161,9 +163,60 @@ def dibujar_m2_nash():
     return fig
 
 
+def dibujar_m4():
+    """M4a/M4b: cada unidad es un M2 con Nash completo (mismo paso_m2) con su propia P_i y ETp_i.
+
+    El caudal en San Gil es la suma de los caudales de las unidades pesados por area: q = sum_i (A_i/A) q_i.
+    Como los pesos suman 1, si el balance cierra en cada unidad cierra en la cuenca.
+    """
+    import pandas as pd
+
+    unidades = pd.read_csv(RAIZ / "resultados/m4/coberturas_mapbiomas_unidades.csv")
+    n_u = len(unidades)
+    fig, ax = plt.subplots(figsize=(13.0, 6.4))
+    ax.set_xlim(0, 13.0)
+    ax.set_ylim(0, 6.6)
+    ax.axis("off")
+
+    ancho, sep = 1.75, 2.1
+    x_ini = (13.0 - (n_u - 1) * sep - ancho) / 2
+    for i, fila in unidades.iterrows():
+        x = x_ini + i * sep
+        # Entradas propias de la unidad
+        flecha(ax, (x + 0.45, 5.75), (x + 0.45, 4.75), C_AGUA, lw=2.0)
+        ax.text(x + 0.35, 5.8, "P_i", ha="right", va="bottom", fontsize=11, fontweight="bold", color=C_AGUA)
+        flecha(ax, (x + 1.3, 4.75), (x + 1.3, 5.75), C_ET, lw=2.0)
+        ax.text(x + 1.4, 5.8, "E_i", ha="left", va="bottom", fontsize=11, fontweight="bold", color=C_ET)
+        # Una unidad = M2 completo (SM, U, L) + Nash, dibujado en miniatura
+        tanque(ax, x, 3.55, ancho, 1.15, 0.6, C_SUELO, "", "")
+        ax.text(x + ancho / 2, 4.1, "SM_i", ha="center", va="center", fontsize=10, color="white", fontweight="bold")
+        tanque(ax, x, 2.55, ancho * 0.48, 0.75, 0.6, C_RAPIDO, "", "")
+        ax.text(x + ancho * 0.24, 2.76, "U_i", ha="center", va="center", fontsize=9.5, color="white", fontweight="bold")
+        tanque(ax, x + ancho * 0.52, 2.55, ancho * 0.48, 0.75, 0.6, C_LENTO, "", "")
+        ax.text(x + ancho * 0.76, 2.76, "L_i", ha="center", va="center", fontsize=9.5, color="white", fontweight="bold")
+        ax.text(x + ancho / 2, 2.35, "+ Nash en qr_i", ha="center", va="top", fontsize=9.5, color=C_NASH)
+        nombre = str(fila["nombre"]).split(" (")[0]
+        ax.text(x + ancho / 2, 6.45, f"{nombre}\nA_i/A = {fila['peso']:.2f}", ha="center", va="top",
+                fontsize=9.5, color=C_TEXTO, fontweight="bold")
+        # Salida de la unidad hacia la suma ponderada
+        flecha(ax, (x + ancho / 2, 1.95), (6.5, 1.05), C_RIO, lw=1.6)
+        ax.text(x + ancho / 2, 1.85, "q_i", ha="center", va="top", fontsize=10.5, fontweight="bold", color=C_RIO)
+
+    ax.text(6.5, 0.75, "q San Gil = Σ (A_i/A)·q_i", ha="center", va="center", fontsize=13, fontweight="bold",
+            color=C_RIO, bbox=dict(boxstyle="round,pad=0.35", fc="#fff6d8", ec=C_RIO, lw=1.6))
+    ax.text(0.15, 0.2, "M4a: los mismos parámetros de M2 con Nash en todas las unidades; solo cambian P_i y ETp_i.   "
+            "M4b: FC_i = λ·AWC_i (suelos) y LP_i según coberturas.",
+            fontsize=9.8, color=C_TEXTO, ha="left")
+    ax.text(0.15, -0.1, "Cada unidad llama al mismo paso_m2. Como los pesos suman 1, si cada unidad cierra su balance, "
+            "la cuenca también. Niveles ilustrativos.", fontsize=9.5, color="#4a5560", ha="left")
+    fig.tight_layout()
+    return fig
+
+
 if __name__ == "__main__":
     SALIDA.mkdir(exist_ok=True)
-    for nombre, dibujar in (("esquema_m1", dibujar_m1), ("esquema_m2_nash", dibujar_m2_nash)):
+    for nombre, dibujar in (("esquema_m1", dibujar_m1), ("esquema_m2_nash", dibujar_m2_nash),
+                            ("esquema_m4", dibujar_m4)):
         fig = dibujar()
         for ext in ("pdf", "png", "svg"):
             fig.savefig(SALIDA / f"{nombre}.{ext}", dpi=200, facecolor="white", bbox_inches="tight")
