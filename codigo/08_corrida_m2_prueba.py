@@ -44,17 +44,15 @@ sim.round(6).to_csv(SALIDA / "m2_prueba_diaria.csv")
 ev = sim.loc[sim.index > CALENTAMIENTO_FIN]
 con_q = ev.dropna(subset=["q_obs"])
 anual = lambda s: s.mean() * 365.25
-nse = 1 - ((con_q.q - con_q.q_obs) ** 2).sum() / ((con_q.q_obs - con_q.q_obs.mean()) ** 2).sum()
 S_tot = ev.SM + ev.U + ev.L
 S_ini_tot = ev.SM_ini.iloc[0] + ev.U_ini.iloc[0] + ev.L_ini.iloc[0]
 fila = {**PAR, **INI,
         "P_mm_ano": anual(ev.P), "ETp_mm_ano": anual(ev.ETp), "E_mm_ano": anual(ev.E), "q_sim_mm_ano": anual(ev.q),
         "qr_mm_ano": anual(ev.qr), "qb_mm_ano": anual(ev.qb), "X_mm_ano": anual(ev.X), "D_mm_ano": anual(ev.D),
         "fraccion_base_qb_sobre_q": ev.qb.sum() / ev.q.sum(),
-        "q_obs_mm_ano_dias_con_q": anual(con_q.q_obs), "q_sim_mm_ano_dias_con_q": anual(con_q.q),
         "E_sobre_ETp": ev.E.sum() / ev.ETp.sum(), "dias_D_igual_PERC": int((ev.D == PAR["PERC"]).sum()),
         "SM_medio_mm": ev.SM.mean(), "U_medio_mm": ev.U.mean(), "L_medio_mm": ev.L.mean(),
-        "dS_periodo_mm": S_tot.iloc[-1] - S_ini_tot, "NSE_indicativo": nse}
+        "dS_periodo_mm": S_tot.iloc[-1] - S_ini_tot}
 for k, b in bal.items():
     fila[f"{k}_acum_mm"] = b["acumulado_mm"]
     fila[f"{k}_max_abs_mm"] = b["max_abs_mm"]
