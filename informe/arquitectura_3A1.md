@@ -1,5 +1,3 @@
-\borradorIA
-
 # 3A.1 Arquitectura del programa
 
 Referencias a la rama de M2 (`claude/project-thread-z3crla`, commit db4bbb3). El enunciado pide cuatro piezas separadas

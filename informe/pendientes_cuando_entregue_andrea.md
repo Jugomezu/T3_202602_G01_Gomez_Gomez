@@ -1,0 +1,35 @@
+# Pendientes para cuando Andrea Gomez Mahecha suba su parte (M4a, M4b, suelos, modulo B)
+
+Lista de trabajo del equipo (Juan, 13 dic). Se revisa apenas ella suba su rama; al terminar cada punto se marca [x].
+Este archivo es interno: no va en el ZIP de entrega.
+
+## Homogenizar lo ya aprobado con M4
+- [ ] **3A.1 Arquitectura** (`informe/arquitectura_3A1.md`, aprobada por Juan 13 dic): agregar columna M4a/M4b
+      (que paso reutiliza, ciclo por unidad, donde se pondera por area) y verificar las cuatro reglas en su codigo
+      (paso sin Q observado, mismo simulador en calibracion y validacion, estados guardados, balance aparte).
+- [ ] **Tabla proceso-ecuacion** (`informe/tabla_proceso_ecuacion.md` y su artifact): filas de M4.
+- [ ] **Tabla balance-codigo** (`informe/tabla_balance_codigo.md`): balance por unidad y agregado, con lineas de codigo.
+- [ ] **Pruebas fisicas 3A.4** (`codigo/22_tabla_pruebas_fisicas.py`): agregar la prueba «unidades identicas
+      reproducen M2» y las que ella haya hecho.
+- [ ] **Esquemas** (`codigo/21_esquemas_m1_m2nash.py`): mismo estilo para M4 si ella no lo hizo igual.
+- [ ] **ET contra balance, seccion 2** (`codigo/23_et_modelos_vs_balance.py`): agregar M4a y M4b.
+- [ ] **Tabla de insumos, seccion 2**: suelos (CC, PMP, textura, profundidad, fuente).
+- [ ] Mismo estilo de codigo (CLAUDE.md), nombres con unidades, scripts numerados sin chocar con 01-28.
+
+## Hipotesis de comparacion de modelos (6.4)
+- [ ] Revisar si ella escribio hipotesis M2-M4a-M4b con commit ANTES de correr M4.
+      Si si: se deja la suya. Si no: Juan formula las suyas antes de ver resultados (preguntas a-d del 10 dic)
+      y se contrastan con lo que ella haya corrido.
+
+## Lo que es de ella y hay que verificar que exista
+- [ ] 3A.5: como se reutiliza el paso y como se pondera por area.
+- [ ] Modulo B (act. 2, 3 y 6 de 6.0A) e hipotesis del modulo en `hipotesis/`.
+- [ ] Episodios (F8).
+
+## Despues de unir
+- [ ] Extender la auditoria 3B.3 (`codigo/24_auditoria_3B3.py`) a M4 (la hace una sesion distinta de la que programo).
+- [ ] Informe LaTeX (PR 6): llenar los \hueco{} de M4 y modulo B.
+- [ ] Presentacion (PR 7): reemplazar las diapositivas de relleno de ella.
+- [ ] Unir su rama a main y actualizar el tablero y el documento de trabajo.
+- [ ] Correr `codigo/verificar_entrega.py` y armar el ZIP (sin este archivo ni temp/).
+- [ ] Bitacora de IA y decisiones de ella en `ia/bitacora_ia.md` e `informe/decisiones.md`.
