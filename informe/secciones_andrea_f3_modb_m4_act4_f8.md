@@ -21,6 +21,24 @@ Los perfiles de suelo se extrajeron de **SoilGrids v2.0** (ISRIC, 250 m) en sus 
 | `24027010_int` | San Gil intermedio (Fonce) | 191.52 | 43.07 | 22.46 | 68.25 | 105.37 | 193.50 | 0.6553 |
 | **Total / Pond.** | **Cuenca Fonce (`24027010`)** | **2 098.85** | **38.41** | **28.63** | **72.14** | **113.74** | **214.75** | **0.5912** |
 
+### 1.1 Calculo explicito capa por capa de $\text{AWC}_i$ (ejemplo unidad `24027030` Nemizaque / Pienta)
+
+Para cada capa $j$ de espesor $\Delta z_j$ (mm), la lamina de agua disponible se calcula a partir de los rasters SoilGrids v2.0 (`wv0033` a $-33\text{ kPa}$ y `wv1500` a $-1\,500\text{ kPa}$, divididos entre `1 000`) y se integra hasta la profundidad radicular efectiva $z_{r,i} = 2\,000\text{ mm}$ (`D9`):
+
+$$\text{AWC}_i = \sum_{j=1}^{6} \left(\theta_{\text{FC},j} - \theta_{\text{WP},j}\right) \cdot \Delta z_j$$
+
+| Capa $j$ | $\Delta z_j$ (mm) | $\theta_{\text{FC},j}$ ($\text{cm}^3/\text{cm}^3$) | $\theta_{\text{WP},j}$ ($\text{cm}^3/\text{cm}^3$) | $\theta_{\text{FC},j} - \theta_{\text{WP},j}$ | $\text{AWC}_j$ (mm) | $\text{AWC}$ acum. (mm) |
+|---|---:|---:|---:|---:|---:|---:|
+| `0-5 cm` | 50 | 0.33359 | 0.19481 | 0.13879 | 6.939 | 6.94 |
+| `5-15 cm` | 100 | 0.33247 | 0.19448 | 0.13799 | 13.799 | 20.74 |
+| `15-30 cm` | 150 | 0.33068 | 0.19610 | 0.13459 | 20.188 | 40.93 |
+| `30-60 cm` | 300 | 0.32765 | 0.21021 | 0.11745 | 35.234 | **76.16** (`0-60 cm`) |
+| `60-100 cm` | 400 | 0.32684 | 0.21426 | 0.11259 | 45.034 | **121.19** (`0-100 cm`) |
+| `100-200 cm` | 1 000 | 0.32973 | 0.21765 | 0.11208 | 112.080 | **233.27** (`0-200 cm`, $z_{r,i}$) |
+
+- **Verificacion de suma ($z_{r,i} = 2\,000\text{ mm}$):** $6.939 + 13.799 + 20.188 + 35.234 + 45.034 + 112.080 = \mathbf{233.27\text{ mm}}$. El detalle completo de las 36 capas esta en `resultados/suelos/suelos_capas_unidades_fonce.csv` y el ejemplo paralelo de `24027040` Mogoticos (`213.96 mm`) en `resultados/suelos/ejemplo_calculo_awc_24027040.md`.
+- **Figuras y tablas de F3:** `resultados/suelos/suelos_unidades_fonce.csv`, `resultados/suelos/suelos_capas_unidades_fonce.csv`, `resultados/suelos/comparacion_camels_col.csv`, `resultados/suelos/fig_mapa_unidades_awc.png`.
+
 ---
 
 ## 2. Modulo B: Fisica de suelos con Rosetta H3, Darcy paso a paso y acuifero libre ($S_y$)
@@ -33,6 +51,7 @@ Con las 36 capas reales (`6 unidades x 6 profundidades`) de SoilGrids (`codigo/3
    - *Flujo vertical no saturado (`5-15 cm` a `30-60 cm`, $\Delta z = 35\text{ cm}$):* $q_z$ pasa de `0.015 mm/dia` en condicion seca ($\psi_1=-10\,000$, $\psi_2=-15\,000\text{ cm}$) a `2.332 mm/dia` en drenaje gravitacional ($\psi=-330\text{ cm}$) y `155.316 mm/dia` en frente humedo ($\psi_1=-30\text{ cm}$).
    - *Flujo lateral saturado en ladera ($q_{\text{lat}} = K_s \sin\beta$):* entre `36.9–77.6 mm/dia` a $5^\circ$ y `179.1–376.5 mm/dia` a $25^\circ$.
 4. **Actividad 3 del Modulo B — Acuifero libre ($S_y$) y velocidad real en poros ($v = j/n_e$):** en la capa `100-200 cm` de `24027040` ($K_s = 0.4239\text{ m/dia}$, $\theta_s = 0.5250$, $\theta_{CC,\text{SG}} = 0.3424 \Rightarrow S_y \approx n_e = 0.1826$), para una seccion de $500\text{ m}^2$, $L = 200\text{ m}$ y $\Delta H = 10\text{ m}$ ($i = 0.050$), el caudal saturado es **$Q = 10.60\text{ m}^3/\text{dia}$**; un descenso freatico de $-0.50\text{ m}$ en $1\text{ km}^2$ libera **$-91\,295\text{ m}^3$** (`91.3 mm`); y la velocidad real en poros ($v = 0.11607\text{ m/dia}$) es **$5.48\times$ mayor** que la velocidad aparente de Darcy ($j = 0.02119\text{ m/dia}$).
+- **Figuras y tablas de Modulo B:** `resultados/modulo_b/rosetta_parametros_capas.csv`, `resultados/modulo_b/contraste_rosetta_vs_soilgrids.csv`, `resultados/modulo_b/mecanismos_escorrentia_lluvia.csv`, `resultados/modulo_b/darcy_paso_a_paso_24027040.md`, `resultados/modulo_b/fig_curvas_retencion_theta_psi.png`, `resultados/modulo_b/fig_conductividad_k_theta.png`, `resultados/modulo_b/fig_contraste_rosetta_soilgrids.png` y `resultados/modulo_b/fig_mecanismos_ks_vs_lluvia.png`.
 
 ---
 
@@ -51,6 +70,7 @@ Con `codigo/35_m4b_calibracion_y_act4.py` (`H22`) se calibro en V1 (`1999–2010
 | `M4b_lambda_hom_FCLP` | 2.1578 | 463.40 | 0.5912 | 0.5993 | 0.6270 | 0.6461 | 0.6823 | 0.6880 | -6.87 | 1 086.8 | 0.7413 |
 
 **Hallazgo de Seccion 6.4:** escalar `FC_i` con $\lambda^* = 2.1578$ recupera el ajuste de estiaje en validacion (`B_logNSE` sube de `0.6109` a `0.6801`, practicamente igualando a `M4a_V1` `0.6804`). Sin embargo, al contrastar `M4b_lambda_V1` contra su contraparte homogenea (`FC_hom = 463.40 mm`), las metricas difieren en menos de `0.0022` (siendo incluso levemente superior la version homogenea), lo que confirma que la variabilidad moderada de $\text{AWC}_i$ entre las 6 unidades ($\pm 10\,\%$) no produce ganancia neta frente a la agregacion espacial en San Gil.
+- **Figuras y tablas de M4a/M4b ($\lambda^*$):** `resultados/m4/coberturas_mapbiomas_unidades.csv`, `resultados/m4/comparacion_m2_m4a_m4b.csv`, `resultados/m4/parametros_m4b_lambda.csv`, `resultados/m4/barrido_lambda_m4b.csv`, `resultados/m4/comparacion_m4b_lambda_vs_m4a_hom.csv`, `resultados/m4/fig_hidrogramas_m2_m4a_m4b.png`, `resultados/m4/fig_dispersion_m2_m4a_m4b.png`, `resultados/m4/fig_metricas_m2_m4a_m4b.png` y `resultados/m4/fig_m4b_lambda_calibracion.png`.
 
 ---
 
@@ -69,6 +89,7 @@ Bajo identica lluvia $P(t)$, $ET_p(t)$ de la cuenca (`1999–2022`), iguales `be
 
 - **Control de `FC`:** controla la particion lluvia-evaporacion/recarga en el tanque $SM$; aumentar `FC` de `150` a `650 mm` incrementa $E$ (`+21.6 mm/ano`), reduce $Q/P$ (`0.5840 -> 0.5728`), amortigua los picos (`q_max: 16.93 -> 13.59 mm/d`) y sostiene el estiaje (`q_p05: 0.769 -> 1.036 mm/d`).
 - **Control de `PERC`:** actua exclusivamente aguas abajo de $SM$ (dejando invariantes `SM_medio = 201.9 mm` y `E = 982.1 mm/ano`), pero redistribuye radicalmente el flujo entre respuesta rapida y lenta (`qb/q: 0.1325 -> 0.8965` al pasar `PERC` de `0.5` a `6.0 mm/d`).
+- **Figuras y tablas de Actividad 4:** `resultados/actividad4/comparacion_act4_suelos_y_oat.csv`, `resultados/actividad4/series_act4_suelos_controlados.csv`, `resultados/actividad4/fig_act4_suelos_hidrogramas_sm.png`, `resultados/actividad4/fig_act4_perturbacion_oat_fc_perc.png`, y contraste espacial por unidad en `resultados/f8/actividad4_unidades_m4a_m4b.csv` y `resultados/f8/fig_actividad4_unidades.png`.
 
 ---
 
@@ -100,3 +121,5 @@ Con `codigo/36_f8_balances_validacion_firmas.py` (`H23`) se verifico el cierre e
 | `M4b_lambda_V1` | 3.2573 | 0.9016 | 2.7764 | 7.0250 | 13.483 | 0.5261 | 0.6429 | 1.4407 | 0.9644 | 0.0854 |
 
 En validacion (`2011–2022`), `M2_NASH` y `M4a_NASH` reproducen el caudal medio y el coeficiente de escorrentia $Q/P$ con error $< 0.3\,\%$, mientras `M4b_lambda_V1` subestima `Q/P` en `-6.8 %` por la mayor $E$ de `LP_i`. Los tres modelos sobreestiman el `BFI` (`0.632–0.643` vs `0.593`) y la autocorrelacion diaria `r1` (`0.961–0.964` vs `0.800`), a la vez que subestiman `Q_max`, `Q_P95` y la pendiente central `S_FDC_ln`, y duplican la tasa de recesion seca mediana (`k_rec = 0.0854–0.0857 /d` vs `0.0377 /d` observado), lo que evidencia que el acuifero real descarga mas lento en estiaje que el tanque lento calibrado (`k2 ~ 0.082 /d`).
+
+- **Figuras, series y tablas de F8:** `resultados/f8/balances_episodios_f8.csv` (3 episodios cerrados), `resultados/f8/episodios_almacenamientos_f8.csv`, `resultados/f8/series_validacion_2011_2022_f8.csv` (serie diaria `2011–2022` de `SM/FC`, `SUZ`, `SLZ`, `q0`, `q1`, `q2`), `resultados/f8/firmas_validacion_2011_2022_f8.csv`, `resultados/f8/fig_episodios_almacenamientos_f8.png`, `resultados/f8/fig_validacion_2011_2022_f8.png` y `resultados/f8/fig_firmas_validacion_2011_2022_f8.png`.
