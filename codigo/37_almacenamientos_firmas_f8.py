@@ -221,7 +221,7 @@ def graficar(df_act4, df_agg, df_m1, forz_c, q_obs, df_firmas, series_fdc):
     x = np.arange(len(a4_a))
     w = 0.35
     axes[0].bar(x - w / 2, a4_a["rendimiento_L_s_km2"], width=w, label="M4a_NASH", color="#1b9e77")
-    axes[0].bar(x + w / 2, a4_b["rendimiento_L_s_km2"], width=w, label="M4b_V1", color="#d95f02")
+    axes[0].bar(x + w / 2, a4_b["rendimiento_L_s_km2"], width=w, label="M4b sin escalar (FC = AWC)", color="#d95f02")
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(a4_a["unidad_id"], rotation=20)
     axes[0].set_ylabel("Rendimiento especifico (L/s/km2)")
@@ -229,7 +229,7 @@ def graficar(df_act4, df_agg, df_m1, forz_c, q_obs, df_firmas, series_fdc):
     axes[0].legend()
 
     axes[1].bar(x - w / 2, a4_a["E_mm_ano"], width=w, label="M4a_NASH", color="#1b9e77")
-    axes[1].bar(x + w / 2, a4_b["E_mm_ano"], width=w, label="M4b_V1", color="#d95f02")
+    axes[1].bar(x + w / 2, a4_b["E_mm_ano"], width=w, label="M4b sin escalar (FC = AWC)", color="#d95f02")
     axes[1].set_xticks(x)
     axes[1].set_xticklabels(a4_a["unidad_id"], rotation=20)
     axes[1].set_ylabel("ET real E_i (mm/ano)")
@@ -249,7 +249,8 @@ def graficar(df_act4, df_agg, df_m1, forz_c, q_obs, df_firmas, series_fdc):
         ax_q.plot(q_ep.index, q_ep.values, color="black", linewidth=1.3, label="Q_obs")
         for mod in ["M2_NASH", "M4a_NASH", "M4b_V1"]:
             ax_q.plot(df_agg.loc[ini:fin].index, df_agg.loc[ini:fin, f"{mod}_q_total"],
-                      color=colores[mod], linewidth=1.1, label=mod)
+                      color=colores[mod], linewidth=1.1,
+                      label="M4b sin escalar (FC = AWC)" if mod == "M4b_V1" else mod)  # no es M4b con lambda (script 38)
         ax_q.set_title(f"{titulo}\n({ini} a {fin})")
         ax_p = ax_q.twinx()
         ax_p.bar(p_ep.index, p_ep.values, color="steelblue", alpha=0.25, width=0.8)

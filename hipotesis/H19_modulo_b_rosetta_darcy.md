@@ -20,3 +20,5 @@ Que resultado me haria cambiar de idea:
 2. **Parte 2 (confirmada):**
    - $K_s$ disminuye de 855.5-968.0 mm/dia (0-5 cm) a 525.0-626.0 mm/dia (30-60 cm; razon $1.49\text{--}1.63\times$) y 395.6-462.4 mm/dia (100-200 cm).
    - Ningun dia de 1998-2022 en IMERG (max 104.3 mm/dia) ni en pluviometros depurados (max 135.0 mm/dia; P99 30.8-51.1 mm/dia) supera $K_s$ superficial, descartando escorrentia hortoniana generalizada a escala diaria y respaldando flujo subsuperficial y saturacion variable (Dunne).
+
+Nota al unir (13 dic, Claude): con la depuracion final de pluviometros (D-PL5, Encino fuera) el maximo diario es 114.8 mm/dia (`resultados/modulo_b/mecanismos_escorrentia_lluvia.csv`); el 135.0 de arriba era de la version del 7 dic. La conclusion no cambia (Ks superficial 855-968 mm/dia).
