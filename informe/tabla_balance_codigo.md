@@ -1,5 +1,3 @@
-\borradorIA
-
 # Ecuaciones de balance por compartimento y donde se implementan (3A, esquema de compartimentos)
 
 Lineas segun la rama de M2 (`claude/project-thread-z3crla`, commit db4bbb3); hay que revisarlas si el codigo cambia.
