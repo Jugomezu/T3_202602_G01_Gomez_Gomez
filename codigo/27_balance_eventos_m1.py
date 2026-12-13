@@ -21,6 +21,7 @@ import pandas as pd
 import forzantes as f
 from balance import residuo_diario, resumen
 
+ANIO_CALENTAMIENTO = 1998
 N_EVENTOS = 10
 SEPARACION_MINIMA_DIAS = 10  # dos eventos no pueden tener su dia pico a menos de esto
 DIAS_ANTES, DIAS_DESPUES = 2, 7
@@ -45,6 +46,9 @@ def buscar_dias_pico(P_mm_dia):
     """Posiciones de los N dias de mayor lluvia, de mayor a menor, sin dos picos a menos de SEPARACION_MINIMA_DIAS."""
     picos = []
     for posicion in np.argsort(-P_mm_dia.to_numpy()):
+        # el ano de calentamiento (1998) no se usa: el estado S aun no se ha estabilizado (D-M1g)
+        if P_mm_dia.index[posicion].year == ANIO_CALENTAMIENTO:
+            continue
         if all(abs(posicion - otro) >= SEPARACION_MINIMA_DIAS for otro in picos):
             picos.append(int(posicion))
         if len(picos) == N_EVENTOS:
