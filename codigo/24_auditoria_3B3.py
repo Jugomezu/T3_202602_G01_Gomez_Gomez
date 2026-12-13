@@ -12,6 +12,10 @@ solo vuelve a simular con los parametros YA guardados en resultados/ y revisa ar
   R6  ecuaciones sin modificar                    -> caso base del Lab (3A.3) a mano contra paso_m1
   R9  unidades                                    -> q = 86.4 Q / A a mano en un dia, y ETp contra la T2
 
+M4  M4a y M4b (Andrea Gomez Mahecha), agregado al unir su rama (13 dic) por una sesion que no programo M4:
+    pesos = areas, forzantes de las unidades suman la de la cuenca, sin Q en el simulador, re-simulacion contra
+    series y metricas guardadas, lambda calibrado solo en el bloque A, estados fisicos y balance por unidad desde el CSV.
+
 R7 (datos) y R8 (rangos y semillas) se revisan con git y SHA-256; estan en auditoria/auditoria_F4.md.
 
 Uso: python codigo/24_auditoria_3B3.py
@@ -308,6 +312,90 @@ def decisiones_m1(fz):
            list(ev.dia_pico) == mis_picos and ventana_ok and en_1998 == 0)
 
 
+# ---------------------------------------------------------------- M4a y M4b (Andrea Gomez Mahecha)
+def auditoria_m4(fz):
+    m4 = importlib.import_module("36_modelos_m4a_m4b")
+    cob = pd.read_csv(RES / "m4/coberturas_mapbiomas_unidades.csv", dtype={"unidad_id": str})
+    forz_u = pd.read_csv(RES / "forzantes_unidades/forzantes_diarias_unidades.csv", parse_dates=["fecha"],
+                         dtype={"unidad_id": str})
+
+    # Pesos: A_i / A con el area del poligono de la cuenca (2098.85 km2), y suman 1
+    area_total_km2 = f.area_cuenca_km2()
+    dif_peso = float(np.abs(cob.peso - cob.area_km2 / area_total_km2).max())
+    anotar("M4", "pesos de las 6 unidades = A_i / A y suman 1",
+           f"suma {cob.peso.sum():.6f}; areas {cob.area_km2.sum():.2f} vs {area_total_km2:.2f} km2; "
+           f"max |peso - A_i/A| = {dif_peso:.1e}", abs(cob.peso.sum() - 1) < 1e-5 and dif_peso < 1e-4)
+
+    # La lluvia y la ETp de las unidades, ponderadas por area, dan la de la cuenca que usan M1 y M2
+    ancho_p = forz_u.pivot(index="fecha", columns="unidad_id", values="p_mm")[cob.unidad_id]
+    ancho_e = forz_u.pivot(index="fecha", columns="unidad_id", values="etp_mm")[cob.unidad_id]
+    p_pond = ancho_p.to_numpy() @ cob.peso.to_numpy()
+    e_pond = ancho_e.to_numpy() @ cob.peso.to_numpy()
+    dif_p_anual = (p_pond.mean() - fz.P.reindex(ancho_p.index).mean()) * 365.25
+    dif_e_anual = (e_pond.mean() - fz.ETp.reindex(ancho_e.index).mean()) * 365.25
+    anotar("M4", "sum_i (A_i/A) P_i y ETp_i contra la P y ETp de cuenca de M1/M2 (media anual)",
+           f"P {p_pond.mean() * 365.25:.0f} vs {fz.P.mean() * 365.25:.0f} mm/ano (dif {dif_p_anual:+.0f}); "
+           f"ETp dif {dif_e_anual:+.0f} mm/ano", abs(dif_p_anual) < 0.02 * fz.P.mean() * 365.25
+           and abs(dif_e_anual) < 0.02 * fz.ETp.mean() * 365.25)
+
+    # R1 para M4: el ciclo por unidad y el semidistribuido no tienen argumento de caudal
+    firmas = {fn.__name__: list(inspect.signature(fn).parameters)
+              for fn in (m4.correr_unidad_con_paso_m2, m4.correr_semidistribuido)}
+    con_q = {n: a for n, a in firmas.items() if any("obs" in x or x in ("Q", "q") for x in a)}
+    anotar("M4", "R1: argumentos de caudal en el simulador de M4", f"{len(con_q)} funciones con argumento de caudal",
+           not con_q)
+
+    # R2 para M4: re-simular con los parametros guardados y comparar serie y metricas guardadas
+    par_v1, _ = m4.leer_parametros_m2(RES / "m2/calibracion_V1.csv")
+    par_nash, nash_par = m4.leer_parametros_m2(RES / "m2/calibracion_NASH.csv")
+    comp = pd.read_csv(RES / "m4/comparacion_m2_m4a_m4b.csv").set_index("modelo")
+    guardadas = pd.read_csv(RES / "m4/series_agregadas_m2_m4a_m4b.csv", parse_dates=["fecha"], index_col="fecha")
+    q_obs = f.q_obs_mm()
+    lam_tabla = pd.read_csv(RES / "m4/parametros_m4b_lambda.csv", dtype={"unidad_id": str}).set_index("unidad_id")
+    lam = float(lam_tabla.lambda_opt_V1.iloc[0])
+    casos = {"M4a_NASH": ({u: par_nash for u in cob.unidad_id}, nash_par),
+             "M4b_V1": ({u: {**par_v1, "FC": float(r.FC_awc200cm_mm), "LP": float(r.LP_m4b)}
+                         for u, r in cob.set_index("unidad_id").iterrows()}, None)}
+    for nombre, (par_u, npar) in casos.items():
+        agg, _, bal = m4.correr_semidistribuido(forz_u, cob, par_u, nash_par=npar)
+        dif_serie = float(np.abs(agg.q_total.to_numpy() - guardadas[f"{nombre}_q_total"].to_numpy()).max())
+        m_b = metricas_todas(agg.q_total.loc["2011":"2022"], q_obs.reindex(agg.index).loc["2011":"2022"])
+        dif_nse = abs(m_b["NSE"] - comp.loc[nombre, "B_NSE"])
+        anotar("M4", f"R2: {nombre} re-simulado contra la serie y el NSE de B guardados",
+               f"serie max |dif| {dif_serie:.1e} mm/dia (CSV con 5 decimales); NSE B {m_b['NSE']:.4f} vs "
+               f"{comp.loc[nombre, 'B_NSE']:.4f}; balance cierra {bal['cierra']}",
+               dif_serie < 1e-4 and dif_nse < 1e-3 and bal["cierra"])
+
+    # R3 para M4b: lambda es optimo en A (NSE de A baja a ambos lados) y su NSE de B no se uso al elegirlo
+    def nse_a(lam_prueba):
+        par_u = {u: {**par_v1, "FC": lam_prueba * float(r.FC_awc200cm_mm), "LP": float(r.LP_m4b)}
+                 for u, r in cob.set_index("unidad_id").iterrows()}
+        agg, _, _ = m4.correr_semidistribuido(forz_u, cob, par_u)
+        return nse(agg.q_total.loc["1999":"2010"].to_numpy(), q_obs.reindex(agg.index).loc["1999":"2010"].to_numpy())
+    n_menos, n_opt, n_mas = nse_a(lam - 0.05), nse_a(lam), nse_a(lam + 0.05)
+    anotar("M4", "R3: lambda calibrado solo con el bloque A (1999-2010) y es maximo local de NSE_A",
+           f"lambda {lam:.4f}: NSE_A {n_menos:.5f} / {n_opt:.5f} / {n_mas:.5f} (lambda -0.05 / opt / +0.05)",
+           n_opt >= n_menos and n_opt >= n_mas)
+
+    # R4 y R5 para M4: estados fisicos y balance por unidad desde el CSV guardado (continuidad S(t-1))
+    uni = pd.read_csv(RES / "m4/series_unidades_m4a_m4b.csv", parse_dates=["fecha"], dtype={"unidad_id": str})
+    negativos = int((uni[["SM", "U", "L", "T", "E", "q_total"]] < -1e-12).to_numpy().sum())
+    fc_por = {("M4b_V1", u): float(r.FC_awc200cm_mm) for u, r in cob.set_index("unidad_id").iterrows()}
+    fc_por.update({("M4b_NASH", u): v for (_, u), v in fc_por.items()})
+    sobre_fc = 0
+    max_res = 0.0
+    for (modelo, u), g in uni.groupby(["modelo", "unidad_id"]):
+        fc = fc_por.get((modelo, u), par_nash["FC"] if "NASH" in modelo else par_v1["FC"])
+        sobre_fc += int((g.SM > fc + 1e-9).sum())
+        s_fin = (g.SM + g.U + g.L + g["T"]).to_numpy()   # g["T"]: agua en la cascada (g.T seria la transpuesta)
+        s_ini = np.r_[np.nan, s_fin[:-1]]
+        res = residuo_diario([g.P.to_numpy()], [g.E.to_numpy(), g.q_total.to_numpy()], s_ini, s_fin)[1:]
+        max_res = max(max_res, float(np.abs(res).max()))
+    anotar("M4", "R4/R5: estados >= 0, SM_i <= FC_i y balance por unidad desde el CSV (24 series)",
+           f"{negativos} valores negativos; {sobre_fc} dias con SM > FC; max |residuo| {max_res:.1e} mm/dia",
+           negativos == 0 and sobre_fc == 0 and max_res < TOL_CSV_MM * 10)
+
+
 def main():
     fz = forzantes()
     decisiones_m1(fz)
@@ -317,6 +405,7 @@ def main():
     riesgo_4_5(fz)
     riesgo_6()
     riesgo_9(fz)
+    auditoria_m4(fz)
     SALIDA.mkdir(parents=True, exist_ok=True)
     tabla = pd.DataFrame(filas)
     tabla.to_csv(SALIDA / "auditoria_3B3.csv", index=False)
