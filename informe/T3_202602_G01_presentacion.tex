@@ -142,6 +142,7 @@ S' &= W - E - q
 \item $S_c$ es un \textbf{umbral} de ET (con $W \ge S_c$, $E = ET_p$), no una capacidad.
 \item Lab 3A.3: Juan predijo que bajar $S_c$ bajaba $E$; la hoja dio $E$ de 4.51 a \dato{13.48~mm}. Ah\'i se entendi\'o el umbral.
 \item Orden (3A.2): lluvia antes que ET; pesa m\'as en \'epoca seca ($E$ 2 $\to$ 1.6~mm).
+\item Rangos f\'isicos (D-M1h): $S_c$ 30--800~mm, $k$ 0.005--0.99/d; fijados despu\'es de la 1.\textsuperscript{a} calibraci\'on (declarado), mismo \'optimo.
 \end{itemize}
 \end{frame}
 
@@ -189,7 +190,7 @@ Juan calcul\'o 2 d\'ias a mano: los 20 valores coinciden con el c\'odigo y el ba
 \item Borrar o permutar $Q_{obs}$ $\Rightarrow$ misma serie simulada.
 \item Mutaci\'on de control ($q_r$ +1\,\%) s\'i la detecta el balance.
 \item Hallazgos: H1 comentario FC 20--800 (corregido), H2 balance no independiente en scripts de calibraci\'on, H3 semillas
-  (3 semillas, \textbf{mismo \'optimo}), H4 $X$ nunca ocurre, H5 nombre de carpeta.
+  (3 semillas, \textbf{mismo \'optimo}), H4 $X$ nunca ocurre, H5 nombre de carpeta. Semillas oficiales sin cambiar tras ver resultados (D-SEM1).
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -248,7 +249,7 @@ H01 (M1) rechazada: $k$ lento para sostener el BFI de 0.6. H10 rechazada: M2 mej
 \begin{itemize}
 \item M1 y M2 dejan el 1\,\% de d\'ias m\'as altos en \dato{54\,\%} del observado.
 \item FC = \textbf{800~mm (el tope)} en V1--V4; las ra\'ices dan $\le$ 600~mm. No se subi\'o el tope (D-M2a).
-\item Con KGE FC = 123~mm; con Nash 506~mm; ajuste parecido.
+\item Con KGE FC = 123~mm; con Nash 506~mm; ajuste parecido. Con la semilla 42: V4 800$\to$260, KGE 123$\to$313, Nash 506$\to$800~mm, NSE igual ($<$ 0.005).
 \item $X$ nunca ocurre: FC solo act\'ua v\'ia $SM/FC$.
 \item $\Rightarrow$ buen NSE global con FC en el tope = \textbf{compensaci\'on de errores}; FC no es la capacidad del suelo.
 \end{itemize}
@@ -312,11 +313,12 @@ BFI (Lyne--Hollick) & 0.593 & 0.611 & 0.645 & 0.639 \\
 \column{0.42\textwidth}
 \small
 \begin{itemize}
-\item 2\,000 juegos (hipercubo latino, semilla 42); aceptable si NSE A a $<$ 0.06 del \'optimo.
+\item 2\,000 juegos (hipercubo latino); aceptable si NSE A a $<$ 0.06 del \'optimo.
 \item Pasan \dato{61} (3.6\,\%); con 200\,000: 5\,069 (3.0\,\%).
 \item FC aceptable de \dato{54 a 791~mm} con caudales casi iguales: el caudal diario \textbf{no identifica} el tama\~no del suelo.
 \item $k_1$ el mejor identificado; SM la envolvente m\'as ancha.
-\item Envolventes 5--95\,\% de juegos aceptables: \textbf{no} son intervalos de confianza.
+\item Semilla 42: otro FC en V4, KGE y Nash con NSE igual.
+\item Envolventes 5--95\,\%: de juegos aceptables, sin probabilidad asociada.
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -369,7 +371,7 @@ $\Delta V = S_y A \Delta h$; cuatro preguntas de generaci\'on de escorrent\'ia. 
 \end{enumerate}
 \vspace{0.3em}
 \pendiente{Recomendaci\'on final (decide Juan)}{Candidata: \textbf{M2 con cascada de Nash}, con sus propias m\'etricas:
-NSE B 0.66, KGE B 0.72, FC = 506~mm dentro del rango f\'isico, ET real m\'as cercana a Budyko--Fu. Salvo que M4b resulte mejor.}
+NSE B 0.66, KGE B 0.72, ET real m\'as cercana a Budyko--Fu. Se sostiene con la semilla 42, aunque su FC no (506$\to$800~mm). Salvo que M4b resulte mejor.}
 \end{frame}
 
 %---------------------------------------------------------------------

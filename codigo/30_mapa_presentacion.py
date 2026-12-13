@@ -5,7 +5,7 @@ Solo dibuja datos que ya estan en `datos/`; no calcula ninguna cifra nueva.
 Salida: figuras/mapa_cuenca.pdf y .png, y figuras/firmas_ciclo_presentacion.png (panel de ciclo mensual de la
 figura de firmas del script 26, recortado para la diapositiva).
 
-Uso: python codigo/29_mapa_presentacion.py
+Uso: python codigo/30_mapa_presentacion.py
 """
 from pathlib import Path
 
