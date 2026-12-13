@@ -21,3 +21,16 @@ Fecha y autor: 2026-12-12, Andrea Gomez Mahecha
 1. Que $\lambda$ optimo en V1 quede fuera del rango `[2.0, 4.5]`, o que `M4b(lambda)` empeore `B_logNSE` o `B_NSE` respecto a `M4b_V1` sin escalar (`0.6109` / `0.6436`).
 2. Que la brecha en `B_NSE` o `B_KGE` entre `M4b(lambda)` distribuida y `M4b_hom` ($FC_{\text{hom}}$) supere `0.02`.
 3. Que en la comparacion controlada de `paso_m2`, al perturbar `PERC` se alteren $SM$ o $E$, o que al aumentar `FC` aumenten $Q/P$ o los caudales maximos.
+
+## Contraste con los resultados (2026-12-12)
+
+1. **Calibracion de $\lambda$ en V1 y contraste frente a M4a y version homogenea (confirmada en rango y cercania a homogeneo; matiz en valor de $\lambda^*$):**
+   - El optimo en V1 (`1999-2010`) fue **$\lambda^* = 2.1578$** (`FC_ponderado = 463.40 mm`), dentro del rango `[2.0, 4.5]` esperado aunque por debajo de `~3.7` porque `LP_i` de MapBiomas (`LP_ponderado = 0.5912 < 0.7509` de `M2_V1`) incrementa la evapotranspiracion (`E = 1085.4` vs `983.5 mm/ano` en `M4a_V1`), por lo que el optimizador requiere menos `FC` para no sobreamortiguar el caudal.
+   - En validacion B (`2011-2022`), `M4b_lambda_V1` mejora frente a `M4b_V1_sin_escalar` en `B_NSE` (`0.6436 -> 0.6453`) y especialmente en estiaje `B_logNSE` (`0.6109 -> 0.6801`, igualando practicamente a `M4a_V1` `0.6804`), aunque con `B_KGE = 0.6879` y `B_PBIAS = -6.82 %` por la mayor $E$ asociada a `LP_i`.
+   - Frente a la version homogenea (`FC_hom = 463.40 mm`), `M4b_lambda_V1` (`B_NSE = 0.6453`, `B_logNSE = 0.6801`, `B_KGE = 0.6879`) es practicamente indistinguible de `M4b_lambda_hom_FC` (`0.6459`, `0.6810`, `0.6880`) y `M4b_lambda_hom_FCLP` (`0.6461`, `0.6823`, `0.6880`), con diferencias `< 0.0022`, confirmando que el contraste espacial moderado de `AWC_i` ($\pm 10\,\%$) no supera a la agregacion homogenea en San Gil.
+
+2. **Actividad 4 — comparacion controlada con `paso_m2` y perturbacion OAT (confirmada):**
+   - **Andisol profundo (`FC=450 mm`, `PERC=4.5 mm/d`) vs. Arcilloso/somero (`FC=190 mm`, `PERC=1.5 mm/d`):** el Andisol produce menor varianza (`CV_q = 0.5376` vs `0.6348`), picos mas amortiguados (`q_max = 14.07` vs `16.47 mm/d`, `q_p95 = 7.399` vs `8.085 mm/d`), mayor fraccion de flujo base (`qb/q = 0.8112` vs `0.3646`), estiaje mas sostenido (`q_p05 = 1.009` vs `0.736 mm/d`), menor cociente `q95/q5` (`7.33` vs `10.99`) y mayor `E` (`987.3` vs `973.3 mm/ano`).
+   - **Perturbacion OAT de `FC` (`150 -> 650 mm`, `PERC=3.0`):** `E` sube (`969.6 -> 991.2 mm/ano`), `Q/P` baja (`0.5840 -> 0.5728`), `q_max` cae (`16.93 -> 13.59 mm/d`), `q_p05` sube (`0.769 -> 1.036 mm/d`) y `CV_q` baja (`0.6307 -> 0.5394`).
+   - **Perturbacion OAT de `PERC` (`0.5 -> 6.0 mm/d`, `FC=320`):** `SM_medio` (`201.9 mm`), `SM/FC` (`0.6309`) y `E` (`982.1 mm/ano`) permanecen exactamente invariantes; `qb/q` pasa de `0.1325` a `0.8965`, `q_p05` sube de `0.653` a `0.955 mm/d` y `CV_q` baja de `0.6062` a `0.5414`. Todos los balances cierran con residuo maximo `<= 2.15e-13 mm`.
+
