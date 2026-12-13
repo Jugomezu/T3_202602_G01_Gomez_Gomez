@@ -1,7 +1,7 @@
 """Calibracion de M2 con cascada de Nash sobre qr (hipotesis H15): 8 parametros (los 6 de M2 + n y k de la cascada).
 
 Mismo diseno que V1 (13_calibrar_m2.py): bloque A (1999-2010) calibra con NSE, bloque B (2011-2022) valida, 1998 es
-calentamiento, misma semilla (42, la de 13_calibrar_m2.py), mismo optimizador y mismos rangos (parametros/rangos_M2.csv, n_nash 1-6,
+calentamiento, misma semilla (20261206), mismo optimizador y mismos rangos (parametros/rangos_M2.csv, n_nash 1-6,
 k_nash 0.05-2 dias). Solo cambia el numero de parametros (8 en vez de 6): el presupuesto se mantiene en 10 por parametro.
 Exige hipotesis/H15_M2_Nash.md sin PENDIENTE y con commit (3B.2). Tambien calcula, para el contraste de H15, los picos
 (1 % de dias con caudal observado mas alto) como cociente simulado/observado medio, igual que 17_diagnostico_m2_v1.py.

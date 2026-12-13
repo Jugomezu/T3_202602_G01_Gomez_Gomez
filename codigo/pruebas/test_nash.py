@@ -43,7 +43,7 @@ def test_pulso_unitario_devuelve_los_pesos_y_conserva_masa():
 
 
 def test_balance_de_la_cascada_y_del_modelo_completo():
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(4)
     P = rng.exponential(8, 6000) * (rng.random(6000) < 0.6)
     sim = simular_m2_nash(P, rng.uniform(2, 5, 6000), PAR, n=2.5, k=1.2, SM0=100, U0=10, L0=60)
     cascada = residuo_diario([sim.qr], [sim.qr_t], sim.T_ini, sim["T"])
@@ -54,7 +54,7 @@ def test_balance_de_la_cascada_y_del_modelo_completo():
 
 
 def test_el_flujo_base_no_se_transita_y_el_volumen_no_cambia():
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(5)
     P = rng.exponential(8, 3000) * (rng.random(3000) < 0.6)
     sim = simular_m2_nash(P, np.full(3000, 3.0), PAR, n=2, k=1)
     assert np.allclose(sim.q_t - sim.qr_t, sim.qb, rtol=0, atol=1e-12)

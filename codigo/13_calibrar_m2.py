@@ -33,7 +33,7 @@ from balance import residuo_diario, resumen
 from metricas import kge, metricas_todas, nse
 from modelo_m2 import PARAMETROS, simular_m2
 
-SEMILLA = 42  # antes 20261206; Juan pidio semilla 42 en todo el repo (D-SEM1)
+SEMILLA = 20261206
 POBLACION_POR_PARAMETRO = 10     # popsize de scipy: 10 x 6 parametros = 60 juegos por generacion
 GENERACIONES_MAX = 200           # presupuesto maximo = 60 x (200 + 1) = 12 060 simulaciones
 TOLERANCIA = 1e-6

@@ -7,4 +7,4 @@ M1,ETp mayor que el agua,"S = 1, P = 0.5, ETp = 50 mm",E <= W = 1.5; S >= 0,"E =
 M2,ETp mayor que el agua,"SM = 1, U = L = 0, P = 0.5, ETp = 50 mm",E <= 1.5; todo >= 0,"E = 0.5357, SM = 0.9643, min = 0 mm",si
 M2,Mismo pulso en suelo seco y humedo,"P = 40 mm, SM = 0, 100 y 200 mm (FC = 200, beta = 2)","R = P (SM/FC)^beta: 0, 10 y 40 mm","seco: R = 0, SM = 40; medio: R = 10, SM = 130; humedo: R = 40, SM = 200",si
 M2,Percolacion cero,"50 dias, P = 10, ETp = 2, PERC = 0, L0 = 40 mm",D = 0; L(50) = 40 (1-k2)^50 = 14.5668 mm,max D = 0; L(50) = 14.5668 mm,si
-M2,Residuo de masa diario por compartimento,9000 dias de lluvia y ETp al azar (semilla 42),"|residuo| <= 1e-09 mm/dia en SM, U, L y total",max |residuo| (mm/dia): SM: 4.1e-14; U: 3.6e-15; L: 1.4e-14; total: 7.5e-14,si
+M2,Residuo de masa diario por compartimento,9000 dias de lluvia y ETp al azar (semilla 2),"|residuo| <= 1e-09 mm/dia en SM, U, L y total",max |residuo| (mm/dia): SM: 4.1e-14; U: 3.6e-15; L: 1.4e-14; total: 6.7e-14,si

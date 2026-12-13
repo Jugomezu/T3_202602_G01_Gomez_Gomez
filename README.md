@@ -66,14 +66,10 @@ _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
 
 | Script | Semilla | Uso |
 |---|---|---|
-| `codigo/10_calibrar_m1.py` | 42 | evolucion diferencial de M1 (V1); antes 20261205 (D-SEM1) |
-| `codigo/13_calibrar_m2.py` | 42 | evolucion diferencial de M2 (V1, V2, V3, V4, KGE); antes 20261206 (D-SEM1) |
-| `codigo/18_calibrar_m2_nash.py` | 42 | evolucion diferencial de M2 con cascada de Nash (8 parametros, H15); toma la de `13_calibrar_m2.py` |
+| `codigo/10_calibrar_m1.py` | 20261205 | evolucion diferencial de M1 (V1) |
+| `codigo/13_calibrar_m2.py` | 20261206 | evolucion diferencial de M2 (V1, V2, V3, V4, KGE) |
+| `codigo/18_calibrar_m2_nash.py` | 20261206 | evolucion diferencial de M2 con cascada de Nash (8 parametros, H15) |
 | `codigo/20_equifinalidad_m2.py` | 42 | hipercubo latino de 2000 juegos de M2 (H17; semilla escogida por Juan) |
-| `codigo/22_tabla_pruebas_fisicas.py` | 42 | serie de lluvia y ETp al azar para la prueba de balance de M2; antes 2 |
-| `codigo/pruebas/test_*.py` | 42 (y 43) | series al azar de las pruebas de M1, M2 y Nash; `test_m2.py` usa 42 y 43 para probar con dos series distintas; antes 1-5 |
-
-Comparacion de resultados antes y despues del cambio a 42: `resultados/semillas/comparacion_semilla42.csv` (D-SEM1).
 
 ## Fuentes de datos
 | Dato | Origen |
