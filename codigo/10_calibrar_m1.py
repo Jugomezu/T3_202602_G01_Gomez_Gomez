@@ -27,7 +27,7 @@ from balance import residuo_diario, resumen
 from metricas import metricas_todas
 from modelo_m1 import simular_m1
 
-SEMILLA = 20261205
+SEMILLA = 42  # antes 20261205; Juan pidio semilla 42 en todo el repo (D-SEM1)
 POBLACION_POR_PARAMETRO = 15     # popsize de scipy: 15 x 2 parametros = 30 juegos por generacion
 GENERACIONES_MAX = 300           # presupuesto maximo = 30 x (300 + 1) = 9 030 simulaciones
 TOLERANCIA = 1e-8                # criterio de convergencia: desviacion de la poblacion < tol x |media|

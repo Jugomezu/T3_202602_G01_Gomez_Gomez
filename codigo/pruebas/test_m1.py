@@ -27,14 +27,14 @@ def test_etp_mayor_que_el_agua_no_saca_agua_que_no_hay():
 
 
 def test_estados_nunca_negativos_con_forzante_extremo():
-    rng = np.random.default_rng(1)
+    rng = np.random.default_rng(42)
     P = rng.exponential(5, 3000) * (rng.random(3000) < 0.4)
     sim = simular_m1(P, rng.uniform(0, 20, 3000), k=0.99, Sc=10)
     assert (sim[["E", "q", "S"]] >= 0).all().all()
 
 
 def test_balance_cierra_cada_dia():
-    rng = np.random.default_rng(2)
+    rng = np.random.default_rng(42)
     P = rng.exponential(8, 5000) * (rng.random(5000) < 0.5)
     sim = simular_m1(P, rng.uniform(2, 5, 5000), k=0.05, Sc=200, S0=30)
     r = resumen(residuo_diario([sim.P], [sim.E, sim.q], sim.S_ini, sim.S))

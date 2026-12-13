@@ -80,7 +80,7 @@ def pruebas():
                       m2.D.max() == 0 and abs(m2.L.iloc[-1] - L_teorico_mm) < 1e-9))
 
     # 6. Residuo de masa diario por compartimento, con las series guardadas (fuera del paso)
-    rng = np.random.default_rng(2)
+    rng = np.random.default_rng(42)
     P = rng.exponential(8, 9000) * (rng.random(9000) < 0.6)
     m2 = simular_m2(P, rng.uniform(2, 5, 9000), PAR, SM0=100, U0=10, L0=60)
     residuos = {
@@ -90,7 +90,7 @@ def pruebas():
         "total": residuo_diario([m2.P], [m2.E, m2.q], m2.SM_ini + m2.U_ini + m2.L_ini, m2.SM + m2.U + m2.L),
     }
     texto = "; ".join(f"{t}: {np.abs(r).max():.1e}" for t, r in residuos.items())
-    filas.append(fila("M2", "Residuo de masa diario por compartimento", "9000 dias de lluvia y ETp al azar (semilla 2)",
+    filas.append(fila("M2", "Residuo de masa diario por compartimento", "9000 dias de lluvia y ETp al azar (semilla 42)",
                       f"|residuo| <= {TOL_MM:g} mm/dia en SM, U, L y total", f"max |residuo| (mm/dia): {texto}",
                       all(resumen(r)["cierra"] for r in residuos.values())))
     return pd.DataFrame(filas)
