@@ -76,14 +76,15 @@ par\'ametros con un solo registro de caudal diario?
 
 \textbf{Hip\'otesis.} Antes de cada experimento el equipo escribi\'o su predicci\'on con commit en \codigo{hipotesis/}
 (H01 para M1; H10 a H18 para M2: validaci\'on cruzada, a\~nos h\'umedos y secos, KGE, cascada de Nash, sensibilidad,
-equifinalidad y firmas). Cada resultado de la secci\'on~\ref{sec:resultados} se contrasta con la suya; los textos completos van en el
+equifinalidad y firmas; H19 a H23, de Andrea G\'omez Mahecha, para el m\'odulo B, M4a y M4b con la comparaci\'on 6.4,
+los episodios y la actividad 4). Cada resultado de la secci\'on~\ref{sec:resultados} se contrasta con la suya; los textos completos van en el
 anexo~\ref{anx:hipotesis}.
 
 \textbf{Alcance.} N\'ucleo: M1 (embalse lineal), M2 (HBV simplificado), M4a y M4b (HBV semidistribuido), cascada de Nash
 sobre el flujo r\'apido y las actividades 1 y 4 de 6.0A. M\'odulo de profundizaci\'on: B, suelos y flujo subsuperficial
 (actividades 2, 3 y 6 de 6.0A; decisi\'on D1 de Juan, 11 dic). No se hizo el bono M5.
 
-\hueco{Introducci\'on}{Juan revisa este borrador y agrega las hip\'otesis de M4a/M4b y de 6.4 cuando existan.}
+\hueco{Introducci\'on}{Juan revisa este borrador.}
 
 %=====================================================================
 \section{Datos y m\'etodos}
@@ -787,9 +788,14 @@ contra la lluvia diaria m\'axima.}
   errores, y as\'i se reporta. El par\'ametro mejor identificado es $k_1$.
 \end{enumerate}
 
-\hueco{Recomendaci\'on final}{Una sola configuraci\'on recomendada, con sus propias m\'etricas (no las de otra). Candidata a
-proponer a Juan: M2 con cascada de Nash (NSE B 0.66, KGE B 0.72, ET m\'as cercana a Budyko--Fu; la recomendaci\'on se sostiene
-con la semilla 42, aunque su FC no), salvo que M4b resulte mejor. Decide Juan.}
+\paragraph{Recomendaci\'on (D-REC1, decide Juan).} Se recomienda \textbf{M2 con cascada de Nash}, calibrado en V1 (A
+1999--2010) con la semilla 20261206. Sus propias m\'etricas en la validaci\'on B (2011--2022) son NSE 0.664, KGE 0.723,
+log-NSE 0.695 y sesgo de volumen $-0.2$\,\%, y su ET real (1\,009~mm/a\~no) es la m\'as cercana a Budyko--Fu
+(cuadros~\ref{tab:metricas}, \ref{tab:et_modelos} y~\ref{tab:m4}). M4a con Nash da lo mismo (diferencias $< 0.002$) con seis
+unidades en vez de una, as\'i que gana el modelo m\'as simple; M4b con $\lambda^*$ queda por debajo (NSE 0.646, KGE 0.688,
+sesgo $-6.8$\,\%). La recomendaci\'on no cambia con la semilla 42 (NSE casi igual), pero su FC s\'i (506 contra 800~mm), as\'i que
+el tama\~no del suelo de este modelo no se debe leer como una propiedad f\'isica. Sus l\'imites son los de toda la familia: deja
+los picos diarios en cerca de la mitad del observado y sobrestima el flujo base.
 
 \borradorIA
 \begin{enumerate}\setcounter{enumi}{4}
