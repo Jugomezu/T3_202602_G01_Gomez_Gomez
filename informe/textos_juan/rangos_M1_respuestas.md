@@ -3,3 +3,5 @@
 Sc (2026-12-13, 10:18 a. m.): "En primer lugar creo que Sc representa no solo la humedad del suelo sino también agua almacenada en otras partes, y es por eso que puede alcanzar valores mayores a los que podría alcanzar SM."
 
 Juan (mismo mensaje): "Oye no, sabes qué? Yo no sabía de esto, tengo que establacer limites yo mismo y después volveer a correr al modelo porque estos limites son muy generales y no me sirven"
+
+Sc, minimo y maximo (2026-12-13, 10:22 a. m., despues de la pregunta socratica de Claude sobre el agua al alcance de las raices): "Ok. El minimo son los 30mm que mencioné para SM y el máximo los 800mm, con la misma lógica que usé en ese entonces. Eso es lo que pueden tomar las raices según los valores que me diste de almacenamiento por metro de profundidad"
