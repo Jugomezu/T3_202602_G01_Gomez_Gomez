@@ -29,3 +29,16 @@ por lo que no tiene sentidorevisar el balance en cada paso, porque por definici�
 
 Agregado de Juan a c) (2026-12-07, 2:22 p. m.): "Es importante revisar el balance independientemente porque puede
 ayudar a atrapar errores en el modelo"
+
+## Interruptor de orden, 60 dias con tres lluvias (entrada del cuaderno de predicciones de Juan, 2026-12-10, 5:24 p. m.; copiada tal cual el 2026-12-13)
+
+Contexto: S0 40 mm; P 30 mm; ETp 4 mm/d; k 0.2
+
+Prediccion: "Prácticamente igual"
+
+Resultado: B · descarga primero (Q acumulado A 102.5 mm, B 106.7 mm)
+
+Explicacion: "La predicción se basaba en la premisa de que en los dos ordenes se está simulando el mismo escenario
+físico, y que entonces habiendo pasado tantos días la diferencia entre los dos escenarios sería despreciable.
+Adicionalmente el resultado que da nos parece que sigue siendo muy similar, pues la diferencia relativa es de menos de
+4.5%."

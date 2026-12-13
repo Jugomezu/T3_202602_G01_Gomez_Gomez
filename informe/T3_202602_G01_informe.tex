@@ -110,7 +110,9 @@ resumen as\'i (la tabla completa est\'a en \codigo{informe/insumos_seccion2.md})
   ponderada por \'area de Voronoi. Se usa \PM{} y no Hargreaves--Samani porque ya estaba calculada, contrastada en la T2 y
   usa radiaci\'on, viento y humedad, que importan en una cuenca limitada por energ\'ia.
 \item \textbf{Coberturas} de MapBiomas Colombia 2022 (36\,\% de bosque, seg\'un H01) para interpretar; el DEM ALOS de 12~m
-  est\'a en la T1 y no se copia (el n\'ucleo no lo usa). No hay nieve (la cuenca no llega a esa altura).
+  est\'a en la T1 y no se copia (el n\'ucleo no lo usa).
+\item \textbf{Nieve.} \juan{No hay nieve en la cuenca: no alcanza las alturas necesarias para tenerla en esta latitud} (va de
+  1\,580 a 3\,300~m seg\'un la T1). Por eso M2 se usa sin rutina de grado--d\'ia, como permite el enunciado (3.2).
 \end{itemize}
 
 \hueco{Suelos (secci\'on 2 y 6.0A act.~1)}{Textura, profundidad, capacidad de campo, punto de marchitez y conductividad
@@ -176,7 +178,11 @@ y no por energ\'ia.} Por qu\'e se revisa el balance aparte: \juan{dentro del pas
 por construcci\'on, as\'i que revisarlo con las mismas variables no prueba nada; revisarlo de forma independiente s\'i
 permite atrapar errores del modelo}. La verificaci\'on num\'erica de Juan
 ($S_c$ = 100~mm, $k$ = 0.2, $ET_p$ = 4~mm) da en un d\'ia h\'umedo ($W$ = 300~mm) $E$ = 4 en los dos \'ordenes y $q$ de
-59.2 a 60~mm; en un d\'ia seco ($W$ = 50~mm) $E$ baja de 2 a 1.6~mm y $q$ sube de 9.6 a 10~mm.
+59.2 a 60~mm; en un d\'ia seco ($W$ = 50~mm) $E$ baja de 2 a 1.6~mm y $q$ sube de 9.6 a 10~mm. En una corrida de 60 d\'ias con tres
+lluvias ($S_0$ = 40~mm, $P$ = 30~mm, $ET_p$ = 4~mm/d\'ia, $k$ = 0.2), Juan predijo que los dos \'ordenes dar\'ian pr\'acticamente lo
+mismo; descargar primero dio 106.7~mm de caudal acumulado contra 102.5~mm. Su lectura: \juan{la predicci\'on supon\'ia que los dos
+\'ordenes simulan el mismo escenario f\'isico y que, tras tantos d\'ias, la diferencia ser\'ia despreciable; la diferencia relativa,
+menor que 4.5\,\%, sigue siendo peque\~na}.
 
 \textbf{Laboratorio de un paso de M1 (3A.3).} Juan escribi\'o con commit sus predicciones para cuatro cambios sobre la
 tormenta del Lab~1 (50~mm, $S_0$ = 0, $ET_p$ = 2~mm/d\'ia, $k$ = 0.2, $S_c$ = 100~mm) y las verific\'o en
@@ -697,7 +703,10 @@ por energ\'ia.} La evidencia contradijo la predicci\'on y se corrigi\'o el texto
 
 \emph{Ejemplo 2: papel de $S_c$ en M1.} Predicci\'on de Juan antes de mover la hoja: al bajar $S_c$ de 100 a 20~mm \juan{se reduce
 $E$}. La hoja dio $E$ total de 4.51 a 13.48~mm, con $E = ET_p$ los d\'ias 1 a 4. El asistente se\~nal\'o la contradicci\'on y pidi\'o
-mirar esos d\'ias; a pedido de Juan explic\'o que $S_c$ es un umbral y no una capacidad (M1 no tiene tope). Conclusi\'on de Juan:
+mirar esos d\'ias; a pedido de Juan explic\'o que $S_c$ es un umbral y no una capacidad (M1 no tiene tope). Al fijar los rangos de
+M1 (13 dic) Juan volvi\'o a la idea y pregunt\'o si el modelo supone que toda la evaporaci\'on es transpiraci\'on; el asistente se\~nal\'o
+que en M1 $E$ es toda la ET (transpiraci\'on, evaporaci\'on del suelo e intercepci\'on), y $S_c$ qued\'o como umbral de la ET total,
+con las ra\'ices solo para acotar su rango. Conclusi\'on de Juan:
 \juan{predije que al bajar $S_c$ bajar\'ia $E$ porque le\'i
 $S_c$ como un almacenamiento, pero en realidad es el umbral de agua a partir del cual se evapora toda la $ET_p$}.
 
