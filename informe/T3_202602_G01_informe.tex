@@ -218,7 +218,8 @@ de calibraci\'on (y KGE \cite{gupta2009} en el experimento H14), con semilla fij
 con Nash) y presupuesto documentado: M1 hasta 300 generaciones de 30 juegos, sin pulido final (D-M1f); M2 hasta 200
 generaciones (cuadro~\ref{tab:parametros}). Para comprobar que el \'optimo no depende de la semilla, V1 de M1 y de M2 se
 repiti\'o con las semillas 20261211 y 20261212 (hallazgo H3 de la auditor\'ia, aprobado por Juan): las tres llegan al mismo
-\'optimo (cuadro~\ref{tab:semillas}). Se reportan NSE, KGE, PBIAS, MAE y log-NSE con un desplazamiento com\'un de
+\'optimo (cuadro~\ref{tab:semillas}). Las semillas oficiales no se cambiaron despu\'es de ver resultados (D-SEM1); la
+prueba con la semilla 42 en todas las calibraciones se reporta en la secci\'on~\ref{sec:equifinalidad}. Se reportan NSE, KGE, PBIAS, MAE y log-NSE con un desplazamiento com\'un de
 0.1~mm/d\'ia (D-M1d). Los estados iniciales salen de los par\'ametros ($S_0$ = 0; $SM_0$ = FC/2, $U_0 = L_0$ = 0), no del caudal.
 
 \textbf{Rangos de par\'ametros} (\codigo{parametros/rangos_M2.csv}, con commit antes de la primera calibraci\'on). El rango
@@ -229,8 +230,12 @@ posible; la expectativa de LP bajo va en la hip\'otesis); $\beta$, PERC, $k_1$ y
 (residencias de 1 a 100 d\'ias en U y de 3 a 1\,000 d\'ias en L, con $k_2 < k_1$). Para Nash, $n$ de 1 a 6 y $k_{Nash}$ de 0.05 a
 2~d\'ias: $n\,k_{Nash}$ cubre el tiempo de concentraci\'on de la T1 (3.7--10.2~h) y deja espacio para m\'as de un d\'ia.
 
-\hueco{Justificaci\'on f\'isica de rangos de M1}{\codigo{parametros/rangos_M1.csv} dice todav\'ia ``rango sugerido por el
-enunciado''; la raz\'on f\'isica la escribe el equipo (3B.1).}
+Los rangos de M1 los fij\'o el equipo con raz\'on f\'isica (D-M1h): $S_c$ de 30 a 800~mm, con el mismo argumento de
+ra\'ices que FC y margen porque $S_c$ representa tambi\'en agua guardada fuera del suelo que las plantas pueden usar si no est\'a muy
+profunda; $k$ de 0.005 a 0.99 1/d\'ia, con el m\'aximo menor que 1 porque el tiempo de concentraci\'on es menor que un d\'ia y el
+m\'inimo (residencia de unos 200 d\'ias) porque el Fonce no se seca en temporadas secas de 2 a 3 meses. Se declara que este cambio
+se hizo despu\'es de la primera calibraci\'on, que usaba los rangos del enunciado (10--1\,000~mm y 0.001--0.99); el \'optimo
+anterior cae dentro de los rangos nuevos y la recalibraci\'on con la misma semilla dio el mismo resultado.
 
 \subsection{Hip\'otesis registradas y auditor\'ia}
 \borradorIA
@@ -353,6 +358,21 @@ r\'apido U y lento L; (e) caudal observado, simulado y flujo base $q_b$.}
 \label{fig:series}
 \end{figure}
 
+\textbf{Balance de M1 por bloque y por evento.} \borradorIA
+El balance de M1 cierra por bloque y por evento (residuo $\le 2\times10^{-5}$~mm, cuadro~\ref{tab:eventos_m1}). Los eventos son
+los 10 d\'ias de mayor lluvia media separados al menos 10 d\'ias, con una ventana de 2 d\'ias antes a 7 despu\'es; no se eligen eventos del
+a\~no de calentamiento 1998 (D-M1g), por eso entran 2011-05-13 y 2017-06-11 en lugar de dos eventos de 1998. En casi todos los eventos
+el tanque gana agua ($\Delta S > 0$): solo sale como caudal entre 43 y 74\,\% de la lluvia del evento, y el resto se guarda y sale
+despu\'es en la recesi\'on. El pico simulado queda siempre por debajo del observado (5.7--11.8 contra 6.7--17.5~mm/d\'ia), la misma
+limitaci\'on que en M2.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Balance de masa de M1 V1 por bloque y por evento (\codigo{codigo/27_balance_eventos_m1.py}).}
+\label{tab:eventos_m1}
+\input{tablas/tab_eventos_m1.tex}
+\end{table}
+
 \hueco{Episodios 6.0}{An\'alisis de una crecida, una recesi\'on prolongada y una transici\'on seco--h\'umedo con balance por
 compartimento y por episodio, para M2 y otra configuraci\'on (M4b). Asignado a Andrea G\'omez Mahecha (F8) junto con M4b.}
 
@@ -388,8 +408,8 @@ altos en 54\,\% del observado (cuadro~\ref{tab:picos}) y sobrestiman los caudale
 (\juan{la hip\'otesis falla si M2 sigue sin reproducir los picos de caudal}) se cumple: H10 se rechaza. NSE
 en B qued\'o en 0.65, por debajo de lo esperado (0.75--0.8). PERC sali\'o alto, como se esperaba.
 
-\textbf{FC en el tope: compensaci\'on de errores.} FC qued\'o en 800~mm (el tope) en V1, V2, V3 y V4, sin importar los a\~nos de
-calibraci\'on, cuando la profundidad de ra\'ices sugiere a lo sumo 600~mm. No se subi\'o el tope despu\'es de ver el resultado
+\textbf{FC en el tope: compensaci\'on de errores.} FC qued\'o en 800~mm (el tope) en V1, V2, V3 y V4 con la semilla oficial, sin importar los
+a\~nos de calibraci\'on, cuando la profundidad de ra\'ices sugiere a lo sumo 600~mm. No se subi\'o el tope despu\'es de ver el resultado
 (D-M2a): el rango dice lo f\'isicamente posible y fijarlo con el resultado ser\'ia ajustar el rango al resultado. Se reporta como
 hallazgo: con KGE el ajuste es parecido con FC = 123~mm y con Nash FC = 506~mm, y la equifinalidad muestra juegos aceptables
 en todo el rango de FC (secci\'on~\ref{sec:equifinalidad}). Un buen NSE global con FC en el tope puede estar compensando otros
@@ -558,6 +578,12 @@ confianza: no tienen una probabilidad asociada. Con 5--95\,\% las dos muestras d
 crece con el n\'umero de juegos (cuadro~\ref{tab:envolventes}). Que FC aceptable vaya de 54 a 791~mm con caudales casi iguales
 confirma que el caudal diario solo no identifica el tama\~no del suelo: SM es un estado que el registro de caudal no restringe.
 
+\textbf{Otra semilla, otro FC.} Al repetir todas las calibraciones con la semilla 42 (D-SEM1, \codigo{resultados/semillas/comparacion_semilla42.csv}),
+M1 y M2 V1 a V3 llegan al mismo \'optimo, pero V4, KGE y Nash cambian mucho de par\'ametros con NSE casi igual (diferencias menores
+que 0.005): FC pasa de 800 a 260~mm en V4, de 123 a 313~mm con KGE y de 506 a 800~mm con Nash. Es la misma equifinalidad vista
+desde el optimizador: la evoluci\'on diferencial encuentra \'optimos distintos e igual de buenos. Por eso se mantuvieron las
+semillas originales: cambiarlas despu\'es de ver resultados no mejora el ajuste.
+
 \begin{table}[htbp]
 \centering\scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -594,8 +620,9 @@ La raz\'on f\'isica es el paso de tiempo. Con un tiempo de concentraci\'on de 4-
 reparte agua entre el d\'ia $t$ y el $t+1$, y $k_1$ puede hacer el mismo trabajo. Por eso $n\,k_{Nash}$ no se identifica: 4\,537 juegos
 quedan a menos de 0.005 de NSE del mejor con $n\,k_{Nash}$ entre 0.89 y 1.41 d\'ias, y en la prueba sint\'etica (valor real 0.8 d\'ias)
 la calibraci\'on devolvi\'o 2.0. Se reporta como equifinalidad y no se fij\'o $n\,k_{Nash}$ con el tiempo de concentraci\'on
-(D-M2b); resolverlo exigir\'ia caudales horarios, que no se tienen. La configuraci\'on con Nash tiene, en cambio, FC = 506~mm,
-dentro del rango f\'isico, y su ET real es la m\'as cercana a Budyko--Fu (cuadro~\ref{tab:et_modelos}).
+(D-M2b); resolverlo exigir\'ia caudales horarios, que no se tienen. La configuraci\'on con Nash tiene FC = 506~mm con la semilla oficial, dentro del rango f\'isico, pero con la semilla 42 llega
+a 800~mm con el mismo NSE (secci\'on~\ref{sec:equifinalidad}), as\'i que ese FC no es una propiedad robusta. Su ET real es la m\'as
+cercana a Budyko--Fu (cuadro~\ref{tab:et_modelos}).
 
 \FloatBarrier
 \subsection{Comparaciones de modelos (6.4)}
@@ -634,8 +661,8 @@ registrada antes. Lo hace Andrea G\'omez Mahecha (D1, reparto D2).}
 \end{enumerate}
 
 \hueco{Recomendaci\'on final}{Una sola configuraci\'on recomendada, con sus propias m\'etricas (no las de otra). Candidata a
-proponer a Juan: M2 con cascada de Nash (NSE B 0.66, KGE B 0.72, FC = 506~mm dentro del rango f\'isico, ET m\'as cercana a
-Budyko--Fu), salvo que M4b resulte mejor. Decide Juan.}
+proponer a Juan: M2 con cascada de Nash (NSE B 0.66, KGE B 0.72, ET m\'as cercana a Budyko--Fu; la recomendaci\'on se sostiene
+con la semilla 42, aunque su FC no), salvo que M4b resulte mejor. Decide Juan.}
 
 \hueco{Conclusiones de M4 y del m\'odulo B}{Respuesta a la pregunta 3 para M4a/M4b y conclusiones de suelos.}
 

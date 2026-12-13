@@ -245,6 +245,24 @@ def tabla_semillas():
     escribir("tab_semillas", lineas)
 
 
+def tabla_eventos_m1():
+    """Balance de masa de M1 por bloque y por evento (codigo/27_balance_eventos_m1.py, D-M1g: sin eventos en 1998)."""
+    bloques = pd.read_csv(RES / "m1" / "balance_bloques_m1.csv")
+    eventos = pd.read_csv(RES / "m1" / "balance_eventos_m1.csv")
+    lineas = [r"\begin{tabular}{lrrrrrrrr}", r"\toprule",
+              r"Bloque o evento (d\'ia pico) & $P$ & $E$ & $q$ & $\Delta S$ & residuo & $q/P$ & $q$ pico sim. & $q$ pico obs. \\",
+              r" & \multicolumn{5}{c}{mm} & & \multicolumn{2}{c}{mm/d\'ia} \\", r"\midrule"]
+    for _, b in bloques.iterrows():
+        lineas.append(f"{b.bloque} & {b.P_mm:.0f} & {b.E_mm:.0f} & {b.q_mm:.0f} & {b.dS_mm:+.1f} & {b.residuo_acumulado_mm:.0e} & "
+                      f"{b.q_mm / b.P_mm:.2f} & & \\\\")
+    lineas.append(r"\midrule")
+    for _, e in eventos.iterrows():
+        lineas.append(f"{e.dia_pico} & {e.P_mm:.0f} & {e.E_mm:.1f} & {e.q_mm:.1f} & {e.dS_mm:+.1f} & {abs(e.residuo_acumulado_mm):.0e} & "
+                      f"{e.q_sobre_P:.2f} & {e.q_pico_sim_mm_dia:.1f} & {e.q_pico_obs_mm_dia:.1f} \\\\")
+    lineas += [r"\bottomrule", r"\end{tabular}"]
+    escribir("tab_eventos_m1", lineas)
+
+
 def tabla_pruebas():
     pruebas = pd.read_csv(RES / "pruebas" / "tabla_pruebas_fisicas.csv")
     lineas = [r"\begin{tabular}{p{0.7cm}p{3.0cm}p{3.4cm}p{3.4cm}p{3.6cm}p{0.6cm}}", r"\toprule",
@@ -273,4 +291,5 @@ if __name__ == "__main__":
     tabla_almacenamientos_mes()
     tabla_firmas()
     tabla_semillas()
+    tabla_eventos_m1()
     tabla_pruebas()

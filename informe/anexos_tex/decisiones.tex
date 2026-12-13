@@ -87,8 +87,8 @@ D-M1c & 2026-12-05 & Area de la cuenca para q = 86.4 Q/A: 2 098.85 km2,
 calculada en \texttt{codigo/forzantes.py} sobre el poligono (elipsoide WGS84),
 no leida de una tabla. Pide Juan. & Coincide con la tabla de la T1 al
 centesimo. \\
-D-M1d & 2026-12-05 & Propuesta, falta visto bueno de Juan. Offset del log-NSE:
-0.1 mm/dia, el mismo para todos los modelos (\texttt{codigo/metricas.py}). & El
+D-M1d & 2026-12-05 & Aprobada por Juan (``ok'', 13 dic). Offset del log-NSE: 0.1
+mm/dia, el mismo para todos los modelos (\texttt{codigo/metricas.py}). & El
 enunciado pide un offset comun y explicito. 0.1 mm/dia esta muy por debajo del
 caudal minimo observado, asi que no aplana las recesiones, y evita log(0) si un
 modelo da q = 0. \\
@@ -155,4 +155,31 @@ estacion (1050 vs 1113 msnm). Los usos del agua son 0.6-1.4 \% del caudal medio
 y 1.8-4.4 \% de Q95, muy por debajo del \textasciitilde12 \% de incertidumbre de
 la lluvia. Detalle y fuentes en
 \texttt{informe/regulacion\_caudal\_fonce.md}. \\
+D-M1g & 2026-12-12 & Evento para el balance por evento de M1
+(\texttt{27\_balance\_eventos\_m1.py}): los 10 dias de mayor P media (separados
+\textgreater= 10 dias), ventana de 2 dias antes a 7 despues. Se descarto definir
+evento como dias humedos consecutivos porque en esta cuenca humeda junta meses
+enteros en un solo evento. No se eligen eventos del ano de calentamiento (1998),
+cambio pedido por Juan tras la auditoria 3B.3 (13 dic): salen 1998-05-06 y
+1998-07-27, entran 2011-05-13 y 2017-06-11. Tolerancia 5e-6 mm/dia porque la
+serie guardada tiene 6 decimales. & Juan aprueba (``ok'', 13 dic) \\
+D-M1h & 2026-12-13 & Rangos de M1 cambiados a rangos fisicos del equipo: Sc
+30-800 mm (antes 10-1000), k 0.005-0.99 1/dia (antes 0.001-0.99), en
+\texttt{parametros/rangos\_M1.csv}; M1 V1 se recalibra con ellos (misma semilla
+y metodo, D-M1f). Decide Juan (2026-12-13). & La seccion 3B.1 pide que la
+justificacion fisica de los rangos la haga el equipo; los anteriores eran los
+del enunciado, sin justificacion propia (Juan: ``estos limites son muy generales
+y no me sirven''). Se declara que el cambio se hace DESPUES de la primera
+calibracion (V1, 2026-12-06: Sc 54.6 mm, k 0.067), que queda en la historia de
+git; el optimo anterior cae dentro de los rangos nuevos, asi que se espera el
+mismo resultado. Justificacion completa de Juan en
+\texttt{informe/textos\_juan/rangos\_M1\_respuestas.md}. \\
+D-SEM1 & 2026-12-13 & Se mantienen las semillas originales (DE de M1 20261205,
+DE de M2 y Nash 20261206, hipercubo latino 42). Se probo cambiar todo a 42 y se
+revirtio. Decide Juan (``deja todos en la semilla que tu elegiste''). & Con 42,
+M1 y M2 V1-V3 dan el mismo optimo; V4, KGE y Nash cambian mucho de parametros
+con NSE casi igual (\textless{} 0.003; recomendacion M2 + Nash igual). Cambiar
+la semilla despues de ver resultados no mejora nada y obligaria a reescribir
+H13-H15. La prueba queda como evidencia de equifinalidad en
+\texttt{resultados/semillas/comparacion\_semilla42.csv}. \\
 \end{longtable}

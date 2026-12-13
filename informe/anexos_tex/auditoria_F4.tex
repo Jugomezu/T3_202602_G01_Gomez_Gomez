@@ -10,10 +10,11 @@ de Juan.
 
 Las pruebas numericas estan en \texttt{codigo/24\_auditoria\_3B3.py} (corre en
 \textasciitilde3 s, no calibra: solo vuelve a simular con los parametros ya
-guardados) y su salida en \texttt{resultados/auditoria/auditoria\_3B3.csv} (44
-pruebas, 44 cumplen). Los riesgos 7 y 8 se revisaron con git y SHA-256, y el 8
-ademas con dos semillas nuevas (\texttt{codigo/25\_semillas\_v1.py}). Ademas
-\texttt{pytest\ codigo/pruebas} pasa (32 pruebas).
+guardados) y su salida en \texttt{resultados/auditoria/auditoria\_3B3.csv} (49
+pruebas, 49 cumplen; las 5 de D-M1a a D-M1g se agregaron el 13 dic). Los riesgos
+7 y 8 se revisaron con git y SHA-256, y el 8 ademas con dos semillas nuevas
+(\texttt{codigo/25\_semillas\_v1.py}). Ademas \texttt{pytest\ codigo/pruebas}
+pasa (32 pruebas).
 
 \paragraph{Resumen}
 
@@ -398,6 +399,110 @@ H5 & \texttt{codigo/verificar\_entrega.py:49} falla con \texttt{IndexError} si
 la carpeta no se llama como la entrega & Menor (fuera de 3B.3) & Correrlo
 siempre desde la carpeta \texttt{T3\_202602\_G01\_Gomez\_Gomez}; en la entrega
 real pasa \\
+\end{longtable}
+
+\paragraph{Complemento M1 (2026-12-13, pedido de Juan)}
+
+Alcance pedido desde el hilo de M1: \texttt{modelo\_m1.py}, \texttt{balance.py},
+\texttt{metricas.py}, \texttt{forzantes.py}, scripts 04, 05, 07, 10 y 27,
+\texttt{pruebas/test\_m1.py}, las trazas Excel y las decisiones D-M1a a D-M1g.
+El codigo de M1 no cambio desde la auditoria del 11 dic (los riesgos 1-9 de
+arriba ya lo cubren); lo nuevo es el script 27 y las decisiones aprobadas el 13
+dic. No se corrio ninguna calibracion.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Que se reviso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prueba
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{pruebas/test\_m1.py} y \texttt{test\_metricas.py} & \texttt{pytest} & 12
+de 12 pasan (7 de M1, 5 de metricas) \\
+\texttt{auditoria/traza\_m1\_tormenta.xlsx} (script 05) & Recalcular las
+formulas con LibreOffice y comparar E, q y S con \texttt{simular\_m1} & 10 dias,
+diferencia maxima 2.3e-14 mm; columnas K y L (diferencia y residuo) = 0 \\
+\texttt{auditoria/traza\_m1\_controles.xlsx} (script 15, 3A.3) & Lo mismo en las
+5 hojas (base, k 0.4, Sc 20, ETp 6, S0 100) & 15 dias por hoja, diferencia
+maxima 5.0e-14 mm; residuo 0 en todas \\
+Script 04 (forzantes) & P\_pl recalculada con
+\texttt{forzantes.p\_pluviometros()} contra la columna guardada & diferencia
+maxima 5e-5 mm/dia (redondeo a 4 decimales) \\
+Script 07 (corrida de prueba) & Lectura: solo P y ETp entran a
+\texttt{simular\_m1}; balance aparte & Correcto; es una corrida con parametros
+fijos, no un experimento \\
+Script 27 (balance por bloque y evento) & Correrlo de nuevo y comparar los CSV;
+revisar el criterio de eventos & Reproduce \texttt{balance\_bloques\_m1.csv} y
+\texttt{balance\_eventos\_m1.csv} sin cambios; los 4 bloques cierran (residuo
+acumulado 1998-2022 = 2.4e-5 mm) \\
+D-M1a & Thiessen diario recalculado; pesos de cada combinacion & 23
+combinaciones de estaciones, pesos suman 1 (9.9e-12); Mamonal pesa 0.029 con las
+6 (la decision dice 0.03) \\
+D-M1b & Encino fuera de la PL y como vecina & Fuera en \texttt{forzantes.py:20}
+(\texttt{EXCLUIDAS\_PL}) y en \texttt{01\_pluviometros\_diarios.py:47},
+\texttt{:109} y \texttt{:206} \\
+D-M1c & Area del poligono contra la T1 & 2098.853 km2 contra 2098.85 \\
+D-M1d & Offset del log-NSE & 0.1 mm/dia en \texttt{metricas.py:9}, unico para
+todos; q\_obs minimo 0.716 mm/dia \\
+D-M1e y D-M1f & Constantes de \texttt{10\_calibrar\_m1.py} contra la decision;
+prueba sintetica & Iguales (semilla, popsize 15, 300 generaciones, tol 1e-8,
+bloques); el sintetico recupera Sc 60.0000 y k 0.080000 en 65 generaciones y
+1980 simulaciones \\
+D-M1g & Escribir de nuevo el criterio de eventos (sin importar el script 27) &
+Mismos 10 dias pico, ventanas de -2/+7 dias y ninguno en 1998 (tras la
+correccion M1-2) \\
+\end{longtable}
+
+\subparagraph{Hallazgos de M1 (reportados, no corregidos)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hallazgo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gravedad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Correccion propuesta
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M1-1 & \texttt{datos/ideam/pluviometros/catalogo\_pl\_t3.csv} tiene
+\texttt{usada\_t3\ =\ True} para Encino (24020040), y su \texttt{.meta.json}
+dice que solo Pueblo Viejo queda fuera. El codigo si lo excluye
+(\texttt{forzantes.py:20}), asi que el resultado no cambia, pero el archivo
+contradice D-M1b & Menor (metadatos) & Poner \texttt{usada\_t3\ =\ False} y la
+nota ``fuera de la T3 (D-M1b)'' en Encino, y actualizar el SHA-256 del
+\texttt{.meta.json}. Juan decide \\
+M1-2 & 2 de los 10 eventos de D-M1g caian en 1998 (5 de mayo y 27 de julio), el
+ano de calentamiento, cuando S todavia depende de S0 = 0 & Menor
+(interpretacion) & Corregido a pedido de Juan (13 dic) por el hilo de M1 (commit
+30d8572), no por la auditoria: el script 27 ya no busca picos en 1998. Entran
+2011-05-13 y 2017-06-11; los otros 8 no cambian y todo cierra. La prueba D-M1g
+del script 24 exige 0 eventos en 1998 \\
+M1-3 & \texttt{balance\_eventos\_m1.csv} guarda el residuo con 4 decimales y
+aparece como 0.0 o -0.0 & Cosmetico & Guardar el residuo con notacion cientifica
+(o 9 decimales) para que se vea que es \textasciitilde1e-6 y no un cero
+forzado \\
+M1-4 & El script 27 usa la columna \texttt{S\_ini} del CSV, no S(t-1); por si
+solo no comprueba la continuidad de S & Ninguna en la practica & Ya lo cubre la
+prueba R5 (continuidad S\_ini(t) - S(t-1) = 0.0) \\
 \end{longtable}
 
 \paragraph{Errores o propuestas del agente detectados y corregidos (pide 3B.3:

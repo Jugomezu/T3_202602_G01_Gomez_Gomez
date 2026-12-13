@@ -148,8 +148,8 @@ decisiones & Conflictos solo en \texttt{ia/bitacora\_ia.md} e
 2026-12-11 & Juan & Claude Opus 5.5 & Armar el informe en LaTeX
 (\texttt{informe/T3\_202602\_G01\_informe.tex}, \texttt{informe/compilar.sh})
 con figuras y tablas generadas desde \texttt{resultados/}
-(\texttt{codigo/27\_figuras\_informe.py},
-\texttt{codigo/28\_tablas\_informe.py}); sin correr calibraciones & Cada tabla
+(\texttt{codigo/28\_figuras\_informe.py},
+\texttt{codigo/29\_tablas\_informe.py}); sin correr calibraciones & Cada tabla
 se escribe desde su CSV (ninguna cifra copiada a mano); referencias revisadas
 con busqueda web (DOI o enlace legible); textos de Juan tal cual o con
 VerbatimInput; texto IA marcado \borradorIA; huecos marcados para lo pendiente &
@@ -179,4 +179,25 @@ pedido de Juan (\texttt{informe/hipotesis\_redaccion.md}), sin cambiar su
 contenido & Cada punto contrastado con el texto original con commit en
 \texttt{hipotesis/}; los originales no se tocaron & Aprobada por Juan
 (2026-12-12) \\
+2026-12-12 & Juan & Claude Sonnet 5.5 & Balance de masa de M1 por bloque y por
+evento (\texttt{27\_balance\_eventos\_m1.py}) & Todo cierra con tolerancia 5e-6
+mm/dia sobre la serie guardada; definicion de evento (D-M1g) pendiente de visto
+bueno & \\
+2026-12-13 & Juan & Claude Opus 5.5 & Complemento de la auditoria 3B.3 para M1
+(scripts 04, 05, 07, 10, 27, pruebas, trazas Excel, D-M1a a D-M1g); sin
+calibraciones & Excel recalculado con LibreOffice contra simular\_m1 (5e-14 mm);
+5 pruebas nuevas en el script 24 (49 de 49 cumplen); 4 hallazgos menores
+reportados sin corregir & \emph{Pendiente de revision de Juan} \\
+2026-12-13 & Juan & Claude Sonnet 5.5 & Excluir 1998 (calentamiento) de la
+seleccion de eventos en \texttt{27\_balance\_eventos\_m1.py}, a raiz de la
+auditoria 3B.3 & Salen 2 eventos de 1998, entran 2011-05-13 y 2017-06-11;
+balance sigue cerrando & \\
+2026-12-13 & Juan & Claude Sonnet 5.5 & Recalibrar M1 V1 con los rangos fisicos
+de Juan (D-M1h) con \texttt{10\_calibrar\_m1.py}, semilla 20261205 & Optimo
+igual (Sc 54.56 mm, k 0.0670), NSE A 0.572 / B 0.597; 1110 simulaciones, residuo
+0 & \\
+2026-12-13 & Juan & Claude Opus 5.5 & Probar semilla 42 en todo el repo y decir
+si cambian los resultados & Corrida completa con 42 y tabla antes/despues
+(\texttt{resultados/semillas/comparacion\_semilla42.csv}); solo hipotesis
+cerradas & Revertido a las semillas originales por decision de Juan (D-SEM1) \\
 \end{longtable}
