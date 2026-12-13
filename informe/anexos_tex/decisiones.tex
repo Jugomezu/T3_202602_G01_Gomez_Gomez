@@ -33,6 +33,15 @@ es la incertidumbre. & Regla de la T2: ninguno de los dos productos es
 referencia y su diferencia (12 \%) mide la incertidumbre. \\
 D5 & 2026-12-04 & Dia local (UTC-5). & La ETo de la T2 ya esta en dia local;
 IMERG se agrega desde 30 min y el desfase del dia pluviometrico se declara. \\
+D9 & 2026-12-12 & Profundidad radicular efectiva para \(FC_i = \text{AWC}_i\) en
+M4b: se adopta el perfil completo de SoilGrids hasta 200 cm
+(\texttt{2\ 000\ mm}, \(\text{AWC}_{200} = 191.8\text{–}233.3\text{ mm}\)),
+contrastado con 60 cm (\texttt{72.1\ mm}) y 100 cm (\texttt{113.7\ mm}). Decide
+Andrea. & Segun MapBiomas 2022, la cuenca combina bosque natural y plantacion
+(34.6 \%), paramo/arbustal (13.4 \%) y mosaico agropecuario/pastos (51.5 \%);
+los bosques andinos y el paramo exploran 1.5-2.0 m de suelo y saprolito,
+mientras pastos exploran 0.6-1.0 m. Ademas, 200 cm evita truncar en exceso la
+comparacion frente al \(FC\) calibrado de M2 (\texttt{505.6-800\ mm}). \\
 -- & 2026-12-04 & El DEM ALOS de 12 m no se copia a \texttt{datos/}. & 31 MB que
 irian al \texttt{.git} del ZIP; el nucleo no lo usa (M5 quedo fuera). \\
 D-PL1 & 2026-12-04 & Aprobada por Juan. Dias que DHIME no publica: valen 0 mm
@@ -189,4 +198,37 @@ auditoria: el catalogo decia \texttt{usada\_t3=True} aunque el codigo ya excluia
 a Encino con \texttt{EXCLUIDAS\_PL} (forzantes.py). Solo corrige la incoherencia
 del archivo: la serie PL de cuenca sale identica (comprobado, 2 469 mm/ano) y
 nada se recorre. \\
+D-MB1 & 2026-12-07 & Se elige el Modulo B (fisica de suelos con Rosetta H3,
+flujo de Darcy vertical/lateral y mecanismos de escorrentia) para F7. Decide
+Andrea. & Aprovecha las 42 capas reales de SoilGrids v2.0 (F3) sin depender de
+parametros calibrados de M2/M4; permite contrastar retencion hidrica en
+Andisoles/Inceptisoles y diagnosticar la generacion de escorrentia (Horton vs
+Dunne / flujo subsuperficial). \\
+D-F8E & 2026-12-07 & Se seleccionan 3 episodios contrastantes de 90 dias (0
+vacios en Q\_obs) para F8: humedo 2022-10-01 a 2022-12-29 (La Nina), seco
+2015-12-14 a 2016-03-12 (El Nino) y transicion 2017-10-24 a 2018-01-21. Decide
+Andrea. & Cubren los extremos del regimen (Q medio 191.4, 27.6 y 82.1 m3/s) sin
+huecos de caudal observado, permitiendo diagnosticar almacenamientos y firmas
+hidrologicas en condiciones contrastantes. \\
+D-M4b & 2026-12-12 & En M4b se calibra un unico factor de escala global
+\(\lambda\) en V1 (\texttt{1999-2010}) sobre
+\(FC_i = \lambda \cdot \text{AWC}_{200,i}\)
+(\texttt{codigo/38\_m4b\_calibracion\_y\_act4.py}), obteniendo
+\(\lambda^* = 2.1578\) (\(FC_{\text{pond}} = 463.40\text{ mm}\)), y se contrasta
+frente a \texttt{M4a} y \texttt{FC\_hom}. Decide Andrea. & Corrige el
+subdimensionamiento de los 200 cm de SoilGrids frente a la zona vadosa activa
+(\texttt{B\_logNSE} sube de \texttt{0.6109} a \texttt{0.6801}) manteniendo la
+proporcion fisica relativa de \texttt{AWC\_i} y \texttt{LP\_i} (MapBiomas 2022)
+con un solo parametro libre. \\
+D-INT1 & 2026-12-13 & Union de la rama de Andrea Gomez Mahecha a la entrega: (1)
+se quita la carpeta \texttt{.venv/} (entorno de Windows, 139 MB) de sus commits
+reescribiendo solo la copia unida (autor y fechas se conservan; su rama
+\texttt{andrea} queda intacta en GitHub); (2) sus scripts 28-36 pasan a 31-39
+porque 28-30 ya los usan el informe y la presentacion; (3) el rango de lambda de
+M4b (0.5-6.0) se registra en \texttt{parametros/rangos\_M4b.csv} despues de
+calibrar (desviacion declarada de 3B.1). Hace Claude al unir; sin efecto en
+resultados. & El \texttt{.git} va dentro del ZIP: con \texttt{.venv} crecia 139
+MB. Se reprodujeron sus scripts 36-39 tras renumerar y las tablas salen
+identicas (solo cambia el fin de linea CRLF); 34 de 34 pruebas pasan, incluida
+la de unidades identicas que reproducen M2. \\
 \end{longtable}

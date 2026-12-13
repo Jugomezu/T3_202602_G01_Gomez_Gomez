@@ -22,7 +22,7 @@
 \usepackage{xurl}
 \usepackage{pdflscape}
 
-\graphicspath{{../figuras/}}
+\graphicspath{{../figuras/}{../resultados/suelos/}{../resultados/modulo_b/}{../resultados/m4/}{../resultados/f8/}{../resultados/actividad4/}}
 \setcounter{tocdepth}{2}
 \captionsetup{font=small,labelfont=bf}
 \setlist{nosep}
@@ -115,8 +115,30 @@ resumen as\'i (la tabla completa est\'a en \codigo{informe/insumos_seccion2.md})
   1\,580 a 3\,300~m seg\'un la T1). Por eso M2 se usa sin rutina de grado--d\'ia, como permite el enunciado (3.2).
 \end{itemize}
 
-\hueco{Suelos (secci\'on 2 y 6.0A act.~1)}{Textura, profundidad, capacidad de campo, punto de marchitez y conductividad
-de SoilGrids por capas hasta 2~m, con mapa de unidades y capacidad de almacenamiento. Lo hace Andrea G\'omez Mahecha.}
+\paragraph{Suelos (F3, 6.0A act.~1).} \borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+Los perfiles salen de SoilGrids v2.0 (250~m) en sus seis capas hasta 2~m (\codigo{codigo/31_descargar_soilgrids.py} y
+\codigo{codigo/32_suelos_awc_unidades.py}), promediados en seis unidades disjuntas (cuadro~\ref{tab:suelos},
+figura~\ref{fig:mapa_awc}). Son suelos franco-arcillosos a arcillosos (35--43\,\% de arcilla), de baja densidad aparente
+(1.08--1.12~g/cm$^3$) y alto carbono org\'anico, m\'aximo en las cabeceras de Pienta y Taquiza, como Andisoles e Inceptisoles
+andinos. El agua disponible de cada capa es $(\theta_{CC}-\theta_{PMP})\,\Delta z$, con $\theta$ a $-33$ y $-1\,500$~kPa, y se
+suma hasta la profundidad radicular. \textbf{D9:} se usa el perfil de 2~m (AWC$_{200}$ = 192--233~mm, 215~mm ponderado) y no
+60 o 100~cm (72 y 114~mm), porque el 35\,\% de bosque y el 13\,\% de p\'aramo de MapBiomas 2022 exploran 1.5--2~m de suelo y
+saprolito. Aun as\'i, AWC$_{200}$ es entre 2.4 y 3.7 veces menor que el FC calibrado de M2 (506--800~mm): el suelo medido no
+explica todo el almacenamiento que pide la calibraci\'on (secci\'on~\ref{sec:m4res}).
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Suelos por unidad (SoilGrids v2.0): textura, carbono org\'anico y agua disponible (mm) hasta 60, 100 y 200~cm.}
+\label{tab:suelos}
+\input{tablas/tab_suelos.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.46\linewidth]{fig_mapa_unidades_awc.png}
+\caption{Las seis unidades disjuntas de M4 con su \'area y su agua disponible en 0--200~cm.}
+\label{fig:mapa_awc}
+\end{figure}
 
 \subsection{Modelos}
 \label{sec:modelos}
@@ -156,8 +178,14 @@ y la tabla de balance por compartimento con las l\'ineas que las implementan, en
 \label{fig:esquema_nash}
 \end{figure}
 
-\hueco{M4a y M4b}{HBV semidistribuido con suelo homog\'eneo (M4a) y heterog\'eneo (M4b): unidades, par\'ametros por unidad,
-ponderaci\'on por \'area y esquema. Lo hace Andrea G\'omez Mahecha.}
+\textbf{M4a y M4b, HBV semidistribuido} \borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+La cuenca se divide en las seis unidades de la figura~\ref{fig:mapa_awc}; cada una corre \codigo{paso_m2} sin cambios con su
+propia $P_i$ y $ET_{p,i}$ (\codigo{codigo/34_forzantes_unidades_fonce.py}) y el caudal en San Gil es la suma ponderada por
+\'area (\codigo{codigo/36_modelos_m4a_m4b.py}). \textbf{M4a} usa los par\'ametros de M2 iguales en todas las unidades: solo
+distribuye las forzantes. \textbf{M4b} usa suelo heterog\'eneo: $FC_i = \lambda\,\mathrm{AWC}_{200,i}$ y $LP_i$ a priori de la
+cobertura de MapBiomas, con $\beta$, PERC, $k_1$ y $k_2$ de M2 V1. El \'unico par\'ametro calibrado es el factor global
+$\lambda$, en V1 (\textbf{D-M4b}, \codigo{codigo/38_m4b_calibracion_y_act4.py}): un factor y no seis FC evita sumar
+equifinalidad y conserva el contraste entre unidades que da el suelo.
 
 \subsection{Del proceso f\'isico al c\'odigo (3A)}
 \label{sec:3A}
@@ -378,8 +406,29 @@ limitaci\'on que en M2.
 \input{tablas/tab_eventos_m1.tex}
 \end{table}
 
-\hueco{Episodios 6.0}{An\'alisis de una crecida, una recesi\'on prolongada y una transici\'on seco--h\'umedo con balance por
-compartimento y por episodio, para M2 y otra configuraci\'on (M4b). Asignado a Andrea G\'omez Mahecha (F8) junto con M4b.}
+\paragraph{Episodios (F8).} \borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+Se eligieron tres episodios de 90 d\'ias sin vac\'ios de caudal (\textbf{D-F8E}): h\'umedo (La Ni\~na, 2022-10-01 a 12-29), seco
+(El Ni\~no, 2015-12-14 a 2016-03-12) y de transici\'on (2017-10-24 a 2018-01-21). El balance por compartimento cierra en los tres
+con residuo $\le 3\times10^{-13}$~mm (cuadro~\ref{tab:f8}, \codigo{codigo/39_f8_balances_validacion_firmas.py}). En los tres la
+cuenca pierde agua almacenada: en el h\'umedo sale m\'as de lo que entra porque los tanques venían llenos, y el que m\'as cede es L
+(29~mm en M2 Nash); en el seco casi todo lo pone el suelo (SM cae 48~mm), U se vac\'ia y L apenas baja, que es lo que sostiene el
+estiaje. M4b, con un suelo m\'as chico y LP m\'as bajo, evapora 49~mm m\'as en el episodio seco y entrega 18~mm menos de caudal:
+ah\'i se ve su sesgo de volumen (figura~\ref{fig:f8}).
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Balance por compartimento en los tres episodios de F8 (mm por episodio). $\Delta S = \Delta SM + \Delta U + \Delta L + \Delta T$;
+residuo $= P - E - Q - \Delta S$.}
+\label{tab:f8}
+\input{tablas/tab_f8_balances.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_episodios_almacenamientos_f8.png}
+\caption{Caudal y almacenamientos SM, U y L en los tres episodios de F8 para M2 Nash, M4a Nash y M4b.}
+\label{fig:f8}
+\end{figure}
 
 \FloatBarrier
 \subsection{Calibraci\'on y validaci\'on: V1--V4 y KGE}
@@ -636,15 +685,87 @@ cercana a Budyko--Fu (cuadro~\ref{tab:et_modelos}).
 en caudales medios y bajos; los picos quedan igual de bajos en los dos (cuadro~\ref{tab:picos}). El tanque U no basta para los
 picos con lluvia diaria promediada en la cuenca. \textbf{Con y sin tr\'ansito:} secci\'on anterior.
 
-\hueco{Comparaciones 6.4 con M4}{M2--M4a (efecto de dividir la cuenca), M4a--M4b (efecto de la heterogeneidad del suelo) y su
-hip\'otesis registrada. Falta la hip\'otesis de 6.4 (Juan) y M4a/M4b (Andrea G\'omez Mahecha).}
+\label{sec:m4res}
+\textbf{M2 contra M4a y M4a contra M4b} \borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+La hip\'otesis H20 (Andrea G\'omez Mahecha) se registr\'o con commit antes de correr M4 (anexo~\ref{anx:hipotesis}). Esperaba
+que M4a cambiara poco frente a M2 ($|\Delta$NSE$| < 0.03$) y que M4b a priori, con un suelo 2.3--3.7 veces m\'as chico, empeorara.
+Las dos cosas se cumplen (cuadro~\ref{tab:m4}). \emph{Dividir la cuenca} no cambia nada: M4a Nash y M2 Nash tienen el mismo NSE
+en B (0.664) y el mismo KGE (0.723), porque con par\'ametros iguales las diferencias de lluvia entre unidades se promedian al sumar
+los caudales. \emph{Usar el suelo medido} empeora las recesiones: M4b a priori baja log-NSE en B de 0.680 a 0.611. Con
+$\lambda^* = 2.16$ (FC ponderado 463~mm) recupera el log-NSE, pero queda con $-7$\,\% de sesgo de volumen porque el LP de las
+coberturas (0.59) es menor que el calibrado (0.75) y evapora 100~mm/a\~no m\'as. La prueba decisiva es la \'ultima fila: el mismo
+M4b con un FC homog\'eneo de 463~mm da las mismas m\'etricas (diferencias $< 0.003$). La heterogeneidad del suelo entre unidades
+($\pm 10$\,\%) no aporta nada en San Gil, y lo que s\'i cuenta es el tama\~no total del suelo, que la calibraci\'on lleva muy por
+encima de lo medido: el almacenamiento real incluye saprolito y agua por debajo de 2~m, o el FC alto compensa otro error (secci\'on~\ref{sec:calibracion}).
+El KGE de M4b a priori (0.770) es el m\'as alto de todos solo porque su suelo chico aumenta la variabilidad de los picos; no se
+lee como mejor modelo porque empeora el log-NSE y el sesgo.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{M2, M4a y M4b con los mismos bloques (A 1999--2010, B 2011--2022) (\codigo{resultados/m4/}).}
+\label{tab:m4}
+\input{tablas/tab_m4.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_m4b_lambda_calibracion.png}
+\caption{Izquierda: NSE y log-NSE de M4b seg\'un $\lambda$ ($\lambda^* = 2.16$). Derecha: M4a, M4b a priori, M4b con $\lambda^*$ y sus
+versiones con suelo homog\'eneo en el bloque B.}
+\label{fig:m4b_lambda}
+\end{figure}
 
 \FloatBarrier
 \subsection{F\'isica de suelos y m\'odulo B (6.0A)}
-\hueco{6.0A actividades 1 y 4 (n\'ucleo) y m\'odulo B (actividades 2, 3 y 6)}{Act.~2: $\theta(\psi)$ y $K(\theta)$ de
-van Genuchten--Mualem en al menos dos perfiles con funci\'on de pedotransferencia documentada. Act.~3: Darcy con dos cargas y
-$\Delta V = S_y A \Delta h$ con sensibilidad. Act.~6: cuatro preguntas de generaci\'on de escorrent\'ia, con hip\'otesis
-registrada antes. Lo hace Andrea G\'omez Mahecha (D1, reparto D2).}
+\borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+
+\textbf{Actividad 4: comparaci\'on controlada.} Con la misma lluvia, $ET_p$, $\beta$, LP, $k_1$, $k_2$ y estado inicial, se
+compararon un suelo profundo de cabecera (FC 450~mm, PERC 4.5~mm/d) y uno arcilloso somero (190~mm, 1.5~mm/d), y se movi\'o un
+par\'ametro a la vez (cuadro~\ref{tab:act4}, figura~\ref{fig:act4}). FC controla el reparto entre evaporaci\'on y recarga: de 150 a
+650~mm la ET sube 22~mm/a\~no, los picos bajan de 16.9 a 13.6~mm/d y el estiaje sube de 0.77 a 1.04~mm/d. PERC no toca el suelo
+(SM y ET iguales) pero reparte el caudal entre r\'apido y lento: $q_b/q$ pasa de 0.13 a 0.90 entre 0.5 y 6~mm/d. Esto explica por
+qu\'e PERC y $k_2$ se identifican mejor que FC (secci\'on~\ref{sec:equifinalidad}).
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Actividad 4: dos suelos de referencia y perturbaci\'on de FC y PERC uno a la vez, 1999--2022 ($Q$ y $E$ en mm/a\~no; caudales en mm/d).}
+\label{tab:act4}
+\input{tablas/tab_act4.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_act4_perturbacion_oat_fc_perc.png}
+\caption{Actividad 4: efecto de FC (izquierda) y PERC (derecha) sobre $Q/P$, $q_b/q$ y los caudales alto ($q_{95}$) y bajo ($q_5$).}
+\label{fig:act4}
+\end{figure}
+
+\textbf{M\'odulo B, actividad 2: curvas $\theta(\psi)$ y $K(\theta)$.} Los par\'ametros de van Genuchten--Mualem salen de Rosetta
+H3 (textura y densidad aparente) para las 36 capas (\codigo{codigo/33_modulo_b_rosetta_darcy.py}, figura~\ref{fig:modb}). Frente a
+SoilGrids, Rosetta da $\theta_{CC}$ mayor (+0.067) y $\theta_{PMP}$ menor ($-0.024$~cm$^3$/cm$^3$), casi el doble de agua
+disponible; como Rosetta se entren\'o con suelos minerales templados y no usa el carbono org\'anico, para FC se usa SoilGrids. La
+hip\'otesis H19 esperaba lo contrario en $\theta_{CC}$ y por eso esa parte se rechaza.
+
+\textbf{Actividad 3: Darcy y acu\'ifero libre.} En la capa de 100--200~cm de Mogoticos ($K_s$ = 0.42~m/d, $S_y \approx 0.18$),
+una secci\'on de 500~m$^2$ con gradiente 0.05 conduce 10.6~m$^3$/d; un descenso fre\'atico de 0.5~m en 1~km$^2$ libera
+91\,000~m$^3$ (91~mm); la velocidad real en los poros es 5.5 veces la de Darcy. El flujo vertical no saturado va de 0.015~mm/d en
+seco a 155~mm/d con frente h\'umedo: la conductividad cambia cuatro \'ordenes con la humedad, que es lo que el tanque SM resume con
+$\beta$. El detalle paso a paso est\'a en \codigo{resultados/modulo_b/darcy_paso_a_paso_24027040.md}.
+
+\textbf{Actividad 6: generaci\'on de escorrent\'ia.} $K_s$ superficial (856--968~mm/d) y profundo (396--462~mm/d) superan siempre la
+lluvia diaria m\'axima (104~mm/d en IMERG, 115~mm/d en pluvi\'ometros): ning\'un d\'ia de 1998--2022 tiene $P > K_s$. A escala
+diaria no hay exceso de infiltraci\'on (Horton); el caudal r\'apido viene de saturaci\'on (Dunne) y de flujo subsuperficial lateral,
+favorecido porque $K_s$ cae 1.5--1.6 veces con la profundidad. Eso respalda la estructura de HBV, donde la recarga depende de qu\'e
+tan lleno est\'a el suelo ($SM/FC$) y no de la intensidad de la lluvia.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.49\linewidth]{fig_curvas_retencion_theta_psi.png}\hfill
+\includegraphics[width=0.49\linewidth]{fig_mecanismos_ks_vs_lluvia.png}
+\caption{M\'odulo B. Izquierda: curvas de retenci\'on de Rosetta H3 contra los puntos de SoilGrids. Derecha: $K_s$ por capa y unidad
+contra la lluvia diaria m\'axima.}
+\label{fig:modb}
+\end{figure}
 
 %=====================================================================
 \section{Conclusiones}
@@ -669,7 +790,14 @@ registrada antes. Lo hace Andrea G\'omez Mahecha (D1, reparto D2).}
 proponer a Juan: M2 con cascada de Nash (NSE B 0.66, KGE B 0.72, ET m\'as cercana a Budyko--Fu; la recomendaci\'on se sostiene
 con la semilla 42, aunque su FC no), salvo que M4b resulte mejor. Decide Juan.}
 
-\hueco{Conclusiones de M4 y del m\'odulo B}{Respuesta a la pregunta 3 para M4a/M4b y conclusiones de suelos.}
+\borradorIA
+\begin{enumerate}\setcounter{enumi}{4}
+\item \textbf{Dividir la cuenca.} M4a da el mismo ajuste que M2: con caudal medido solo en San Gil, distribuir la lluvia no agrega
+  informaci\'on. La heterogeneidad del suelo tampoco (M4b igual a su versi\'on homog\'enea); lo que importa es el tama\~no total del
+  suelo, y el que pide la calibraci\'on es m\'as del doble del medido hasta 2~m.
+\item \textbf{Suelos.} La infiltraci\'on supera siempre la lluvia diaria: la escorrent\'ia es por saturaci\'on y flujo subsuperficial,
+  coherente con la forma de recarga de HBV.
+\end{enumerate}
 
 %=====================================================================
 \section{Uso de IA}
@@ -772,7 +900,9 @@ Redacci\'on aprobada por Juan (12 dic) de las hip\'otesis H01 y H10--H18, sin ca
 despu\'es, est\'an sin cambios en \codigo{hipotesis/} y en \codigo{informe/textos_juan/}: son la evidencia de que se escribieron
 antes de correr.
 {\small\input{anexos_tex/hipotesis_redaccion.tex}}
-\hueco{Hip\'otesis faltantes}{6.4, M4a/M4b y m\'odulo B act.~6.}
+\paragraph{Hip\'otesis de Andrea G\'omez Mahecha (H19--H23).} Est\'an en \codigo{hipotesis/H19_modulo_b_rosetta_darcy.md},
+\codigo{H20_modelos_M4a_M4b.md} (6.4), \codigo{H21_almacenamientos_firmas_f8.md}, \codigo{H22_m4b_lambda_actividad4.md} y
+\codigo{H23_f8_balances_episodios_firmas.md}, cada una con commit antes de su corrida y con el contraste agregado despu\'es.
 
 \subsection{Cuaderno de predicciones y textos del equipo (3A.2--3A.6)}
 \label{anx:cuaderno}
