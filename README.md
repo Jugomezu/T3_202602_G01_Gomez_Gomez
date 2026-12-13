@@ -60,6 +60,16 @@ python codigo/24_auditoria_3B3.py                                        # audit
 python codigo/25_semillas_v1.py m1 20261211                                # (y m1 20261212, m2 20261211, m2 20261212) robustez a la semilla de V1
 python codigo/26_firmas_hidrologicas.py                                   # seccion 6.1: firmas hidrologicas, observado contra M1 V1, M2 V1 y M2 Nash (H18)
 python codigo/27_balance_eventos_m1.py                                 # seccion 6.0: balance de masa de M1 por bloque (calentamiento, A, B) y por evento (10 dias pico de P)
+# Parte de Andrea Gomez Mahecha (F3 suelos, modulo B, M4a/M4b, F8); renumerados 28-36 -> 31-39 al unir (D-INT1)
+python codigo/31_descargar_soilgrids.py                                   # descarga SoilGrids v2.0 por WCS (6 capas hasta 2 m) a datos/soilgrids/
+python codigo/32_suelos_awc_unidades.py                                   # F3: CC, PMP y AWC por unidad (0-60, 0-100, 0-200 cm)
+python codigo/33_modulo_b_rosetta_darcy.py                                # modulo B: Rosetta H3, Darcy y mecanismos de escorrentia (H19)
+python codigo/34_forzantes_unidades_fonce.py                              # P y ETp diarias de las 6 unidades disjuntas
+python codigo/35_firmas_observadas_f8.py                                  # F8: episodios contrastantes (D-F8E) y firmas observadas
+python codigo/36_modelos_m4a_m4b.py                                       # M4a y M4b reutilizando paso_m2, agregados por area (H20)
+python codigo/37_almacenamientos_firmas_f8.py                             # F8/act. 4: almacenamientos en 3 episodios y firmas (H21)
+python codigo/38_m4b_calibracion_y_act4.py                                # M4b: factor lambda sobre AWC (D-M4b, H22) y actividad 4
+python codigo/39_f8_balances_validacion_firmas.py                         # F8: balances por episodio y firmas en validacion 2011-2022 (H23)
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
@@ -85,7 +95,7 @@ _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
 | Coberturas 2022 | MapBiomas Colombia, recorte de la T1 |
 | IMERG V07 diaria por dia local (UTC-5), 6 cuencas, 1998-2022 | Google Earth Engine (`NASA/GPM_L3/IMERG_V07`, 30 min) con `codigo/02_imerg_dia_local_gee.js`; `datos/imerg/` |
 | Pluviometros diarios (dia pluviometrico), 8 estaciones, 1998-2022 | IDEAM, DHIME (descarga del 4 dic 2026); `datos/ideam/pluviometros/` con catalogo de coordenadas |
-| SoilGrids v2.0 por capas hasta 2 m | ISRIC (250 m, 6 profundidades) agregado con `codigo/29_suelos_awc_unidades.py` (F3, Andrea Gomez Mahecha); `datos/soilgrids/` y `resultados/suelos/` |
+| SoilGrids v2.0 por capas hasta 2 m | ISRIC (250 m, 6 profundidades) agregado con `codigo/32_suelos_awc_unidades.py` (F3, Andrea Gomez Mahecha); `datos/soilgrids/` y `resultados/suelos/` |
 
 El DEM ALOS de 12 m (31 MB) no se copia para no inflar el `.git` del ZIP; esta en la T1
 (`Analisis_De_Cuenca/data/dem/dem_fonce_alos_12m.tif`, repositorio Jugomezu/hidrologia-cuenca-fonce).

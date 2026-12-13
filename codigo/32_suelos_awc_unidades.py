@@ -17,7 +17,7 @@ Salidas
   resultados/suelos/ejemplo_calculo_awc_24027040.md  calculo paso a paso a mano para Mogoticos (24027040)
 
 Uso, desde la carpeta de la entrega:
-  python codigo/29_suelos_awc_unidades.py
+  python codigo/32_suelos_awc_unidades.py
 """
 import hashlib
 import json
@@ -174,7 +174,7 @@ def construir_unidades_disjuntas():
         "fecha_creacion": date.today().isoformat(),
         "tamano_bytes": GEOJSON_UNIDADES.stat().st_size,
         "sha256": sha256_archivo(GEOJSON_UNIDADES),
-        "escrito_por": "codigo/29_suelos_awc_unidades.py",
+        "escrito_por": "codigo/32_suelos_awc_unidades.py",
     }
     GEOJSON_UNIDADES.with_name(GEOJSON_UNIDADES.name + ".meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

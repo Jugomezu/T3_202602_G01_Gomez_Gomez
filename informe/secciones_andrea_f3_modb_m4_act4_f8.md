@@ -6,7 +6,7 @@ Documento de sintesis tecnica para el informe final de la Tarea 3 (Hidrologia 20
 
 ## 1. F3: Suelos SoilGrids v2.0 y decision `D9` (profundidad radicular efectiva)
 
-Los perfiles de suelo se extrajeron de **SoilGrids v2.0** (ISRIC, 250 m) en sus 6 profundidades estandar (`0-5`, `5-15`, `15-30`, `30-60`, `60-100` y `100-200 cm`) para las 6 unidades hidrologicas disjuntas (`codigo/29_suelos_awc_unidades.py`, `resultados/suelos/suelos_unidades_fonce.csv` y `resultados/suelos/fig_mapa_unidades_awc.png`).
+Los perfiles de suelo se extrajeron de **SoilGrids v2.0** (ISRIC, 250 m) en sus 6 profundidades estandar (`0-5`, `5-15`, `15-30`, `30-60`, `60-100` y `100-200 cm`) para las 6 unidades hidrologicas disjuntas (`codigo/32_suelos_awc_unidades.py`, `resultados/suelos/suelos_unidades_fonce.csv` y `resultados/suelos/fig_mapa_unidades_awc.png`).
 
 - **Propiedades dominantes:** suelos franco-arcillosos a arcillosos (`26.1–32.3 %` arena, `34.8–43.1 %` arcilla), baja densidad aparente (`1.078–1.117 g/cm3`) y alto carbono organico (`22.5–32.8 g/kg`, maximo en cabeceras `24027030` Pienta y `24027050` Taquiza), consistente con Andisoles e Inceptisoles andinos.
 - **Decision `D9` (profundidad efectiva para $FC_i = \text{AWC}_i$):** se adopto el perfil completo de `200 cm` (`AWC_200 = 191.75–233.27 mm`, promedio ponderado `214.75 mm`), contrastado con `60 cm` (`72.14 mm`) y `100 cm` (`113.74 mm`). Con MapBiomas 2022 (`34.6 %` bosque/plantacion, `13.4 %` paramo/arbustal, `51.5 %` mosaico agropecuario/pastos), los bosques y paramos de cabecera exploran `1.5–2.0 m` de suelo y saprolito.
@@ -43,7 +43,7 @@ $$\text{AWC}_i = \sum_{j=1}^{6} \left(\theta_{\text{FC},j} - \theta_{\text{WP},j
 
 ## 2. Modulo B: Fisica de suelos con Rosetta H3, Darcy paso a paso y acuifero libre ($S_y$)
 
-Con las 36 capas reales (`6 unidades x 6 profundidades`) de SoilGrids (`codigo/30_modulo_b_rosetta_darcy.py`, `H19`), se estimaron parametros hidraulicos de van Genuchten-Mualem (`rosetta-soil` H3: $\theta_r, \theta_s, \alpha, n, K_s$, `resultados/modulo_b/rosetta_parametros_capas.csv`):
+Con las 36 capas reales (`6 unidades x 6 profundidades`) de SoilGrids (`codigo/33_modulo_b_rosetta_darcy.py`, `H19`), se estimaron parametros hidraulicos de van Genuchten-Mualem (`rosetta-soil` H3: $\theta_r, \theta_s, \alpha, n, K_s$, `resultados/modulo_b/rosetta_parametros_capas.csv`):
 
 1. **Contraste Rosetta H3 vs. SoilGrids (`resultados/modulo_b/contraste_rosetta_vs_soilgrids.csv`):** Rosetta (entrenado en suelos minerales templados) predice $\theta_{CC}$ mayor que SoilGrids (`ME = +0.0668 cm3/cm3`, `RMSE = 0.0673`) y $\theta_{PMP}$ menor (`ME = -0.0240 cm3/cm3`), duplicando casi el $\text{AWC}$ volumetrico (`ME = +0.0908`). SoilGrids captura mejor el comportamiento real de suelos tropicales andinos con alto carbono organico (`SOC = 39.7 g/kg` medio en capas).
 2. **Mecanismos de escorrentia (`resultados/modulo_b/mecanismos_escorrentia_lluvia.csv`):** $K_s$ superficial (`855.5–968.0 mm/dia`) y subsuperficial (`395.6–462.4 mm/dia` en `100-200 cm`) superan ampliamente la lluvia diaria maxima areal de IMERG (`56.7–104.3 mm/dia`) y de pluviometros (`114.8 mm/dia`), con **0 dias** donde $P > K_s$. Por tanto, a escala diaria no domina el exceso de infiltracion (Horton), sino la **escorrentia por saturacion (Dunne)** y el **flujo subsuperficial lateral** favorecido por la caida vertical de $K_s$ con la profundidad ($K_{s,0-5}/K_{s,100-200} = 1.49\text{–}1.63$).
@@ -57,7 +57,7 @@ Con las 36 capas reales (`6 unidades x 6 profundidades`) de SoilGrids (`codigo/3
 
 ## 3. Modelacion semidistribuida M4a, M4b y calibracion de $\lambda^*$ en V1 (Seccion 6.4)
 
-Con `codigo/35_m4b_calibracion_y_act4.py` (`H22`) se calibro en V1 (`1999–2010`) el factor global $\lambda$ en $FC_i = \lambda \cdot \text{AWC}_{200\text{cm},i}$, manteniendo `beta`, `PERC`, `k1`, `k2` de `M2_V1` y `LP_i` a priori de MapBiomas 2022 (`resultados/m4/comparacion_m4b_lambda_vs_m4a_hom.csv`, `resultados/m4/fig_m4b_lambda_calibracion.png`):
+Con `codigo/38_m4b_calibracion_y_act4.py` (`H22`) se calibro en V1 (`1999–2010`) el factor global $\lambda$ en $FC_i = \lambda \cdot \text{AWC}_{200\text{cm},i}$, manteniendo `beta`, `PERC`, `k1`, `k2` de `M2_V1` y `LP_i` a priori de MapBiomas 2022 (`resultados/m4/comparacion_m4b_lambda_vs_m4a_hom.csv`, `resultados/m4/fig_m4b_lambda_calibracion.png`):
 
 - **Parametro optimo:** $\lambda^* = 2.1578$, que lleva el almacenamiento efectivo ponderado a $FC_{\text{pond}} = 463.40\text{ mm}$ (`413.76–503.35 mm` entre unidades), inferior a `FC = 800.0 mm` de `M2_V1` porque `LP_pond = 0.5912` (< `0.7509` de `M2_V1`) incrementa la evapotranspiracion real (`E = 1 085.4` vs `983.5 mm/ano`).
 
@@ -95,7 +95,7 @@ Bajo identica lluvia $P(t)$, $ET_p(t)$ de la cuenca (`1999–2022`), iguales `be
 
 ## 5. F8: Balances cerrados por episodio y firmas hidrologicas en validacion (`2011–2022`)
 
-Con `codigo/36_f8_balances_validacion_firmas.py` (`H23`) se verifico el cierre exacto de masa en los 3 episodios contrastantes (`D-F8E`, `resultados/f8/balances_episodios_f8.csv`) y se compararon las firmas en validacion (`2011–2022`, `n = 4 067` dias con caudal observado, `resultados/f8/firmas_validacion_2011_2022_f8.csv`):
+Con `codigo/39_f8_balances_validacion_firmas.py` (`H23`) se verifico el cierre exacto de masa en los 3 episodios contrastantes (`D-F8E`, `resultados/f8/balances_episodios_f8.csv`) y se compararon las firmas en validacion (`2011–2022`, `n = 4 067` dias con caudal observado, `resultados/f8/firmas_validacion_2011_2022_f8.csv`):
 
 ### 5.1 Balances cerrados por episodio (`|residuo_mm| <= 2.77e-13 mm`)
 

@@ -18,7 +18,7 @@ Salidas (resultados/modulo_b/)
   fig_mecanismos_ks_vs_lluvia.png       perfil vertical de Ks frente a lluvia diaria maxima y P99
 
 Uso, desde la carpeta de la entrega:
-  python codigo/30_modulo_b_rosetta_darcy.py
+  python codigo/33_modulo_b_rosetta_darcy.py
 """
 from pathlib import Path
 

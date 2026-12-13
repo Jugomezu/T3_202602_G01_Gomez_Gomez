@@ -19,7 +19,7 @@ Salidas (resultados/m4/)
   fig_metricas_m2_m4a_m4b.png          comparacion de NSE, logNSE y KGE en A y B
 
 Uso, desde la carpeta de la entrega:
-  python codigo/33_modelos_m4a_m4b.py
+  python codigo/36_modelos_m4a_m4b.py
 """
 from pathlib import Path
 

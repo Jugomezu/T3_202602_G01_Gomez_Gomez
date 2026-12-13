@@ -19,7 +19,7 @@ sin prediccion de suelo (agua o zonas urbanas). Este script conserva los valores
 (sin recortes silenciosos) y usa -32768 unicamente como mascara exterior al recorte de la cuenca.
 
 Uso, desde la carpeta de la entrega:
-  python codigo/28_descargar_soilgrids.py
+  python codigo/31_descargar_soilgrids.py
 """
 import hashlib
 import json
@@ -202,7 +202,7 @@ def escribir_metadatos(ruta_tif, variable, profundidad, perfil, datos_cuenca, ur
         "fecha_descarga": date.today().isoformat(),
         "tamano_bytes": ruta_tif.stat().st_size,
         "sha256": sha256_archivo(ruta_tif),
-        "escrito_por": "codigo/28_descargar_soilgrids.py",
+        "escrito_por": "codigo/31_descargar_soilgrids.py",
     }
     ruta_meta = ruta_tif.with_name(ruta_tif.name + ".meta.json")
     ruta_meta.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

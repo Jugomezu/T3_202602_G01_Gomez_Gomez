@@ -15,7 +15,7 @@ Salidas (resultados/f8/):
   fig_firmas_validacion_2011_2022_f8.png     FDC y firmas clave en validacion (2011-2022)
 
 Uso:
-  .venv/Scripts/python.exe codigo/36_f8_balances_validacion_firmas.py
+  .venv/Scripts/python.exe codigo/39_f8_balances_validacion_firmas.py
 """
 import importlib
 from pathlib import Path
@@ -26,9 +26,9 @@ import pandas as pd
 
 from forzantes import q_obs_mm
 
-m4_mod = importlib.import_module("33_modelos_m4a_m4b")
-f32 = importlib.import_module("32_firmas_observadas_f8")
-m4_lam = importlib.import_module("35_m4b_calibracion_y_act4")
+m4_mod = importlib.import_module("36_modelos_m4a_m4b")
+f32 = importlib.import_module("35_firmas_observadas_f8")
+m4_lam = importlib.import_module("38_m4b_calibracion_y_act4")
 
 BLOQUE_B = m4_mod.BLOQUE_B
 correr_unidad_con_paso_m2 = m4_mod.correr_unidad_con_paso_m2

@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from modelo_m2 import simular_m2  # noqa: E402
 from nash import simular_m2_nash  # noqa: E402
 
-m4_mod = importlib.import_module("33_modelos_m4a_m4b")
+m4_mod = importlib.import_module("36_modelos_m4a_m4b")
 
 PAR_PRUEBA = {"FC": 350.0, "beta": 1.6, "LP": 0.65, "PERC": 3.2, "k1": 0.22, "k2": 0.05}
 NASH_PRUEBA = (3.5, 0.35)

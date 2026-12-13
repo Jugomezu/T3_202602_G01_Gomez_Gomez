@@ -13,7 +13,7 @@ Salidas (resultados/firmas/)
   fig_episodios_observados_f8.png         hidrogramas, flujo base y lluvia en los 3 episodios
 
 Uso, desde la carpeta de la entrega:
-  python codigo/32_firmas_observadas_f8.py
+  python codigo/35_firmas_observadas_f8.py
 """
 from pathlib import Path
 

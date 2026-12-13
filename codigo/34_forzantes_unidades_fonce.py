@@ -16,7 +16,7 @@ Salidas (resultados/forzantes_unidades/)
   resumen_anual_forzantes_unidades.csv    medias anuales (mm/ano) por unidad y cuenca completa
 
 Uso, desde la carpeta de la entrega:
-  python codigo/31_forzantes_unidades_fonce.py
+  python codigo/34_forzantes_unidades_fonce.py
 """
 from pathlib import Path
 

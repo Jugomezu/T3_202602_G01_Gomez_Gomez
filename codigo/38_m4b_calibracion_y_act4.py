@@ -25,7 +25,7 @@ Salidas:
   resultados/actividad4/fig_act4_perturbacion_oat_fc_perc.png
 
 Uso:
-  .venv/Scripts/python.exe codigo/35_m4b_calibracion_y_act4.py
+  .venv/Scripts/python.exe codigo/38_m4b_calibracion_y_act4.py
 """
 import importlib
 from pathlib import Path
@@ -40,7 +40,7 @@ from forzantes import q_obs_mm
 from metricas import metricas_todas
 from modelo_m2 import simular_m2
 
-m4_mod = importlib.import_module("33_modelos_m4a_m4b")
+m4_mod = importlib.import_module("36_modelos_m4a_m4b")
 BLOQUE_A = m4_mod.BLOQUE_A
 BLOQUE_B = m4_mod.BLOQUE_B
 correr_semidistribuido = m4_mod.correr_semidistribuido

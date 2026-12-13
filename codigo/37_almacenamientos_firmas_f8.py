@@ -17,7 +17,7 @@ Salidas (resultados/f8/)
   fig_firmas_fdc_comparacion.png           FDC simuladas vs observada y barras de firmas clave
 
 Uso, desde la carpeta de la entrega:
-  python codigo/34_almacenamientos_firmas_f8.py
+  python codigo/37_almacenamientos_firmas_f8.py
 """
 import importlib
 from pathlib import Path
@@ -30,7 +30,7 @@ import pandas as pd
 from forzantes import q_obs_mm
 from metricas import nse
 
-f32 = importlib.import_module("32_firmas_observadas_f8")
+f32 = importlib.import_module("35_firmas_observadas_f8")
 
 RAIZ = Path(__file__).resolve().parent.parent
 GEOJSON_UNIDADES = RAIZ / "datos/tarea1/shp/unidades_fonce.geojson"
