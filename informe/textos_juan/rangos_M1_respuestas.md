@@ -8,3 +8,6 @@ Sc, minimo y maximo (2026-12-13, 10:22 a. m., despues de la pregunta socratica d
 
 Margen (2026-12-13, 10:25 a. m.): "Bien, a este le damos también margen jajjajajaja"
 Agua fuera del suelo (2026-12-13, 10:25 a. m.): "Si, esa agua la pueden usar las plantas si no está muy profunda. Por lo tanto Sc debería ser un poco mayor que lo que pueden alcanzar las raices."
+
+Sc final (2026-12-13, 10:26 a. m.): "Ahi bien" (30 a 800 mm).
+k, lo mas rapido (2026-12-13, 10:26 a. m.): "Lo más rapido que puede salir es en 4 horas, dado que el modelo es diario, supongo que 1 día?"
