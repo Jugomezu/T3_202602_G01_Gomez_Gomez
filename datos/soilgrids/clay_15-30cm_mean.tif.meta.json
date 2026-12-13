@@ -1,0 +1,38 @@
+{
+  "archivo": "soilgrids/clay_15-30cm_mean.tif",
+  "origen": "ISRIC SoilGrids v2.0 WCS (https://maps.isric.org/mapserv?map=/map/clay.map)",
+  "url_consulta": "https://maps.isric.org/mapserv?map=/map/clay.map&SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=clay_15-30cm_mean&FORMAT=image%2Ftiff&SUBSET=long%28-73.258996%2C-72.850905%29&SUBSET=lat%285.917768%2C6.625512%29&SUBSETTINGCRS=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F4326&OUTPUTCRS=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F4326",
+  "coverage_id": "clay_15-30cm_mean",
+  "variable": "clay",
+  "descripcion": "Proporcion de arcilla (< 0.002 mm) en tierra fina",
+  "profundidad_cm": "15-30cm",
+  "estadistico": "mean",
+  "crs": "EPSG:4326",
+  "resolucion_grados": [
+    0.002254646408839831,
+    0.0023910270270270264
+  ],
+  "dimensiones_px": [
+    288,
+    173
+  ],
+  "dtype": "int16",
+  "nodata_recorte": -32768,
+  "pixeles_dentro_cuenca": 31813,
+  "pixeles_cero_sin_suelo": 19,
+  "rango_crudo_gt0": [
+    173,
+    493
+  ],
+  "media_cruda_gt0": 350.35,
+  "unidades_crudas": "g/kg",
+  "factor_conversion": 10,
+  "unidades_convencionales": "g/100g (%)",
+  "media_convencional_gt0": 35.0347,
+  "nota_ceros_soilgrids": "SoilGrids v2.0 asigna 0 a pixeles urbanos o cuerpos de agua sin prediccion de suelo; no se aplicaron recortes silenciosos.",
+  "uso_en_t3": "Calculo de AWC, propiedades fisicas por capa y parametros Rosetta para F3, F7 y M4",
+  "fecha_descarga": "2026-12-07",
+  "tamano_bytes": 40331,
+  "sha256": "b90a522f35adadc6573969bee22cf2148c4daa6423e872328a7ff0ba9d4df18d",
+  "escrito_por": "codigo/31_descargar_soilgrids.py"
+}

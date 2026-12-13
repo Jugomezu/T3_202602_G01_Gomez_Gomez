@@ -1,0 +1,13 @@
+{
+  "archivo": "tarea1/shp/unidades_fonce.geojson",
+  "origen": "datos/tarea1/shp/cuencas_fonce.shp (diferencia topologica dentro de 24027010)",
+  "regla_topologica": "Particion estrictamente disjunta en EPSG:3116 recortada a 24027010 en orden: 24027030 -> 24027050 -> 24027070_int -> 24027040 -> 24027060 -> 24027010_int. Resuelve micro-traslapes de frontera (0.03 km2 y 0.25 km2) con solape final = 0 km2.",
+  "area_total_oficial_km2": 2098.85,
+  "area_total_3116_km2": 2099.5312,
+  "crs": "EPSG:4326",
+  "uso_en_t3": "Unidades espaciales no superpuestas para suelos (F3), M4a, M4b y Actividad 4",
+  "fecha_creacion": "2026-12-07",
+  "tamano_bytes": 583167,
+  "sha256": "bf60a8850efaf026714a796a272be56ba205338507b8686a369428a401a31c25",
+  "escrito_por": "codigo/32_suelos_awc_unidades.py"
+}

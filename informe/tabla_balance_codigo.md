@@ -1,5 +1,3 @@
-\borradorIA
-
 # Ecuaciones de balance por compartimento y donde se implementan (3A, esquema de compartimentos)
 
 Lineas segun la rama de M2 (`claude/project-thread-z3crla`, commit db4bbb3); hay que revisarlas si el codigo cambia.
@@ -36,3 +34,14 @@ no corrigen un estado.
 La cascada no se escribe tanque por tanque: se usa su respuesta equivalente (pesos w_j de la distribucion gamma,
 `pesos_nash`), que da el mismo caudal que n tanques lineales iguales en serie. Por eso T es el agua de toda la cascada,
 no la de cada tanque.
+
+## M4a y M4b, semidistribuido (`codigo/36_modelos_m4a_m4b.py`)
+
+| Compartimento | Ecuacion de balance | Instruccion que la implementa | Comprobacion independiente |
+|---|---|---|---|
+| SM_i, U_i, L_i (cada unidad) | las mismas de M2, unidad por unidad | l. 133 `dia = paso_m2(sm, u, l, ...)`; l. 140 actualiza estados | l. 157 `residuo_diario` por unidad con `assert`; `pruebas/test_m4.py` |
+| T_i (Nash por unidad) | T_i(t) = T_i(t-1) + qr_i - qr_t,i | `transitar(df["qr"].values, w)` | l. 157 (incluye T en S) |
+| Total en San Gil | sum_i (A_i/A)(S_i(t) - S_i(t-1)) = P - E - q | l. 177 `acum[col] += peso * df_u[col]` (flujos y estados) | l. 185 `residuo_diario` agregado; `resultados/m4/comparacion_m2_m4a_m4b.csv` (residuo max < 4e-13 mm) |
+
+Como los pesos suman 1 y la suma es lineal, el balance agregado cierra si cierra cada unidad.
+

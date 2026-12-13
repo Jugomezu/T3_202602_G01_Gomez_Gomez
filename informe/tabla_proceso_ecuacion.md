@@ -1,8 +1,8 @@
 # 3A.5: proceso fisico, ecuacion, variable, archivo y unidades (M1 y M2)
 
-> \borradorIA: tabla armada por Claude leyendo `codigo/modelo_m1.py` (rama de M1) y `codigo/modelo_m2.py` y
-> `codigo/nash.py` (rama de M2). Pendiente de revision de Juan. M4 (reuso del paso por unidad y ponderacion por area)
-> lo completa Andrea Gomez Mahecha.
+Tabla armada por Claude leyendo `codigo/modelo_m1.py`, `codigo/modelo_m2.py` y `codigo/nash.py`; revisada y aprobada por
+Juan (2026-12-11, 6:19 p. m.: "Bacaniimo está"). M4 (reuso del paso por unidad y ponderacion por area) lo completa
+Andrea Gomez Mahecha.
 
 Todas las laminas en mm (flujos en mm/dia); paso diario; las ecuaciones se aplican en el orden de la tabla.
 
@@ -39,3 +39,20 @@ Todas las laminas en mm (flujos en mm/dia); paso diario; las ecuaciones se aplic
 | Transito del flujo rapido por n embalses lineales iguales | w_j = F(j+1) - F(j), F = gamma acumulada (forma n, escala k) | `pesos_nash(n, k)` | n adim.; k en dias |
 | Retardo medio del pulso | n k | -- | dias |
 | Agua en transito (balance) | qr(t) - qr_transitado(t) = T(t) - T(t-1) | `T` | mm |
+
+## M4a y M4b: HBV semidistribuido (seccion 3.4) — `codigo/36_modelos_m4a_m4b.py` y `38_m4b_calibracion_y_act4.py`
+
+Hecho por Andrea Gomez Mahecha; filas agregadas al unir su rama (13 dic). Cada unidad i (6 unidades disjuntas,
+`datos/tarea1/shp/unidades_fonce.geojson`) usa las ecuaciones 1-10 de M2 sin cambios.
+
+| # | Proceso fisico | Ecuacion | Variable en el codigo | Unidad |
+|---|---|---|---|---|
+| 1 | Forzantes propias de cada unidad | P_i(t), ETp_i(t) | `p_mm`, `etp_mm` (`34_forzantes_unidades_fonce.py`) | mm/dia |
+| 2 | Mismo paso de M2 en cada unidad | ecuaciones 1-10 de M2 con estados SM_i, U_i, L_i | `paso_m2` en `correr_unidad_con_paso_m2` | mm |
+| 3 | Caudal en San Gil = suma ponderada por area | q(t) = sum_i (A_i/A) q_i(t) | `acum[col] += peso * df_u[col]`, `peso` = A_i/A | mm/dia |
+| 4 | M4a: parametros iguales en todas las unidades | theta_i = theta_M2 | `leer_parametros_m2` | -- |
+| 5 | M4b: capacidad de campo desde el suelo | FC_i = lambda AWC_200cm,i | `FC_awc200cm_mm`, `lambda_opt_V1` | mm; lambda adim. |
+| 6 | M4b: umbral de ET segun cobertura | LP_i = sum_c f_c,i LP_c (MapBiomas 2022) | `LP_POR_CLASE`, `LP_m4b` | adim. |
+| 7 | Nash (opcional) en cada unidad sobre qr_i | igual que M2 con Nash | `transitar` | mm/dia |
+| -- | Balance por unidad y agregado | P_i - E_i - q_i = dS_i; y lo mismo con las sumas ponderadas | `residuo_diario` l. 157 y l. 185 | mm/dia |
+

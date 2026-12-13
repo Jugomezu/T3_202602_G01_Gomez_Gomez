@@ -1,0 +1,4 @@
+episodio_id,descripcion,inicio,fin,n_dias_calendario,n_dias_q_valido,p_total_mm,etp_total_mm,q_total_mm,p_media_mm_d,etp_media_mm_d,q_media_mm_d,q_media_m3_s,q_min_m3_s,q_max_m3_s,coef_escorrentia_Q_P,bfi_lyne_hollick,Q5_mm_d,Q50_mm_d,Q95_mm_d,Q95_entre_Q5,S_FDC_ln,S_FDC_log10
+1_humedo_creciente,Humedo (La Nina 2022),2022-10-01,2022-12-29,90,90,701.8,268.1,709.0,7.798,2.979,7.878,191.37,46.42,449.24,1.0102,0.4902,2.608,6.909,15.609,5.99,1.1445,0.4971
+2_seco_estiaje,Seco (El Nino 2015-2016),2015-12-14,2016-03-12,90,90,219.2,307.1,102.4,2.435,3.412,1.137,27.63,18.44,70.12,0.467,0.7384,0.78,0.988,2.336,3.0,0.7056,0.3065
+3_transicion,Intermedio / Transicion (2017-2018),2017-10-24,2018-01-21,90,90,578.7,275.0,304.2,6.43,3.056,3.38,82.1,35.46,232.23,0.5256,0.5916,1.625,3.035,6.712,4.13,0.9698,0.4212

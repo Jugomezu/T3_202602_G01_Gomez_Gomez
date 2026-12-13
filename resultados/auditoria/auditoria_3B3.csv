@@ -48,3 +48,10 @@ R6,"M2 un dia a mano (R 10, E 4, SM 126, D 2, qr 5.4, qb 2.6, q 8 mm)",max |dif|
 R9,"q = 86.4 Q / A el 2005-11-24 (Q = 520 m3/s, A = 2098.85 km2)",a mano 21.4060 mm/dia; en forzantes 21.4060; en q_obs_mm() 21.4060,si
 R9,ETp de cuenca (mm/ano) dentro del rango de los 6 puntos ERA5-Land de la T2 (PM FAO-56),cuenca 1166; puntos 1083-1225; dias comunes 9131; ETp media 3.19 mm/dia,si
 R9,ETp guardada en forzantes vs recalculada desde datos/tarea2 (Voronoi),max |dif| = 5.0e-05 mm/dia,si
+M4,pesos de las 6 unidades = A_i / A y suman 1,suma 1.000000; areas 2098.85 vs 2098.85 km2; max |peso - A_i/A| = 4.7e-07,si
+M4,sum_i (A_i/A) P_i y ETp_i contra la P y ETp de cuenca de M1/M2 (media anual),P 2332 vs 2332 mm/ano (dif +0); ETp dif -0 mm/ano,si
+M4,R1: argumentos de caudal en el simulador de M4,0 funciones con argumento de caudal,si
+M4,R2: M4a_NASH re-simulado contra la serie y el NSE de B guardados,serie max |dif| 5.0e-06 mm/dia (CSV con 5 decimales); NSE B 0.6640 vs 0.6640; balance cierra True,si
+M4,R2: M4b_V1 re-simulado contra la serie y el NSE de B guardados,serie max |dif| 5.0e-06 mm/dia (CSV con 5 decimales); NSE B 0.6436 vs 0.6436; balance cierra True,si
+M4,R3: lambda calibrado solo con el bloque A (1999-2010) y es maximo local de NSE_A,lambda 2.1578: NSE_A 0.59808 / 0.59809 / 0.59808 (lambda -0.05 / opt / +0.05),si
+M4,"R4/R5: estados >= 0, SM_i <= FC_i y balance por unidad desde el CSV (24 series)",0 valores negativos; 0 dias con SM > FC; max |residuo| 3.2e-13 mm/dia,si
