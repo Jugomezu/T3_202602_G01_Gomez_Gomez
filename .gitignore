@@ -23,3 +23,9 @@ informe/*.aux
 informe/*.log
 informe/*.toc
 informe/*.out
+.pytest_cache/
+# Auxiliares de LaTeX
+informe/*.aux
+informe/*.log
+informe/*.toc
+informe/*.out

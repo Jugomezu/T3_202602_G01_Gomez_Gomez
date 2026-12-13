@@ -417,8 +417,11 @@ M4b homog\'eneo (FC = 463 en todas) & 463 & 0.646 & 0.688 & 0.681 & $-$6.8 \\
   equifinalidad): compensaci\'on de errores. $k_1$ es el mejor identificado.
 \end{enumerate}
 \vspace{0.3em}
-\pendiente{Recomendaci\'on final (decide Juan)}{Candidata: \textbf{M2 con cascada de Nash}, con sus propias m\'etricas:
-NSE B 0.66, KGE B 0.72, ET real m\'as cercana a Budyko--Fu. Se sostiene con la semilla 42, aunque su FC no (506$\to$800~mm). M4a con Nash da lo mismo con m\'as complejidad; M4b queda abajo (NSE 0.645, KGE 0.688, PBIAS $-$6.8\,\%).}
+\noindent\fcolorbox{green!45!black}{green!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{\color{green!40!black}Recomendaci\'on (D-REC1, Juan): M2 con cascada de Nash.} En validaci\'on B: NSE \dato{0.664}, KGE \dato{0.723},
+log-NSE 0.695, sesgo $-$0.2\,\%, ET real 1\,009~mm/a\~no (entre $P-q$ = 978 y Budyko--Fu = 1\,034). M4a con Nash da lo mismo con
+6 unidades: gana el m\'as simple. M4b con $\lambda$ queda abajo (NSE 0.645, KGE 0.688, sesgo $-$6.8\,\%). Su FC no se interpreta
+(cambia con la semilla).}}
 \end{frame}
 
 %---------------------------------------------------------------------
