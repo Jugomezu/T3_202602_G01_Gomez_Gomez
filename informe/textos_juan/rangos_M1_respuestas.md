@@ -13,3 +13,6 @@ Sc final (2026-12-13, 10:26 a. m.): "Ahi bien" (30 a 800 mm).
 k, lo mas rapido (2026-12-13, 10:26 a. m.): "Lo más rapido que puede salir es en 4 horas, dado que el modelo es diario, supongo que 1 día?"
 
 k, lo mas lento (2026-12-13, 10:29 a. m., despues del ejemplo de Claude con 60 dias sin lluvia): "Ok el sensible sería 0.01, porque con una residencia de 100 dias, el caudal después de 60 días habrá disminuido pero no se habrá secado"
+
+k minimo final (2026-12-13, 10:30 a. m.): "0.005 está bien para darle margen"
+Rangos finales: Sc 30-800 mm; k 0.005-0.99 1/dia (D-M1h).
