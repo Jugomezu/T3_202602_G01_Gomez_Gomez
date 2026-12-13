@@ -1,8 +1,5 @@
 # Insumos de la simulacion (seccion 2 del enunciado)
 
-> \borradorIA: tabla armada por Claude a partir de `datos/*.meta.json`, `codigo/forzantes.py` y las decisiones de
-> `informe/decisiones.md`. Pendiente de revision del equipo. Los suelos los completa Andrea Gomez Mahecha.
-
 Periodo comun para comparar modelos: 1998-01-01 a 2022-12-31, paso diario, dia local UTC-5 (D5); 1998 es
 calentamiento y no entra a las metricas (D-M1e). Todo en mm/dia. Area de la cuenca: 2 098.85 km2, calculada sobre el
 poligono (D-M1c). Caudal en lamina: q [mm/dia] = 86.4 Q [m3/s] / A [km2].

@@ -1,8 +1,8 @@
 # 3A.5: proceso fisico, ecuacion, variable, archivo y unidades (M1 y M2)
 
-> \borradorIA: tabla armada por Claude leyendo `codigo/modelo_m1.py` (rama de M1) y `codigo/modelo_m2.py` y
-> `codigo/nash.py` (rama de M2). Pendiente de revision de Juan. M4 (reuso del paso por unidad y ponderacion por area)
-> lo completa Andrea Gomez Mahecha.
+Tabla armada por Claude leyendo `codigo/modelo_m1.py`, `codigo/modelo_m2.py` y `codigo/nash.py`; revisada y aprobada por
+Juan (2026-12-11, 6:19 p. m.: "Bacaniimo está"). M4 (reuso del paso por unidad y ponderacion por area) lo completa
+Andrea Gomez Mahecha.
 
 Todas las laminas en mm (flujos en mm/dia); paso diario; las ecuaciones se aplican en el orden de la tabla.
 
