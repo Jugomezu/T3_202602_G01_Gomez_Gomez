@@ -90,7 +90,6 @@ sobre el flujo r\'apido y las actividades 1 y 4 de 6.0A. M\'odulo de profundizac
 %=====================================================================
 
 \subsection{Datos y control de calidad}
-\borradorIA
 Todo el periodo es 1998-01-01 a 2022-12-31 a paso diario, en d\'ia local (UTC$-$5, D5), con todas las variables en mm/d\'ia;
 1998 es calentamiento y no entra a ninguna m\'etrica (D-M1e). Los insumos, su resoluci\'on y el tratamiento de vac\'ios se
 resumen as\'i (la tabla completa est\'a en \codigo{informe/insumos_seccion2.md}):
@@ -160,7 +159,7 @@ ponderaci\'on por \'area y esquema. Lo hace Andrea G\'omez Mahecha.}
 
 \subsection{Del proceso f\'isico al c\'odigo (3A)}
 \label{sec:3A}
-\textbf{Arquitectura (3A.1).} \borradorIA
+\textbf{Arquitectura (3A.1).}
 El paso de un d\'ia (\codigo{paso_m1}, \codigo{paso_m2}), el ciclo en el tiempo (\codigo{simular_m1},
 \codigo{simular_m2}, \codigo{simular_m2_nash}), el optimizador (scripts 10, 13 y 18) y los diagn\'osticos y figuras est\'an
 separados. El paso no recibe caudales observados, el optimizador llama al mismo simulador que la validaci\'on, todos los
