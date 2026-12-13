@@ -182,4 +182,11 @@ con NSE casi igual (\textless{} 0.003; recomendacion M2 + Nash igual). Cambiar
 la semilla despues de ver resultados no mejora nada y obligaria a reescribir
 H13-H15. La prueba queda como evidencia de equifinalidad en
 \texttt{resultados/semillas/comparacion\_semilla42.csv}. \\
+D-PL5 & 2026-12-13 & En \texttt{datos/ideam/pluviometros/catalogo\_pl\_t3.csv}
+Encino (24020040) pasa a \texttt{usada\_t3=False}, con nota D-PL4/D-M1b; SHA-256
+actualizado en su \texttt{.meta.json}. Decide Juan (``Sure''). & Hallazgo de
+auditoria: el catalogo decia \texttt{usada\_t3=True} aunque el codigo ya excluia
+a Encino con \texttt{EXCLUIDAS\_PL} (forzantes.py). Solo corrige la incoherencia
+del archivo: la serie PL de cuenca sale identica (comprobado, 2 469 mm/ano) y
+nada se recorre. \\
 \end{longtable}
