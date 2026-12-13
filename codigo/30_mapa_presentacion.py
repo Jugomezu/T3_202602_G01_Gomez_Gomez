@@ -3,7 +3,7 @@ ERA5-Land que dan la ETp (Penman-Monteith FAO-56, T2) y los pluviometros de DHIM
 
 Solo dibuja datos que ya estan en `datos/`; no calcula ninguna cifra nueva.
 Salida: figuras/mapa_cuenca.pdf y .png, y figuras/firmas_ciclo_presentacion.png (panel de ciclo mensual de la
-figura de firmas del script 26, recortado para la diapositiva).
+figura de firmas del script 26, recortado para la diapositiva) y figuras/m4b_lambda_presentacion.png (panel de lambda del script 38).
 
 Uso: python codigo/30_mapa_presentacion.py
 """
@@ -73,7 +73,18 @@ def recortar_ciclo_firmas():
     panel_ciclo.save(SALIDA / "firmas_ciclo_presentacion.png")
 
 
+def recortar_lambda_m4b():
+    """Recorta el panel izquierdo (barrido de lambda en M4b) de la figura del script 38. Misma imagen, sin redibujar."""
+    from PIL import Image
+
+    imagen = Image.open(RAIZ / "resultados" / "m4" / "fig_m4b_lambda_calibracion.png")
+    ancho_px, alto_px = imagen.size
+    panel_lambda = imagen.crop((0, 0, int(ancho_px * 0.495), alto_px))
+    panel_lambda.save(SALIDA / "m4b_lambda_presentacion.png")
+
+
 if __name__ == "__main__":
     dibujar_mapa(*leer_insumos())
     recortar_ciclo_firmas()
+    recortar_lambda_m4b()
     print("figuras/mapa_cuenca.pdf")

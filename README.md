@@ -75,9 +75,6 @@ python codigo/36_modelos_m4a_m4b.py                                       # M4a 
 python codigo/37_almacenamientos_firmas_f8.py                             # F8/act. 4: almacenamientos en 3 episodios y firmas (H21)
 python codigo/38_m4b_calibracion_y_act4.py                                # M4b: factor lambda sobre AWC (D-M4b, H22) y actividad 4
 python codigo/39_f8_balances_validacion_firmas.py                         # F8: balances por episodio y firmas en validacion 2011-2022 (H23)
-python codigo/28_figuras_informe.py                                       # figuras del informe desde resultados/ (no corre modelos)
-python codigo/29_tablas_informe.py                                        # tablas LaTeX del informe desde resultados/
-bash informe/compilar.sh                                                  # corre 28 y 29, convierte anexos (pandoc) y compila informe/T3_202602_G01_informe.pdf
 python codigo/30_mapa_presentacion.py                                    # mapa de la cuenca y panel de firmas para la presentacion (no corre modelos)
 cd informe && pdflatex T3_202602_G01_presentacion.tex && pdflatex T3_202602_G01_presentacion.tex && cd ..   # presentacion (dos pasadas)
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP

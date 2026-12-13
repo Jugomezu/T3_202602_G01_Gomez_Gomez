@@ -20,7 +20,7 @@
 \setbeamerfont{frametitle}{size=\large,series=\bfseries}
 \setbeamercolor{frametitle}{fg=black}
 \setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
-\graphicspath{{../figuras/}}
+\graphicspath{{../figuras/}{../resultados/}}
 
 \newif\ifborradorIA
 \borradorIAtrue
@@ -32,6 +32,7 @@
 \newcommand{\pendiente}[2]{\par\noindent\fcolorbox{red!70!black}{red!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
   \small\textbf{\color{red!70!black}PENDIENTE: #1.} #2}}\par}
 \newcommand{\PM}{Penman--Monteith (FAO-56)}
+\newcommand{\andrea}{\hfill{\scriptsize\color{gray}Andrea G\'omez Mahecha}}
 \newcommand{\dato}[1]{\textbf{\color{blue!60!black}#1}}
 
 \title{Simulaci\'on continua lluvia--caudal del r\'io Fonce en San Gil}
@@ -117,9 +118,21 @@ $P-q$ & 978 & 826 & 1\,130\\
 \end{frame}
 
 %---------------------------------------------------------------------
-\begin{frame}{Suelos y capacidad de agua (secci\'on 2, 6.0A act.~1)}
-\pendiente{Suelos y AWC}{Textura, profundidad, CC, PMP y conductividad (SoilGrids), mapa de unidades y capacidad de
-almacenamiento. \textbf{Lo presenta Andrea G\'omez Mahecha}; esta diapositiva la llena ella.}
+\begin{frame}{Suelos y agua disponible (secci\'on 2, 6.0A act.~1) \andrea}
+\begin{columns}[c]
+\column{0.46\textwidth}
+\centering\includegraphics[height=0.84\textheight]{suelos/fig_mapa_unidades_awc.png}
+\column{0.52\textwidth}
+\small
+\begin{itemize}
+\item SoilGrids v2.0 (250~m), 6 capas hasta 2~m, 6 unidades.
+\item Franco-arcillosos a arcillosos (arcilla 34.8--43.1\,\%), mucho carbono org\'anico (22.5--32.8~g/kg).
+\item $\text{AWC} = \sum_j (\theta_{CC,j} - \theta_{PMP,j})\,\Delta z_j$.
+\item \textbf{D9}: perfil de 200~cm (bosque y p\'aramo exploran 1.5--2~m). AWC ponderado \dato{214.75~mm} (191.75--233.27);
+  con 60~cm ser\'ia 72.14 y con 100~cm 113.74.
+\item AWC var\'ia poco entre unidades ($\pm$10\,\%). FC de M2 V1 (800~mm) queda muy por encima: FC no es la capacidad del suelo.
+\end{itemize}
+\end{columns}
 \end{frame}
 
 %---------------------------------------------------------------------
@@ -346,15 +359,48 @@ BFI (Lyne--Hollick) & 0.593 & 0.611 & 0.645 & 0.639 \\
 \end{frame}
 
 %---------------------------------------------------------------------
-\begin{frame}{M4a y M4b: HBV semidistribuido (6.4)}
-\pendiente{M4a/M4b y comparaciones 6.4}{Unidades, par\'ametros por unidad, comparaci\'on M2--M4a (dividir la cuenca) y
-M4a--M4b (heterogeneidad del suelo), con su hip\'otesis. \textbf{Lo presenta Andrea G\'omez Mahecha}; esta diapositiva la llena ella.}
+\begin{frame}{M4a y M4b: HBV semidistribuido (6.4, H20 y H22) \andrea}
+\begin{columns}[c]
+\column{0.42\textwidth}
+\includegraphics[width=\linewidth]{m4b_lambda_presentacion.png}\\
+{\scriptsize M4b: barrido de $\lambda$ en $FC_i = \lambda\,\text{AWC}_i$ (calibra en A).}
+\column{0.57\textwidth}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth}{\begin{tabular}{lrrrrr}
+\toprule
+Validaci\'on B & FC (mm) & NSE & KGE & logNSE & PBIAS \\
+\midrule
+M2 con Nash & 506 & 0.664 & 0.723 & 0.695 & $-$0.2 \\
+M4a con Nash (6 unidades) & -- & 0.664 & 0.723 & 0.694 & +0.2 \\
+M4b, $\lambda^*$ = 2.16 & 463 pond. & 0.645 & 0.688 & 0.680 & $-$6.8 \\
+M4b homog\'eneo (FC = 463 en todas) & 463 & 0.646 & 0.688 & 0.681 & $-$6.8 \\
+\bottomrule
+\end{tabular}}\\[0.4em]
+\small
+\begin{itemize}
+\item \textbf{Dividir la cuenca} (M2$\to$M4a): mismo ajuste en validaci\'on.
+\item \textbf{Suelo heterog\'eneo} (M4b vs homog\'eneo): difieren $<$ 0.0022. Con AWC $\pm$10\,\% entre unidades no hay ganancia.
+\item M4b subestima el caudal ($-$6.8\,\%): LP por cobertura (0.59) da m\'as ET (1\,085 vs 984~mm/a\~no).
+\end{itemize}
+\end{columns}
 \end{frame}
 
 %---------------------------------------------------------------------
-\begin{frame}{M\'odulo B: suelos y flujo subsuperficial (6.0A act.~2, 3 y 6)}
-\pendiente{M\'odulo B}{$\theta(\psi)$ y $K(\theta)$ van Genuchten--Mualem en $\ge$2 perfiles; Darcy con dos cargas y
-$\Delta V = S_y A \Delta h$; cuatro preguntas de generaci\'on de escorrent\'ia. \textbf{Lo presenta Andrea G\'omez Mahecha}.}
+\begin{frame}{M\'odulo B: flujo en el suelo (6.0A act.~2, 3, 6) \andrea}
+\begin{columns}[c]
+\column{0.50\textwidth}
+\includegraphics[width=\linewidth]{modulo_b/fig_mecanismos_ks_vs_lluvia.png}
+\column{0.49\textwidth}
+\small
+\begin{itemize}
+\item van Genuchten--Mualem con Rosetta H3 en las 36 capas. Rosetta da $\theta_{CC}$ mayor que SoilGrids (+0.067); SoilGrids representa mejor estos suelos con mucho carbono.
+\item $K_s$ = 856--968~mm/d en superficie y 396--462 a 1--2~m, contra lluvia diaria m\'axima de 104--115~mm/d: \textbf{0 d\'ias con $P > K_s$}.
+  $\Rightarrow$ no domina Horton sino saturaci\'on (Dunne) y \textbf{flujo subsuperficial lateral}.
+\item Darcy (Mogoticos): $q_z$ de 0.015 (seco) a 2.33 (drenaje) y 155~mm/d (frente h\'umedo); lateral $K_s\sin\beta$ 37--78~mm/d a 5$^\circ$.
+\item Acu\'ifero libre: $S_y \approx 0.18$; bajar 0.5~m el nivel libera 91~mm.
+\end{itemize}
+\end{columns}
 \end{frame}
 
 %---------------------------------------------------------------------
@@ -366,12 +412,13 @@ $\Delta V = S_y A \Delta h$; cuatro preguntas de generaci\'on de escorrent\'ia. 
 \item \textbf{Qui\'en hace qu\'e}: U hace los picos, L sostiene el estiaje y nunca se vac\'ia; $q_b$ tiene un techo estructural (PERC).
   Ning\'un modelo reproduce los picos diarios: apunta a la lluvia diaria promediada y a una respuesta m\'as r\'apida que un d\'ia.
 \item \textbf{M\'as tanques}: M1$\to$M2 mejora medios, bajos y el cierre de la ET, no los picos. Nash cambia poco (Tc $<$ 1 d\'ia).
+  Dividir la cuenca (M4a) o darle suelo por unidad (M4b) no mejora: el suelo var\'ia poco y la respuesta es subsuperficial.
 \item \textbf{Identificabilidad}: FC no se identifica con caudal diario (tope con NSE, 123 con KGE, todo el rango en
   equifinalidad): compensaci\'on de errores. $k_1$ es el mejor identificado.
 \end{enumerate}
 \vspace{0.3em}
 \pendiente{Recomendaci\'on final (decide Juan)}{Candidata: \textbf{M2 con cascada de Nash}, con sus propias m\'etricas:
-NSE B 0.66, KGE B 0.72, ET real m\'as cercana a Budyko--Fu. Se sostiene con la semilla 42, aunque su FC no (506$\to$800~mm). Salvo que M4b resulte mejor.}
+NSE B 0.66, KGE B 0.72, ET real m\'as cercana a Budyko--Fu. Se sostiene con la semilla 42, aunque su FC no (506$\to$800~mm). M4a con Nash da lo mismo con m\'as complejidad; M4b queda abajo (NSE 0.645, KGE 0.688, PBIAS $-$6.8\,\%).}
 \end{frame}
 
 %---------------------------------------------------------------------
@@ -402,6 +449,29 @@ NSE B 0.66, KGE B 0.72, ET real m\'as cercana a Budyko--Fu. Se sostiene con la s
 \centering\small
 \adjustbox{max width=0.8\linewidth}{\input{tablas/tab_picos.tex}}\\[0.8em]
 \raggedright Los dos modelos sobrestiman los bajos (17--23\,\%) y dejan los picos en 54\,\%: M2 no gana por los picos.
+\end{frame}
+
+\begin{frame}{Respaldo: balance por episodio (F8, H23) \andrea}
+\scriptsize\centering
+\begin{tabular}{llrrrrr}
+\toprule
+Episodio & Modelo & $P$ & $E$ & $Q$ & $\Delta S_{tot}$ & residuo \\
+ & & \multicolumn{4}{c}{mm} & mm \\
+\midrule
+H\'umedo 2022-10-01 a 12-29 & M2 Nash & 701.8 & 268.1 & 495.6 & $-$62.0 & 2.8e-13 \\
+ & M4a Nash & 701.8 & 267.8 & 495.5 & $-$61.5 & $-$8.5e-14 \\
+ & M4b $\lambda$ & 701.8 & 267.7 & 498.0 & $-$63.9 & $-$1.9e-13 \\
+Seco 2015-12-14 a 2016-03-12 & M2 Nash & 219.2 & 171.4 & 97.7 & $-$50.0 & $-$5.7e-14 \\
+ & M4a Nash & 219.2 & 171.4 & 98.2 & $-$50.4 & $-$8.5e-14 \\
+ & M4b $\lambda$ & 219.2 & 220.0 & 79.8 & $-$80.5 & 1.1e-13 \\
+Transici\'on 2017-10-24 a 2018-01-21 & M2 Nash & 578.7 & 259.3 & 335.7 & $-$16.3 & 3.6e-14 \\
+ & M4a Nash & 578.7 & 258.3 & 336.3 & $-$15.9 & $-$1.1e-14 \\
+ & M4b $\lambda$ & 578.7 & 269.5 & 319.5 & $-$10.3 & 8.5e-14 \\
+\bottomrule
+\end{tabular}\\[0.6em]
+\raggedright\small
+En el episodio seco M4b evapora m\'as (220 vs 171~mm) y saca menos caudal: es el efecto de LP por cobertura. Las recesiones de los tres
+modelos son m\'as r\'apidas que la observada ($k_{rec}$ 0.085 vs 0.038/d): el acu\'ifero real descarga m\'as lento que el tanque L.
 \end{frame}
 
 \begin{frame}{Respaldo: sensibilidad completa (sin recalibrar)}
