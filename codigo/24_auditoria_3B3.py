@@ -259,8 +259,58 @@ def riesgo_9(fz):
            dif < 1e-3)
 
 
+# ---------------------------------------------------------------- M1: decisiones D-M1a a D-M1g contra el codigo
+def decisiones_m1(fz):
+    # D-M1a/D-M1b: P de pluviometros = Thiessen diario con las estaciones que tienen dato, sin Encino ni Pueblo Viejo
+    P_pl, pesos = f.p_pluviometros(devolver_pesos=True)
+    dif = np.nanmax(np.abs(P_pl.reindex(fz.index) - fz.P_pl))
+    usadas = sorted({c for combo in pesos for c in combo})
+    sin_excluidas = 24020040 not in usadas and 24020230 not in usadas
+    pesos_completo = max(pesos.items(), key=lambda kv: len(kv[0]))[1][0]
+    suma_max = max(abs(w.sum() - 1) for w, _ in pesos.values())
+    anotar("D-M1a/b", "P_pl de forzantes = Thiessen diario recalculado; Encino y Pueblo Viejo fuera",
+           f"max |dif| = {dif:.1e} mm/dia; {len(pesos)} combinaciones de estaciones; estaciones {usadas}; "
+           f"max |suma pesos - 1| = {suma_max:.1e}; peso de Mamonal con las 6 = {pesos_completo.get(24020150, 0):.3f}",
+           dif < 1e-3 and sin_excluidas and suma_max < 1e-6)
+    # D-M1c: area calculada del poligono contra la tabla de la T1
+    area_t1 = pd.read_csv(f.DATOS / "tarea1/areas_cuencas.csv").set_index("gauge_id").at[f.GAUGE, "area_km2"]
+    anotar("D-M1c", "area geodesica del poligono contra la T1", f"{f.area_cuenca_km2():.3f} km2 vs T1 {area_t1} km2",
+           abs(f.area_cuenca_km2() - area_t1) < 0.01)
+    # D-M1d: offset del log-NSE comun y por debajo del caudal minimo observado
+    from metricas import OFFSET_LOG_MM_DIA
+    anotar("D-M1d", "offset del log-NSE", f"{OFFSET_LOG_MM_DIA} mm/dia; q_obs minimo {fz.q_obs.min():.3f} mm/dia",
+           OFFSET_LOG_MM_DIA == 0.1 and OFFSET_LOG_MM_DIA < fz.q_obs.min())
+    # D-M1e y D-M1f: bloques y configuracion de la evolucion diferencial tal como dice la decision
+    c10 = importlib.import_module("10_calibrar_m1")
+    config = (c10.SEMILLA, c10.POBLACION_POR_PARAMETRO, c10.GENERACIONES_MAX, c10.TOLERANCIA, c10.BLOQUE_A, c10.BLOQUE_B)
+    esperada = (20261205, 15, 300, 1e-8, ("1999-01-01", "2010-12-31"), ("2011-01-01", "2022-12-31"))
+    sint = leer_calibracion("m1/calibracion_v1_sintetico.csv")
+    anotar("D-M1e/f", "bloques y evolucion diferencial de 10_calibrar_m1.py iguales a la decision; prueba sintetica",
+           f"config igual: {config == esperada}; sintetico Sc {float(sint['Sc_mm']):.4f} (60), k {float(sint['k_dia']):.6f} "
+           f"(0.08), {sint['generaciones']} generaciones, {sint['simulaciones']} simulaciones",
+           config == esperada and abs(float(sint["Sc_mm"]) - 60) < 0.01 and abs(float(sint["k_dia"]) - 0.08) < 1e-5)
+    # D-M1g: los eventos del script 27 son los 10 dias de mayor P separados >= 10 dias, ventana -2/+7
+    ev = pd.read_csv(RES / "m1/balance_eventos_m1.csv", parse_dates=["dia_pico", "inicio", "fin"])
+    picos = []
+    for pos in np.argsort(-fz.P.to_numpy()):          # mismo criterio escrito de nuevo, sin importar el script 27
+        if fz.index[pos] <= pd.Timestamp(c13.CALENTAMIENTO_FIN):      # ningun pico en el calentamiento (Juan, 2026-12-13)
+            continue
+        if all(abs(pos - o) >= 10 for o in picos):
+            picos.append(int(pos))
+        if len(picos) == 10:
+            break
+    mis_picos = sorted(fz.index[picos])
+    ventana_ok = ((ev.dia_pico - ev.inicio).dt.days.eq(2) & (ev.fin - ev.dia_pico).dt.days.eq(7)).all()
+    en_1998 = int((ev.dia_pico.dt.year == 1998).sum())
+    anotar("D-M1g", "eventos del script 27 = 10 dias de mayor P de 1999-2022 (>= 10 dias entre si), ventana -2/+7",
+           f"mismos dias pico: {list(ev.dia_pico) == mis_picos}; ventanas -2/+7: {ventana_ok}; eventos en 1998 "
+           f"(calentamiento): {en_1998}; cierre max {ev.residuo_max_abs_mm.max():.1e} mm/dia",
+           list(ev.dia_pico) == mis_picos and ventana_ok and en_1998 == 0)
+
+
 def main():
     fz = forzantes()
+    decisiones_m1(fz)
     riesgo_1(fz)
     riesgo_2(fz)
     riesgo_3(fz)

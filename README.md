@@ -59,9 +59,10 @@ python codigo/23_et_modelos_vs_balance.py                                 # secc
 python codigo/24_auditoria_3B3.py                                        # auditoria 3B.3: una prueba por riesgo, salida en resultados/auditoria/
 python codigo/25_semillas_v1.py m1 20261211                                # (y m1 20261212, m2 20261211, m2 20261212) robustez a la semilla de V1
 python codigo/26_firmas_hidrologicas.py                                   # seccion 6.1: firmas hidrologicas, observado contra M1 V1, M2 V1 y M2 Nash (H18)
-python codigo/27_figuras_informe.py                                       # figuras del informe desde resultados/ (no corre modelos)
-python codigo/28_tablas_informe.py                                        # tablas LaTeX del informe desde resultados/
-bash informe/compilar.sh                                                  # corre 27 y 28, convierte anexos (pandoc) y compila informe/T3_202602_G01_informe.pdf
+python codigo/27_balance_eventos_m1.py                                 # seccion 6.0: balance de masa de M1 por bloque (calentamiento, A, B) y por evento (10 dias pico de P)
+python codigo/28_figuras_informe.py                                       # figuras del informe desde resultados/ (no corre modelos)
+python codigo/29_tablas_informe.py                                        # tablas LaTeX del informe desde resultados/
+bash informe/compilar.sh                                                  # corre 28 y 29, convierte anexos (pandoc) y compila informe/T3_202602_G01_informe.pdf
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
