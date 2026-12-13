@@ -280,7 +280,7 @@ Juan escogi\'o (queda registrado en cada archivo).
 La auditor\'ia del c\'odigo del agente (3B.3) la hizo una sesi\'on distinta de las que programaron M1 y M2 y revis\'o los nueve
 riesgos del enunciado: caudal observado dentro del simulador, simulador distinto en calibraci\'on y validaci\'on, fuga de
 datos de validaci\'on, recortes silenciosos de estados, balance tautol\'ogico, ecuaciones modificadas, datos sint\'eticos o
-rellenados, rangos o semillas convenientes y unidades. Las 44 pruebas de \codigo{codigo/24_auditoria_3B3.py} se cumplen;
+rellenados, rangos o semillas convenientes y unidades. Las 56 pruebas de \codigo{codigo/24_auditoria_3B3.py} se cumplen, incluidas siete sobre M4a/M4b que agreg\'o despu\'es una sesi\'on distinta de la que program\'o M4 (anexo~\ref{anx:auditoria});
 entre ellas, simular con el caudal observado borrado o permutado da exactamente la misma serie, y el balance se rehace desde
 los CSV guardados con una mutaci\'on de control (inflar $q_r$ 1\,\%) que la prueba s\'i detecta.
 
@@ -699,7 +699,7 @@ M4b con un FC homog\'eneo de 463~mm da las mismas m\'etricas (diferencias $< 0.0
 ($\pm 10$\,\%) no aporta nada en San Gil, y lo que s\'i cuenta es el tama\~no total del suelo, que la calibraci\'on lleva muy por
 encima de lo medido: el almacenamiento real incluye saprolito y agua por debajo de 2~m, o el FC alto compensa otro error (secci\'on~\ref{sec:calibracion}).
 El KGE de M4b a priori (0.770) es el m\'as alto de todos solo porque su suelo chico aumenta la variabilidad de los picos; no se
-lee como mejor modelo porque empeora el log-NSE y el sesgo. M4b a priori con los par\'ametros de M2 Nash tambi\'en se corri\'o y falla (NSE B 0.58, sesgo +16\,\%), por eso no se muestra.
+lee como mejor modelo porque empeora el log-NSE y el sesgo. Adem\'as, $\lambda$ casi no se identifica: NSE en A queda entre 0.596 y 0.598 para $\lambda$ entre 1.5 y 3.0 (FC ponderado 322--644~mm; \codigo{resultados/m4/barrido_lambda_m4b.csv}), la misma equifinalidad del tama\~no del suelo que en M2 (secci\'on~\ref{sec:equifinalidad}). M4b a priori con los par\'ametros de M2 Nash tambi\'en se corri\'o y falla (NSE B 0.58, sesgo +16\,\%), por eso no se muestra.
 
 \begin{table}[htbp]
 \centering\scriptsize
@@ -929,6 +929,10 @@ Copia textual de \codigo{informe/textos_juan/}.
 \subsection{Auditor\'ia del c\'odigo del agente (3B.3)}
 \label{anx:auditoria}
 {\small\input{anexos_tex/auditoria_F4.tex}}
+
+\paragraph{Extensi\'on a M4a y M4b (13 dic).} Siete pruebas m\'as en \codigo{codigo/24_auditoria_3B3.py}, hechas por una sesi\'on
+que no program\'o M4; con ellas el script pasa 56 de 56.
+{\scriptsize\input{tablas/tab_auditoria_m4.tex}}
 
 \subsection{Regulaci\'on del caudal (D-Q1)}
 \label{anx:regulacion}

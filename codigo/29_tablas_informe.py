@@ -345,6 +345,22 @@ def tabla_f8_balances():
     escribir("tab_f8_balances", lineas)
 
 
+
+def tabla_auditoria_m4():
+    """Pruebas de la auditoria 3B.3 extendidas a M4a/M4b (filas con riesgo = M4 en el CSV del script 24)."""
+    audit = pd.read_csv(RES / "auditoria" / "auditoria_3B3.csv")
+    audit = audit[audit.riesgo == "M4"]
+
+    def tex(texto):
+        return str(texto).replace("%", r"\%").replace("_", r"\_").replace("|", r"$|$").replace(">=", r"$\geq$").replace("<=", r"$\leq$")
+
+    lineas = [r"\begin{tabular}{p{6.2cm}p{8.0cm}p{0.7cm}}", r"\toprule", r"Prueba & Cifra & Cumple \\", r"\midrule"]
+    for _, fila in audit.iterrows():
+        lineas.append(f"{tex(fila.prueba)} & {tex(fila.cifra)} & {tex(fila.cumple)} \\\\")
+    lineas += [r"\bottomrule", r"\end{tabular}"]
+    escribir("tab_auditoria_m4", lineas)
+
+
 if __name__ == "__main__":
     SALIDA.mkdir(parents=True, exist_ok=True)
     tabla_balance()
@@ -364,3 +380,4 @@ if __name__ == "__main__":
     tabla_m4()
     tabla_act4()
     tabla_f8_balances()
+    tabla_auditoria_m4()
