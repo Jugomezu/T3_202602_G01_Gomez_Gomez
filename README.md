@@ -81,7 +81,7 @@ _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
 | Coberturas 2022 | MapBiomas Colombia, recorte de la T1 |
 | IMERG V07 diaria por dia local (UTC-5), 6 cuencas, 1998-2022 | Google Earth Engine (`NASA/GPM_L3/IMERG_V07`, 30 min) con `codigo/02_imerg_dia_local_gee.js`; `datos/imerg/` |
 | Pluviometros diarios (dia pluviometrico), 8 estaciones, 1998-2022 | IDEAM, DHIME (descarga del 4 dic 2026); `datos/ideam/pluviometros/` con catalogo de coordenadas |
-| SoilGrids por capas hasta 2 m | _Pendiente (F3, Andrea Gomez Mahecha)_ |
+| SoilGrids v2.0 por capas hasta 2 m | ISRIC (250 m, 6 profundidades) agregado con `codigo/29_suelos_awc_unidades.py` (F3, Andrea Gomez Mahecha); `datos/soilgrids/` y `resultados/suelos/` |
 
 El DEM ALOS de 12 m (31 MB) no se copia para no inflar el `.git` del ZIP; esta en la T1
 (`Analisis_De_Cuenca/data/dem/dem_fonce_alos_12m.tif`, repositorio Jugomezu/hidrologia-cuenca-fonce).
