@@ -159,14 +159,14 @@ ninguna calibracion.
 | D-M1c | Area del poligono contra la T1 | 2098.853 km2 contra 2098.85 |
 | D-M1d | Offset del log-NSE | 0.1 mm/dia en `metricas.py:9`, unico para todos; q_obs minimo 0.716 mm/dia |
 | D-M1e y D-M1f | Constantes de `10_calibrar_m1.py` contra la decision; prueba sintetica | Iguales (semilla, popsize 15, 300 generaciones, tol 1e-8, bloques); el sintetico recupera Sc 60.0000 y k 0.080000 en 65 generaciones y 1980 simulaciones |
-| D-M1g | Escribir de nuevo el criterio de eventos (sin importar el script 27) | Mismos 10 dias pico y ventanas de -2/+7 dias |
+| D-M1g | Escribir de nuevo el criterio de eventos (sin importar el script 27) | Mismos 10 dias pico, ventanas de -2/+7 dias y ninguno en 1998 (tras la correccion M1-2) |
 
 ### Hallazgos de M1 (reportados, no corregidos)
 
 | # | Hallazgo | Gravedad | Correccion propuesta |
 |---|---|---|---|
 | M1-1 | `datos/ideam/pluviometros/catalogo_pl_t3.csv` tiene `usada_t3 = True` para Encino (24020040), y su `.meta.json` dice que solo Pueblo Viejo queda fuera. El codigo si lo excluye (`forzantes.py:20`), asi que el resultado no cambia, pero el archivo contradice D-M1b | Menor (metadatos) | Poner `usada_t3 = False` y la nota "fuera de la T3 (D-M1b)" en Encino, y actualizar el SHA-256 del `.meta.json`. Juan decide |
-| M1-2 | 2 de los 10 eventos de D-M1g caen en 1998 (5 de mayo y 27 de julio), el ano de calentamiento, cuando S todavia depende de S0 = 0 | Menor (interpretacion) | Para la lectura fisica del cociente q/P por evento, tomar solo 1999-2022 o decir que esos dos estan en calentamiento. El balance cierra igual |
+| M1-2 | 2 de los 10 eventos de D-M1g caian en 1998 (5 de mayo y 27 de julio), el ano de calentamiento, cuando S todavia depende de S0 = 0 | Menor (interpretacion) | Corregido a pedido de Juan (13 dic): el script 27 ya no busca picos en 1998. Entran 2011-05-13 y 2017-06-11; los otros 8 no cambian y todo cierra. La prueba D-M1g del script 24 exige 0 eventos en 1998 |
 | M1-3 | `balance_eventos_m1.csv` guarda el residuo con 4 decimales y aparece como 0.0 o -0.0 | Cosmetico | Guardar el residuo con notacion cientifica (o 9 decimales) para que se vea que es ~1e-6 y no un cero forzado |
 | M1-4 | El script 27 usa la columna `S_ini` del CSV, no S(t-1); por si solo no comprueba la continuidad de S | Ninguna en la practica | Ya lo cubre la prueba R5 (continuidad S_ini(t) - S(t-1) = 0.0) |
 

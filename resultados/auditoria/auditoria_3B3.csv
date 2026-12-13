@@ -3,7 +3,7 @@ D-M1a/b,P_pl de forzantes = Thiessen diario recalculado; Encino y Pueblo Viejo f
 D-M1c,area geodesica del poligono contra la T1,2098.853 km2 vs T1 2098.85 km2,si
 D-M1d,offset del log-NSE,0.1 mm/dia; q_obs minimo 0.716 mm/dia,si
 D-M1e/f,bloques y evolucion diferencial de 10_calibrar_m1.py iguales a la decision; prueba sintetica,"config igual: True; sintetico Sc 60.0000 (60), k 0.080000 (0.08), 65 generaciones, 1980 simulaciones",si
-D-M1g,"eventos del script 27 = 10 dias de mayor P (>= 10 dias entre si), ventana -2/+7",mismos dias pico: True; ventanas -2/+7: True; eventos en 1998 (calentamiento): 2; cierre max 0.0e+00 mm/dia,si
+D-M1g,"eventos del script 27 = 10 dias de mayor P de 1999-2022 (>= 10 dias entre si), ventana -2/+7",mismos dias pico: True; ventanas -2/+7: True; eventos en 1998 (calentamiento): 0; cierre max 0.0e+00 mm/dia,si
 R1,argumentos de caudal en paso/simular/iniciales,0 funciones con argumento de caudal,si
 R1,M1 V1: q con Q obs en blanco y permutado,max |dif| = 0.0e+00 mm/dia,si
 R1,M2 V1: q con Q obs en blanco y permutado,max |dif| = 0.0e+00 mm/dia,si

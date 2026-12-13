@@ -293,6 +293,8 @@ def decisiones_m1(fz):
     ev = pd.read_csv(RES / "m1/balance_eventos_m1.csv", parse_dates=["dia_pico", "inicio", "fin"])
     picos = []
     for pos in np.argsort(-fz.P.to_numpy()):          # mismo criterio escrito de nuevo, sin importar el script 27
+        if fz.index[pos] <= pd.Timestamp(c13.CALENTAMIENTO_FIN):      # ningun pico en el calentamiento (Juan, 2026-12-13)
+            continue
         if all(abs(pos - o) >= 10 for o in picos):
             picos.append(int(pos))
         if len(picos) == 10:
@@ -300,10 +302,10 @@ def decisiones_m1(fz):
     mis_picos = sorted(fz.index[picos])
     ventana_ok = ((ev.dia_pico - ev.inicio).dt.days.eq(2) & (ev.fin - ev.dia_pico).dt.days.eq(7)).all()
     en_1998 = int((ev.dia_pico.dt.year == 1998).sum())
-    anotar("D-M1g", "eventos del script 27 = 10 dias de mayor P (>= 10 dias entre si), ventana -2/+7",
+    anotar("D-M1g", "eventos del script 27 = 10 dias de mayor P de 1999-2022 (>= 10 dias entre si), ventana -2/+7",
            f"mismos dias pico: {list(ev.dia_pico) == mis_picos}; ventanas -2/+7: {ventana_ok}; eventos en 1998 "
            f"(calentamiento): {en_1998}; cierre max {ev.residuo_max_abs_mm.max():.1e} mm/dia",
-           list(ev.dia_pico) == mis_picos and ventana_ok)
+           list(ev.dia_pico) == mis_picos and ventana_ok and en_1998 == 0)
 
 
 def main():
