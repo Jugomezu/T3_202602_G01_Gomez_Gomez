@@ -14,7 +14,7 @@ Este archivo es interno: no va en el ZIP de entrega.
 - [x] **Esquemas** (`codigo/21_esquemas_m1_m2nash.py`): esquema de M4a/M4b en `figuras/esquema_m4` (13 dic).
 - [x] **ET contra balance, seccion 2** (`codigo/23_et_modelos_vs_balance.py`): agregar M4a y M4b.
 - [x] **Tabla de insumos, seccion 2**: suelos (CC, PMP, textura, profundidad, fuente).
-- [x] Mismo estilo de codigo (CLAUDE.md), nombres con unidades, scripts numerados sin chocar con 01-28.
+- [x] Mismo estilo de codigo (CLAUDE.md), nombres con unidades, scripts numerados sin chocar con 01-29.
 
 ## Hipotesis de comparacion de modelos (6.4)
 - [x] Revisar si ella escribio hipotesis M2-M4a-M4b con commit ANTES de correr M4.

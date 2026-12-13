@@ -60,6 +60,9 @@ python codigo/24_auditoria_3B3.py                                        # audit
 python codigo/25_semillas_v1.py m1 20261211                                # (y m1 20261212, m2 20261211, m2 20261212) robustez a la semilla de V1
 python codigo/26_firmas_hidrologicas.py                                   # seccion 6.1: firmas hidrologicas, observado contra M1 V1, M2 V1 y M2 Nash (H18)
 python codigo/27_balance_eventos_m1.py                                 # seccion 6.0: balance de masa de M1 por bloque (calentamiento, A, B) y por evento (10 dias pico de P)
+python codigo/28_figuras_informe.py                                       # figuras del informe desde resultados/ (no corre modelos)
+python codigo/29_tablas_informe.py                                        # tablas LaTeX del informe desde resultados/
+bash informe/compilar.sh                                                  # corre 28 y 29, convierte anexos (pandoc) y compila informe/T3_202602_G01_informe.pdf
 # Parte de Andrea Gomez Mahecha (F3 suelos, modulo B, M4a/M4b, F8); renumerados 28-36 -> 31-39 al unir (D-INT1)
 python codigo/31_descargar_soilgrids.py                                   # descarga SoilGrids v2.0 por WCS (6 capas hasta 2 m) a datos/soilgrids/
 python codigo/32_suelos_awc_unidades.py                                   # F3: CC, PMP y AWC por unidad (0-60, 0-100, 0-200 cm)

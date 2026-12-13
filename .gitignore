@@ -17,4 +17,10 @@ informe/latex/*.toc
 informe/latex/*.bbl
 informe/latex/*.blg
 informe/latex/*.synctex.gz
+
+# Auxiliares de LaTeX
+informe/*.aux
+informe/*.log
+informe/*.toc
+informe/*.out
 .pytest_cache/

@@ -1,0 +1,179 @@
+\subsubsection{3A.5: proceso fisico, ecuacion, variable, archivo y unidades (M1
+y M2)}
+
+Tabla armada por Claude leyendo \texttt{codigo/modelo\_m1.py},
+\texttt{codigo/modelo\_m2.py} y \texttt{codigo/nash.py}; revisada y aprobada por
+Juan (2026-12-11, 6:19 p.~m.: ``Bacaniimo está''). M4 (reuso del paso por unidad
+y ponderacion por area) lo completa Andrea Gomez Mahecha.
+
+Todas las laminas en mm (flujos en mm/dia); paso diario; las ecuaciones se
+aplican en el orden de la tabla.
+
+\paragraph{\texorpdfstring{M1: embalse lineal (seccion 3.1) ---
+\texttt{codigo/modelo\_m1.py}, funcion
+\texttt{paso\_m1}}{M1: embalse lineal (seccion 3.1) --- codigo/modelo\_m1.py, funcion paso\_m1}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proceso fisico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuacion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variable en el codigo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unidad
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Entra la lluvia al tanque & W = S(t-1) + P & \texttt{W}, \texttt{S},
+\texttt{P} & mm \\
+2 & ET real limitada por el agua y por la humedad (umbral Sc) & E = min{[}W, ETp
+min(1, W/Sc){]} & \texttt{E}, \texttt{ETp}, \texttt{Sc} & mm/dia; Sc en mm \\
+3 & Descarga lineal: fraccion k de lo que queda & q = k (W - E) & \texttt{q},
+\texttt{k} & mm/dia; k en 1/dia \\
+4 & Almacenamiento al final del dia & S(t) = W - E - q & \texttt{S\_nuevo} &
+mm \\
+-- & Balance revisado aparte & P - E - q - (S\_fin - S\_ini) = 0 (tol 1e-9) &
+\texttt{balance.residuo\_diario} (\texttt{codigo/balance.py}) & mm/dia \\
+\end{longtable}
+
+\paragraph{\texorpdfstring{M2: HBV simplificado sin nieve (seccion 3.2) ---
+\texttt{codigo/modelo\_m2.py}, funcion
+\texttt{paso\_m2}}{M2: HBV simplificado sin nieve (seccion 3.2) --- codigo/modelo\_m2.py, funcion paso\_m2}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proceso fisico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuacion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variable en el codigo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unidad
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Recarga no lineal: parte de la lluvia que el suelo no retiene & R = P
+(SM/FC)\^{}beta & \texttt{R}, \texttt{SM}, \texttt{FC}, \texttt{beta} & mm/dia;
+FC en mm; beta adim. \\
+2 & Agua en el suelo antes de la ET & W = SM + P - R & \texttt{W} & mm \\
+3 & Exceso por saturacion (suelo lleno) & X = max(0, W - FC); W = min(W, FC) &
+\texttt{X} & mm/dia \\
+4 & ET real limitada por humedad del suelo (umbral LP FC) & E = min{[}W, ETp
+min(1, W/(LP FC)){]} & \texttt{E}, \texttt{LP} & mm/dia; LP adim. \\
+5 & Humedad del suelo al final del dia & SM' = W - E & \texttt{SM\_n} & mm \\
+6 & Tanque rapido recibe recarga y exceso & U* = U + R + X & \texttt{U\_ast} &
+mm \\
+7 & Percolacion de la zona alta a la baja & D = min(PERC, U*) & \texttt{D},
+\texttt{PERC} & mm/dia \\
+8 & Flujo rapido (subsuperficial) & qr = k1 (U* - D); U' = U* - D - qr &
+\texttt{qr}, \texttt{k1}, \texttt{U\_n} & mm/dia; k1 en 1/dia \\
+9 & Flujo base desde el tanque lento & L* = L + D; qb = k2 L\emph{; L' = L} - qb
+& \texttt{qb}, \texttt{k2}, \texttt{L\_n} & mm/dia; k2 en 1/dia (k2 \textless{}
+k1) \\
+10 & Caudal total & q = qr + qb & \texttt{q} & mm/dia \\
+-- & Balance por tanque, revisado aparte & SM: P - R - X - E = dSM; U: R + X - D
+- qr = dU; L: D - qb = dL & \texttt{codigo/balance.py},
+\texttt{codigo/pruebas/test\_m2.py} & mm/dia \\
+\end{longtable}
+
+\paragraph{\texorpdfstring{Cascada de Nash sobre qr (seccion 4.1) ---
+\texttt{codigo/nash.py}, funcion
+\texttt{pesos\_nash}}{Cascada de Nash sobre qr (seccion 4.1) --- codigo/nash.py, funcion pesos\_nash}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Proceso fisico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuacion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variable en el codigo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unidad
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Transito del flujo rapido por n embalses lineales iguales & w\_j = F(j+1) -
+F(j), F = gamma acumulada (forma n, escala k) & \texttt{pesos\_nash(n,\ k)} & n
+adim.; k en dias \\
+Retardo medio del pulso & n k & -- & dias \\
+Agua en transito (balance) & qr(t) - qr\_transitado(t) = T(t) - T(t-1) &
+\texttt{T} & mm \\
+\end{longtable}
+
+\paragraph{\texorpdfstring{M4a y M4b: HBV semidistribuido (seccion 3.4) ---
+\texttt{codigo/36\_modelos\_m4a\_m4b.py} y
+\texttt{38\_m4b\_calibracion\_y\_act4.py}}{M4a y M4b: HBV semidistribuido (seccion 3.4) --- codigo/36\_modelos\_m4a\_m4b.py y 38\_m4b\_calibracion\_y\_act4.py}}
+
+Hecho por Andrea Gomez Mahecha; filas agregadas al unir su rama (13 dic). Cada
+unidad i (6 unidades disjuntas,
+\texttt{datos/tarea1/shp/unidades\_fonce.geojson}) usa las ecuaciones 1-10 de M2
+sin cambios.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proceso fisico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuacion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variable en el codigo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unidad
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Forzantes propias de cada unidad & P\_i(t), ETp\_i(t) & \texttt{p\_mm},
+\texttt{etp\_mm} (\texttt{34\_forzantes\_unidades\_fonce.py}) & mm/dia \\
+2 & Mismo paso de M2 en cada unidad & ecuaciones 1-10 de M2 con estados SM\_i,
+U\_i, L\_i & \texttt{paso\_m2} en \texttt{correr\_unidad\_con\_paso\_m2} & mm \\
+3 & Caudal en San Gil = suma ponderada por area & q(t) = sum\_i (A\_i/A) q\_i(t)
+& \texttt{acum{[}col{]}\ +=\ peso\ *\ df\_u{[}col{]}}, \texttt{peso} = A\_i/A &
+mm/dia \\
+4 & M4a: parametros iguales en todas las unidades & theta\_i = theta\_M2 &
+\texttt{leer\_parametros\_m2} & -- \\
+5 & M4b: capacidad de campo desde el suelo & FC\_i = lambda AWC\_200cm,i &
+\texttt{FC\_awc200cm\_mm}, \texttt{lambda\_opt\_V1} & mm; lambda adim. \\
+6 & M4b: umbral de ET segun cobertura & LP\_i = sum\_c f\_c,i LP\_c (MapBiomas
+2022) & \texttt{LP\_POR\_CLASE}, \texttt{LP\_m4b} & adim. \\
+7 & Nash (opcional) en cada unidad sobre qr\_i & igual que M2 con Nash &
+\texttt{transitar} & mm/dia \\
+-- & Balance por unidad y agregado & P\_i - E\_i - q\_i = dS\_i; y lo mismo con
+las sumas ponderadas & \texttt{residuo\_diario} l. 157 y l. 185 & mm/dia \\
+\end{longtable}
