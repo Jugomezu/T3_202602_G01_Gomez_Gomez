@@ -1,2 +1,2 @@
 periodo,n_dias_calendario,n_dias_q_valido,p_total_mm,etp_total_mm,q_total_mm,p_media_mm_d,etp_media_mm_d,q_media_mm_d,q_media_m3_s,q_min_m3_s,q_max_m3_s,coef_escorrentia_Q_P,bfi_lyne_hollick,Q5_mm_d,Q50_mm_d,Q95_mm_d,Q95_entre_Q5,S_FDC_ln,S_FDC_log10,bfi_t1_ladson_1998_2022
-1998-2022,9131,8601,57107.4,27469.5,31124.5,6.64,3.194,3.619,87.91,17.4,520.0,0.545,0.597,1.188,2.952,8.274,6.96,1.6211,0.704,0.595
+1998-2022,9131,8601,54315.1,27469.5,31124.5,6.315,3.194,3.619,87.91,17.4,520.0,0.573,0.597,1.188,2.952,8.274,6.96,1.6211,0.704,0.595

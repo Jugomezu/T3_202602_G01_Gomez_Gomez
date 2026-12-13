@@ -2,7 +2,7 @@
 
 Repite los mismos escenarios de `codigo/pruebas/test_m1.py` y `test_m2.py` (que son los que fallan si algo se
 rompe) pero imprime los numeros, para que la tabla del informe muestre lo obtenido y no solo "paso".
-La prueba de unidades semidistribuidas identicas (M4 reproduce M2) va con M4.
+La ultima fila repite `test_m4.py` (M4a de Andrea Gomez Mahecha): 6 unidades identicas reproducen M2.
 Salida: resultados/pruebas/tabla_pruebas_fisicas.csv
 Uso: python codigo/22_tabla_pruebas_fisicas.py
 """
@@ -93,7 +93,36 @@ def pruebas():
     filas.append(fila("M2", "Residuo de masa diario por compartimento", "9000 dias de lluvia y ETp al azar (semilla 2)",
                       f"|residuo| <= {TOL_MM:g} mm/dia en SM, U, L y total", f"max |residuo| (mm/dia): {texto}",
                       all(resumen(r)["cierra"] for r in residuos.values())))
+    filas.extend(prueba_m4_unidades_identicas())
     return pd.DataFrame(filas)
+
+
+def prueba_m4_unidades_identicas():
+    """M4a con 6 unidades de distinta area pero misma lluvia, ETp y parametros debe dar exactamente M2:
+    si la suma ponderada por area estuviera mal (pesos que no suman 1, unidad repetida), aqui se nota."""
+    import importlib
+    import sys
+    sys.path.insert(0, str(RAIZ / "codigo" / "pruebas"))
+    test_m4 = importlib.import_module("test_m4")   # mismos datos y parametros que la prueba automatica
+    p_mm, etp_mm, unidades_df, forz_u = test_m4._datos_identicos()
+    filas = []
+    for nombre, nash_par, columnas in [
+        ("sin Nash", None, [("q_total", "q"), ("E", "E"), ("SM", "SM"), ("U", "U"), ("L", "L")]),
+        ("con Nash", test_m4.NASH_PRUEBA, [("q_total", "q_t"), ("E", "E"), ("SM", "SM"), ("T", "T")]),
+    ]:
+        if nash_par is None:
+            ref = simular_m2(p_mm, etp_mm, test_m4.PAR_PRUEBA, SM0=0.0, U0=0.0, L0=0.0)
+        else:
+            ref = test_m4.simular_m2_nash(p_mm, etp_mm, test_m4.PAR_PRUEBA, *nash_par, SM0=0.0, U0=0.0, L0=0.0)
+        params_u = {uid: test_m4.PAR_PRUEBA for uid in unidades_df["unidad_id"]}
+        agg, _, bal = test_m4.m4_mod.correr_semidistribuido(forz_u, unidades_df, params_u, nash_par=nash_par)
+        dif_max_mm = max(float(np.max(np.abs(agg[c4].values - ref[c2].values))) for c4, c2 in columnas)
+        filas.append(fila("M4a", f"Unidades identicas reproducen M2 ({nombre})",
+                          "180 dias, 6 unidades con pesos 0.30-0.08 y la misma P, ETp y parametros",
+                          "q, E y estados agregados iguales a M2 (dif < 1e-12 mm)",
+                          f"max |M4a - M2| = {dif_max_mm:.1e} mm; balance cierra: {bal['cierra']}",
+                          dif_max_mm < 1e-12 and bal["cierra"]))
+    return filas
 
 
 if __name__ == "__main__":
