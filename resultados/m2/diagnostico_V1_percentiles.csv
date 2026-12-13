@@ -1,0 +1,21 @@
+bloque,modelo,grupo,sesgo_pct,sim_sobre_obs_medio
+A,M2,bajos (p0-50),17.166,1.172
+A,M2,medios (p50-90),1.894,1.019
+A,M2,altos (p90-99),-22.923,0.771
+A,M2,picos (p99-100),-45.354,0.546
+A,M2,maximo anual (mediana sim/obs),,0.598
+A,M1,bajos (p0-50),15.96,1.16
+A,M1,medios (p50-90),10.571,1.106
+A,M1,altos (p90-99),-19.933,0.801
+A,M1,picos (p99-100),-46.525,0.535
+A,M1,maximo anual (mediana sim/obs),,0.565
+B,M2,bajos (p0-50),23.154,1.232
+B,M2,medios (p50-90),3.966,1.04
+B,M2,altos (p90-99),-21.822,0.782
+B,M2,picos (p99-100),-46.421,0.536
+B,M2,maximo anual (mediana sim/obs),,0.637
+B,M1,bajos (p0-50),21.777,1.218
+B,M1,medios (p50-90),14.357,1.144
+B,M1,altos (p90-99),-17.203,0.828
+B,M1,picos (p99-100),-45.863,0.541
+B,M1,maximo anual (mediana sim/obs),,0.638

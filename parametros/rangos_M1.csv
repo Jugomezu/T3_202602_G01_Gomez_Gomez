@@ -1,0 +1,3 @@
+parametro,unidad,minimo,maximo,justificacion
+Sc,mm,10,1000,"Rango sugerido por el enunciado (3.1). Umbral de almacenamiento bajo el cual la ET real cae por debajo de la ETp; 10 mm = suelo casi sin retencion, 1000 mm = capacidad muy por encima de la AWC esperada en la cuenca"
+k,1/dia,0.001,0.99,"Rango sugerido por el enunciado (3.1). Fraccion diaria de descarga; tau = -1/ln(1-k) va de 0.2 dias (k = 0.99) a unos 1000 dias (k = 0.001), cubre desde escorrentia casi inmediata hasta flujo base muy lento"

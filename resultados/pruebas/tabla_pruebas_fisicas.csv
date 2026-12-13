@@ -1,0 +1,10 @@
+modelo,prueba,entradas,esperado,obtenido,cumple
+M1,"Sin lluvia, ET ni almacenamiento","30 dias, P = ETp = 0, S0 = 0",todo en 0,"max |E, q, S| = 0 mm",si
+M2,"Sin lluvia, ET ni almacenamiento","30 dias, P = ETp = 0, SM0 = U0 = L0 = 0",todo en 0,max |estados y flujos| = 0 mm,si
+M1,"Sin lluvia, con almacenamiento, ET = 0","10 dias, S0 = 100 mm, k = 0.2",suma de q = lo que bajo S,suma q = 89.262582; bajo S = 89.262582 mm,si
+M2,"Sin lluvia, con almacenamiento, ET = 0","60 dias, SM0 = 120, U0 = 30, L0 = 80 mm",suma de q = lo que bajo SM+U+L; SM no cambia (R = 0),suma q = 81.779046; bajo = 81.779046 mm; SM final = 120,si
+M1,ETp mayor que el agua,"S = 1, P = 0.5, ETp = 50 mm",E <= W = 1.5; S >= 0,"E = 1.5, q = 0, S = 0 mm",si
+M2,ETp mayor que el agua,"SM = 1, U = L = 0, P = 0.5, ETp = 50 mm",E <= 1.5; todo >= 0,"E = 0.5357, SM = 0.9643, min = 0 mm",si
+M2,Mismo pulso en suelo seco y humedo,"P = 40 mm, SM = 0, 100 y 200 mm (FC = 200, beta = 2)","R = P (SM/FC)^beta: 0, 10 y 40 mm","seco: R = 0, SM = 40; medio: R = 10, SM = 130; humedo: R = 40, SM = 200",si
+M2,Percolacion cero,"50 dias, P = 10, ETp = 2, PERC = 0, L0 = 40 mm",D = 0; L(50) = 40 (1-k2)^50 = 14.5668 mm,max D = 0; L(50) = 14.5668 mm,si
+M2,Residuo de masa diario por compartimento,9000 dias de lluvia y ETp al azar (semilla 2),"|residuo| <= 1e-09 mm/dia en SM, U, L y total",max |residuo| (mm/dia): SM: 4.1e-14; U: 3.6e-15; L: 1.4e-14; total: 6.7e-14,si
