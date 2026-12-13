@@ -1,0 +1,4 @@
+escenario_lluvia,n_anos,P_mm_ano,q_mm_ano,C,P_menos_q_mm_ano,ETp_mm_ano,phi_ETp_sobre_P,ET_budyko_fu_mm_ano,ET_real_productos_T2_mm_ano,omega_fu_T2
+P media (IMERG+PL)/2,14,2309.524,1331.543,0.577,977.981,1170.105,0.507,1034.431,1131.973,2.659
+solo IMERG,14,2157.494,1331.543,0.617,825.951,1170.105,0.542,1019.551,1131.973,2.659
+solo pluviometros,14,2461.554,1331.543,0.541,1130.011,1170.105,0.475,1047.175,1131.973,2.659
