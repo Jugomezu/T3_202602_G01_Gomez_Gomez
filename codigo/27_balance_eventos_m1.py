@@ -7,8 +7,7 @@ la tabla "por compartimiento" es la del tanque S en cada bloque.
 Evento (D-M1g, propuesto): en esta cuenca llueve casi todos los dias (P media de 6.4 mm/dia), asi que "dias seguidos con
 lluvia" une meses enteros en un solo evento. Por eso un evento es el dia de mayor lluvia de una tormenta, con una ventana de
 2 dias antes y 7 despues para incluir la respuesta del caudal. Se toman los 10 dias de mayor P (separados al menos 10 dias
-entre si). Los dias pico se buscan solo despues del calentamiento (1999-2022): en 1998 S todavia depende de S0 = 0
-(Juan, 2026-12-13).
+entre si).
 
 Tolerancia: la serie guardada tiene 6 decimales, y el residuo suma tres terminos redondeados; por eso aqui se usa 5e-6 mm/dia
 (la simulacion sin redondear cierra a 1e-9, ver 10_calibrar_m1.py).
@@ -22,11 +21,11 @@ import pandas as pd
 import forzantes as f
 from balance import residuo_diario, resumen
 
+ANIO_CALENTAMIENTO = 1998
 N_EVENTOS = 10
 SEPARACION_MINIMA_DIAS = 10  # dos eventos no pueden tener su dia pico a menos de esto
 DIAS_ANTES, DIAS_DESPUES = 2, 7
 TOL_SERIE_GUARDADA_MM = 5e-6
-CALENTAMIENTO_FIN = "1998-12-31"   # los eventos no pueden tener su dia pico en el ano de calentamiento
 BLOQUES = {"calentamiento 1998": ("1998-01-01", "1998-12-31"), "A 1999-2010": ("1999-01-01", "2010-12-31"),
            "B 2011-2022": ("2011-01-01", "2022-12-31"), "todo 1998-2022": ("1998-01-01", "2022-12-31")}
 SALIDA = f.RAIZ / "resultados/m1"
@@ -44,12 +43,11 @@ def balance_de(tramo):
 
 
 def buscar_dias_pico(P_mm_dia):
-    """Posiciones de los N dias de mayor lluvia, de mayor a menor, sin dos picos a menos de SEPARACION_MINIMA_DIAS.
-    Solo dias despues del calentamiento (en 1998 el tanque todavia depende de S0 = 0)."""
-    despues_de_calentamiento = (P_mm_dia.index > CALENTAMIENTO_FIN)
+    """Posiciones de los N dias de mayor lluvia, de mayor a menor, sin dos picos a menos de SEPARACION_MINIMA_DIAS."""
     picos = []
     for posicion in np.argsort(-P_mm_dia.to_numpy()):
-        if not despues_de_calentamiento[posicion]:
+        # el ano de calentamiento (1998) no se usa: el estado S aun no se ha estabilizado (D-M1g)
+        if P_mm_dia.index[posicion].year == ANIO_CALENTAMIENTO:
             continue
         if all(abs(posicion - otro) >= SEPARACION_MINIMA_DIAS for otro in picos):
             picos.append(int(posicion))
