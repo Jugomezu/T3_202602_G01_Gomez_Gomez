@@ -18,3 +18,13 @@ Por que (mecanismo fisico):
 Que resultado me haria cambiar de idea:
 1. Que `M2_NASH` o `M4a_NASH` obtengan un BFI (bajo el mismo filtro Lyne-Hollick) inferior al observado (`0.597`) o un cociente $Q_{95}/Q_5 > 7.0$.
 2. Que en el episodio seco (`2015-2016`), `M4b_V1` mantenga almacenamientos $L$ mayores o caudales minimos mas altos que `M4a_NASH`.
+
+## Contraste con los resultados (2026-12-12)
+1. **Actividad 4 (confirmada):** las unidades con mayor lluvia areal (`24027060` Monchia 46.34 L/s/km2, `24027040` Mogoticos 46.17 L/s/km2 y `24027070_int` Merida int. 45.94 L/s/km2 en `M4a_NASH`) tienen el mayor rendimiento especifico, frente a `24027010_int` (38.57 L/s/km2) y `24027030` Pienta (39.76 L/s/km2). Por area, Pienta y Taquiza generan el 56.1 % del caudal total de San Gil. En `M4b_V1`, Pienta y Taquiza aumentan $E_i$ (+67 a +72 mm/ano) y reducen $SM_{\text{medio}}$ y $q_b/q$.
+2. **Almacenamientos en los 3 episodios (confirmada):**
+   - En el episodio humedo (`2022`), $U_{\text{med}}$ en `M4b_V1` (`10.28 mm`) duplica al de `M4a_NASH` (`4.33 mm`) y `M2_NASH` (`4.11 mm`) por la menor capacidad $FC_i$.
+   - En el episodio seco (`2015-2016`), $U$ cae practicamente a cero (`0.05-0.13 mm`) y `M4b_V1` agota mas $SM$ (`51.2` vs `70.0 mm` min) y $L$ (`2.3` vs `3.5 mm` min), subestimando el caudal medio del estiaje (`0.783` vs `1.137 mm/d` observado).
+   - En la transicion (`2017-2018`), `M4a_NASH` (`NSE_ep = 0.500`) y `M2_NASH` (`0.499`) superan a `M4b_V1` (`0.399`) y `M1_V1` (`0.244`).
+3. **Firmas hidrologicas (confirmada en BFI y $S_{\text{FDC}}$, matiz en $Q_{95}/Q_5$):**
+   - `M2_V1`, `M2_NASH` y `M4a_NASH` reproducen $Q/P$ (`0.566-0.575` vs `0.5734` observado) y sobreestiman el BFI bajo el filtro Lyne-Hollick (`0.643-0.657` vs `0.5971` observado).
+   - Como se esperaba, `M2_NASH` y `M4a_NASH` subestiman la pendiente central $S_{\text{FDC}}$ (`1.41-1.43` vs `1.6216`), aunque reproducen bien $Q_{95}/Q_5$ (`6.95-6.99` vs `6.87` observado); en cambio `M4b_V1` dispara $Q_{95}/Q_5$ a `10.19` porque deprime $Q_5$ (`0.740` vs `1.206 mm/d`).
