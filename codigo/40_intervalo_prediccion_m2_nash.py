@@ -113,7 +113,12 @@ def ajustar_error(q_obs, q_sim):
     phi = np.sum((e_hoy[con_par] - mu) * (e_ayer[con_par] - mu)) / np.sum((e_ayer[con_par] - mu) ** 2)
     eta = (e_hoy[con_par] - mu) - phi * (e_ayer[con_par] - mu)               # innovaciones
     sigma_eta = eta.std(ddof=1)
-    eta_ayer, eta_hoy = eta[:-1], eta[1:]
+    # autocorrelacion de las innovaciones solo entre dias seguidos del calendario (auditoria 3B.3: antes se
+    # emparejaban por posicion y se saltaban los huecos de q observado)
+    eta_dia = np.full(len(e_hoy), np.nan)
+    eta_dia[con_par] = eta
+    seguidos = ~np.isnan(eta_dia[:-1]) & ~np.isnan(eta_dia[1:])
+    eta_ayer, eta_hoy = eta_dia[:-1][seguidos], eta_dia[1:][seguidos]
     eta_z = (eta - eta.mean()) / eta.std()
     diagnostico = {"mu_log": mu, "phi": phi, "sigma_eta_log": sigma_eta,
                    "sigma_e_log": float(np.nanstd(e_dia, ddof=1)),

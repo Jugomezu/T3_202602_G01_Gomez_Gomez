@@ -181,3 +181,23 @@ Otros dos, confirmados por Juan (2026-12-11):
 4. Esta auditoria encontro que el comentario de rangos de `modelo_m2.py` decia FC 20-800 cuando el usado es 30-800 (H1,
    corregido) y que el balance dentro de los scripts de calibracion no era independiente de la corrida (H2); la prueba
    de 3B.3 paso a ser el balance por compartimento desde los CSV, con una mutacion que debe fallar.
+
+## Intervalo de prediccion de M2 con Nash (codigo 40, H24, D-IP1; 2026-12-13)
+Auditado por una sesion distinta de la que lo programo. Pruebas IP en `codigo/24_auditoria_3B3.py` (7 de 7 cumplen).
+Corrida completa repetida con semilla 42: los cinco `resultados/m2/ip_*.csv` salen identicos bit a bit.
+
+| Prueba | Cifra |
+|---|---|
+| Modelo del error solo con A | mu 0.0063, phi 0.690, sigma_eta 0.227 recalculados por fecha (dif 7e-17); con q obs de B x3 el modelo no cambia |
+| Aceptables por NSE en A | 378 de 20 000; 20 juegos re-simulados, dif NSE A 6e-7; B no aparece en la muestra |
+| AR(1) del Montecarlo | series simuladas recuperan media, phi (0.688) y sigma estacionaria (0.314); bootstrap centra las innovaciones |
+| Log y percentiles | ln(q + 0.1) se invierte con error 7e-15 mm/dia; percentiles 2.5/97.5 de N(0,1) = -1.956/1.954 |
+| Cobertura desde el CSV diario | 95.7 % global, 86.7 % picos, 96.1 % estiaje (igual a `ip_cobertura.csv`) |
+| Cobertura por ano en B | 89.3 % (2022) a 99.7 % (2018); remuestreando anos, 93.9-97.4 % |
+| Orden de commits | H24 00:13:23 UTC, resultados 00:16:58 UTC (14 dic UTC = 13 dic 7:13 y 7:16 p. m. Bogota) |
+
+| # | Hallazgo | Gravedad | Correccion |
+|---|---|---|---|
+| IP-1 | La autocorrelacion de las innovaciones (diagnostico) emparejaba por posicion a traves de los huecos de q observado | Menor (solo un diagnostico) | Emparejar por fecha: -0.18 en vez de -0.16; no cambia banda ni cobertura |
+| IP-2 | El texto de H24 atribuia el 95.7 % a una banda "algo conservadora" por contar dos veces los parametros | Menor (texto dice mas de lo que respalda la cifra) | La variabilidad entre anos (93.9-97.4 % remuestreando anos) contiene el 95 %; se corrige H24 y D-IP1 |
+| IP-3 | El modelo del error se ajusta con el juego optimo y se suma a juegos aceptables (doble conteo posible) | No es error; limite declarado | Se deja declarado en H24; efecto no medible frente al ruido de muestreo |

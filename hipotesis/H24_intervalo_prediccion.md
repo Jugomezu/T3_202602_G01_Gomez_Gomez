@@ -45,6 +45,15 @@ Veredicto: la hipotesis se sostiene; ninguno de los tres criterios de cambio se 
   de los datos domina.
 
 Limites: las innovaciones tienen colas mas pesadas que una normal (curtosis en exceso 2.3, asimetria 0.6) y algo de
-autocorrelacion residual (-0.16); el bootstrap da la misma cobertura. El error se ajusto con el juego optimo y se sumo a
-juegos aceptables, asi que la incertidumbre de parametros se cuenta en parte dos veces (banda algo conservadora: 95.7 %
-frente a 95 %). La cobertura global esta verificada; la condicional en picos (86.7 %) no llega al 95 %.
+autocorrelacion residual (-0.18); el bootstrap da la misma cobertura. El error se ajusto con el juego optimo y se sumo a
+juegos aceptables, asi que la incertidumbre de parametros puede contarse en parte dos veces; con la banda de parametros
+en 30 % del ancho, ese efecto es pequeno y no se puede separar del ruido de muestreo (ver abajo). La cobertura global
+esta verificada; la condicional en picos (86.7 %) no llega al 95 %.
+
+Auditoria 3B.3 (2026-12-13, sesion distinta de la que programo; pruebas IP en `codigo/24_auditoria_3B3.py`): las cifras
+se reproducen bit a bit con semilla 42. Correcciones: (1) la autocorrelacion de las innovaciones se calculaba emparejando
+por posicion a traves de los huecos de q observado; por fecha da -0.18 (antes -0.16); no cambia la banda ni la cobertura.
+(2) Antes se decia que la banda era "algo conservadora" por contar dos veces los parametros; no esta demostrado: los dias
+seguidos no son independientes y la cobertura cambia mucho de un ano a otro en B (89.3 % en 2022 a 99.7 % en 2018; 2012-2015
+y 2022, entre 89 y 93 %). Remuestreando anos completos, el rango de la cobertura global es 93.9-97.4 %, que contiene el
+95 % nominal: 95.7 % es compatible con 95 %, ni mejor ni peor.
