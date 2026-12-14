@@ -288,7 +288,7 @@ Juan escogi\'o (queda registrado en cada archivo).
 La auditor\'ia del c\'odigo del agente (3B.3) la hizo una sesi\'on distinta de las que programaron M1 y M2 y revis\'o los nueve
 riesgos del enunciado: caudal observado dentro del simulador, simulador distinto en calibraci\'on y validaci\'on, fuga de
 datos de validaci\'on, recortes silenciosos de estados, balance tautol\'ogico, ecuaciones modificadas, datos sint\'eticos o
-rellenados, rangos o semillas convenientes y unidades. Las 63 pruebas de \codigo{codigo/24_auditoria_3B3.py} se cumplen, incluidas siete sobre M4a/M4b y siete sobre el intervalo de predicci\'on, agregadas despu\'es por sesiones distintas de las que programaron cada parte (anexo~\ref{anx:auditoria}). Un complemento (\codigo{codigo/41\_auditoria\_complemento\_3B3.py}, 16 pruebas, 15 se cumplen) automatiza lo que estaba solo en texto: m\'ascaras de M1, recortes en el c\'odigo, continuidad de estados de M2, los cinco controles de 3A.3, SHA-256 de los 72 archivos de \codigo{datos/}, 530 d\'ias sin caudal iguales en la T1, el crudo y los forzantes, y el orden de commits de rangos y semillas; la que no se cumple es que el rango de $\lambda$ de M4b lleg\'o a \codigo{parametros/} despu\'es de calibrar (estaba en el c\'odigo del mismo commit);
+rellenados, rangos o semillas convenientes y unidades. Las 64 pruebas de \codigo{codigo/24_auditoria_3B3.py} se cumplen, incluidas siete sobre M4a/M4b y siete sobre el intervalo de predicci\'on, agregadas despu\'es por sesiones distintas de las que programaron cada parte (anexo~\ref{anx:auditoria}). Un complemento (\codigo{codigo/41\_auditoria\_complemento\_3B3.py}, 16 pruebas, 15 se cumplen) automatiza lo que estaba solo en texto: m\'ascaras de M1, recortes en el c\'odigo, continuidad de estados de M2, los cinco controles de 3A.3, SHA-256 de los 72 archivos de \codigo{datos/}, 530 d\'ias sin caudal iguales en la T1, el crudo y los forzantes, y el orden de commits de rangos y semillas; la que no se cumple es que el rango de $\lambda$ de M4b lleg\'o a \codigo{parametros/} despu\'es de calibrar (estaba en el c\'odigo del mismo commit);
 entre ellas, simular con el caudal observado borrado o permutado da exactamente la misma serie, y el balance se rehace desde
 los CSV guardados con una mutaci\'on de control (inflar $q_r$ 1\,\%) que la prueba s\'i detecta.
 
@@ -785,17 +785,27 @@ SoilGrids, Rosetta da $\theta_{CC}$ mayor (+0.067) y $\theta_{PMP}$ menor ($-0.0
 disponible; como Rosetta se entren\'o con suelos minerales templados y no usa el carbono org\'anico, para FC se usa SoilGrids. La
 hip\'otesis H19 esperaba lo contrario en $\theta_{CC}$ y por eso esa parte se rechaza.
 
-\textbf{Actividad 3: Darcy y acu\'ifero libre.} En la capa de 100--200~cm de Mogoticos ($K_s$ = 0.42~m/d, $S_y \approx 0.18$),
-una secci\'on de 500~m$^2$ con gradiente 0.05 conduce 10.6~m$^3$/d; un descenso fre\'atico de 0.5~m en 1~km$^2$ libera
-91\,000~m$^3$ (91~mm); la velocidad real en los poros es 5.5 veces la de Darcy. El flujo vertical no saturado va de 0.015~mm/d en
-seco a 155~mm/d con frente h\'umedo: la conductividad cambia cuatro \'ordenes con la humedad, que es lo que el tanque SM resume con
-$\beta$. El detalle paso a paso est\'a en \codigo{resultados/modulo_b/darcy_paso_a_paso_24027040.md}.
+\textbf{Actividad 3: Darcy y acu\'ifero libre.} En la capa de 100--200~cm de Mogoticos ($K_s$ = 0.42~m/d, $S_y \approx \theta_s - \theta_{CC} = 0.18$),
+una secci\'on de 500~m$^2$ y 200~m de largo conduce 4.24, 10.60 y 21.19~m$^3$/d con cargas de 4, 10 y 20~m (gradientes 0.02, 0.05
+y 0.10); la velocidad real en los poros es 5.5 veces la de Darcy. Un descenso fre\'atico de 0.2 o 0.5~m en 1~km$^2$ libera 36.5 o
+91.3~mm. Sensibilidad: $Q$ es lineal en $K_s$ ($\pm$30\,\% da 7.4--14.5~m$^3$/d) y no depende de $S_y$; $\Delta V$ es lineal en
+$S_y$ (0.12--0.25 da 60--125~mm) y no depende de $K_s$. Aqu\'i $S_y$ se usa como porosidad efectiva $n_e$, pero no son lo mismo:
+$S_y$ es el agua que drena por gravedad y $n_e$ la fracci\'on de poros conectados que transporta; en suelos arcillosos el agua
+inm\'ovil de los microporos suele dar $n_e < S_y$. El flujo vertical no saturado va de 0.015~mm/d en seco a 155~mm/d con frente
+h\'umedo: la conductividad cambia cuatro \'ordenes con la humedad, que es lo que el tanque SM resume con $\beta$. El detalle
+paso a paso est\'a en \codigo{resultados/modulo_b/darcy_paso_a_paso_24027040.md}.
 
 \textbf{Actividad 6: generaci\'on de escorrent\'ia.} $K_s$ superficial (856--968~mm/d) y profundo (396--462~mm/d) superan siempre la
 lluvia diaria m\'axima (104~mm/d en IMERG, 115~mm/d en pluvi\'ometros): ning\'un d\'ia de 1998--2022 tiene $P > K_s$. A escala
 diaria no hay exceso de infiltraci\'on (Horton); el caudal r\'apido viene de saturaci\'on (Dunne) y de flujo subsuperficial lateral,
 favorecido porque $K_s$ cae 1.5--1.6 veces con la profundidad. Eso respalda la estructura de HBV, donde la recarga depende de qu\'e
-tan lleno est\'a el suelo ($SM/FC$) y no de la intensidad de la lluvia.
+tan lleno est\'a el suelo ($SM/FC$) y no de la intensidad de la lluvia. (b) \emph{Flujo preferencial:} la baja densidad aparente y el alto carbono org\'anico de estos suelos arcillosos forman
+estructura granular, grietas, bioporos y macroporos en el contacto con el saprolito, que permiten un paso vertical r\'apido sin
+encharcamiento. (c) \emph{C\'omo comprobarlo en campo:} sondas de humedad o tensi\'ometros a 10--100~cm, piez\'ometros someros en
+ladera y valle, pluvi\'ografos de 5--15~min para comparar la intensidad con $K_s$, y trazadores ambientales. (d) \emph{L\'imite del
+paso diario:} el promedio de 24~h esconde picos convectivos de 15--60~min que podr\'ian superar $K_s$ localmente y tr\'ansitos
+menores que el tiempo de concentraci\'on (4--10~h), y hace que FC, $\beta$ y PERC absorban juntos la saturaci\'on y el flujo
+preferencial.
 
 \begin{figure}[htbp]
 \centering
@@ -977,7 +987,7 @@ antes de correr.
 {\small\input{anexos_tex/auditoria_F4.tex}}
 
 \paragraph{Extensi\'on a M4a y M4b (13 dic).} Siete pruebas m\'as en \codigo{codigo/24_auditoria_3B3.py}, hechas por una sesi\'on
-que no program\'o M4. Con las siete del intervalo de predicci\'on (en la parte del intervalo de predicci\'on de este anexo, arriba) el script pasa 63 de 63.
+que no program\'o M4. Con las siete del intervalo de predicci\'on (en la parte del intervalo de predicci\'on de este anexo, arriba) el script pasa 64 de 64.
 {\scriptsize\input{tablas/tab_auditoria_m4.tex}}
 
 \subsection{Regulaci\'on del caudal (D-Q1)}
