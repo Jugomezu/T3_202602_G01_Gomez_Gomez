@@ -689,6 +689,36 @@ a 800~mm con el mismo NSE (secci\'on~\ref{sec:equifinalidad}), as\'i que ese FC 
 cercana a Budyko--Fu (cuadro~\ref{tab:et_modelos}).
 
 \FloatBarrier
+\subsection{Intervalo de predicci\'on de la configuraci\'on recomendada}
+\label{sec:ip}
+\borradorIA
+Para M2 con Nash (D-REC1) se construy\'o un intervalo de predicci\'on del 95\,\% por Montecarlo (\textbf{D-IP1},
+\codigo{codigo/40_intervalo_prediccion_m2_nash.py}), con la hip\'otesis H24 de Juan registrada antes de correr. Tiene dos
+partes: la incertidumbre de par\'ametros (378 juegos aceptables de un hipercubo latino de 20\,000 sobre los 8 par\'ametros, con el
+mismo criterio de H17: NSE en A a menos de 0.06 del \'optimo) y el error del modelo, tratado como un proceso AR(1) en
+$\ln(q + 0.1)$ ajustado en el bloque A con el juego \'optimo ($\phi$ = 0.69, desviaci\'on de las innovaciones 0.23). Se simulan
+2\,000 miembros y el intervalo son los percentiles 2.5 y 97.5 de cada d\'ia.
+
+A diferencia de las envolventes de equifinalidad, este intervalo s\'i se verifica contra datos que no se usaron para construirlo:
+en el bloque B el caudal observado cae dentro el 95.7\,\% de los d\'ias (2.6\,\% por encima y 1.7\,\% por debajo), y por bootstrap
+el 95.8\,\%. Solo en ese sentido global se le llama \emph{intervalo de predicci\'on del 95\,\%}. La cobertura no es pareja: en el
+10\,\% de d\'ias con caudal m\'as alto baja a 86.7\,\% (el observado se sale por encima el 13.3\,\%), como esperaba Juan, porque el
+modelo se queda corto en los picos. La banda de solo par\'ametros cubre el 56.6\,\% de B y aporta cerca del 30\,\% del ancho: casi
+toda la incertidumbre viene del error de estructura y de forzantes, no de no saber los par\'ametros. El intervalo es ancho (su
+ancho medio es 1.5 veces la mediana) y, en estiaje, los juegos aceptables que vac\'ian el tanque lento lo bajan mucho m\'as que el
+observado (figura~\ref{fig:ip}). Las innovaciones no son normales (asimetr\'ia 0.63, curtosis en exceso 2.3), as\'i que la cobertura
+correcta es emp\'irica y no una propiedad garantizada del m\'etodo. H24 se sostiene: no se cumple ninguno de sus tres criterios de
+cambio. Falta que otra sesi\'on lo audite (3B.3).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{ip_m2_nash_B.png}
+\caption{Intervalo de predicci\'on del 95\,\% de M2 con Nash en el bloque B (arriba) y detalle de 2017 (abajo): banda total
+(par\'ametros y error) y banda de solo par\'ametros, con el caudal observado.}
+\label{fig:ip}
+\end{figure}
+
+\FloatBarrier
 \subsection{Comparaciones de modelos (6.4)}
 \borradorIA
 \textbf{M1 contra M2.} Con los mismos datos y bloques, M2 mejora NSE en validaci\'on de 0.60 a 0.65 y log-NSE de 0.58 a 0.68, sobre todo
@@ -802,7 +832,7 @@ log-NSE 0.695 y sesgo de volumen $-0.2$\,\%, y su ET real (1\,009~mm/a\~no) es l
 (cuadros~\ref{tab:metricas}, \ref{tab:et_modelos} y~\ref{tab:m4}). M4a con Nash da lo mismo (diferencias $< 0.002$) con seis
 unidades en vez de una, as\'i que gana el modelo m\'as simple; M4b con $\lambda^*$ queda por debajo (NSE 0.645, KGE 0.688,
 sesgo $-6.8$\,\%). La recomendaci\'on no cambia con la semilla 42 (NSE casi igual), pero su FC s\'i (506 contra 800~mm), as\'i que
-el tama\~no del suelo de este modelo no se debe leer como una propiedad f\'isica. Sus l\'imites son los de toda la familia: deja
+el tama\~no del suelo de este modelo no se debe leer como una propiedad f\'isica. Su intervalo de predicci\'on del 95\,\% cubre el 95.7\,\% de los d\'ias de B, pero solo el 87\,\% de los caudales altos (secci\'on~\ref{sec:ip}). Sus l\'imites son los de toda la familia: deja
 los picos diarios en cerca de la mitad del observado y sobrestima el flujo base.
 
 \borradorIA
@@ -917,7 +947,7 @@ antes de correr.
 {\small\input{anexos_tex/hipotesis_redaccion.tex}}
 \paragraph{Hip\'otesis de Andrea G\'omez Mahecha (H19--H23).} Est\'an en \codigo{hipotesis/H19_modulo_b_rosetta_darcy.md},
 \codigo{H20_modelos_M4a_M4b.md} (6.4), \codigo{H21_almacenamientos_firmas_f8.md}, \codigo{H22_m4b_lambda_actividad4.md} y
-\codigo{H23_f8_balances_episodios_firmas.md}, cada una con commit antes de su corrida y con el contraste agregado despu\'es.
+\codigo{H23_f8_balances_episodios_firmas.md}, y la H24 de Juan (intervalo de predicci\'on) en \codigo{H24_intervalo_prediccion.md}, cada una con commit antes de su corrida y con el contraste agregado despu\'es.
 
 \subsection{Cuaderno de predicciones y textos del equipo (3A.2--3A.6)}
 \label{anx:cuaderno}

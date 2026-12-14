@@ -291,4 +291,17 @@ Mahecha; se registra al revisar (13 dic). & Con lluvia diaria ningun dia supera
 \(K_s\) (max 104 mm/d IMERG, 115 mm/d PL frente a 396-968 mm/d); a 30 min la
 intensidad seria mayor, asi que la conclusion ``sin Horton'' vale a escala
 diaria y se declara asi. \\
+D-IP1 & 2026-12-13 & Intervalo de prediccion del 95 \% para M2 con Nash
+(D-REC1): error en ln(q + 0.1) con AR(1) ajustado en A con el juego optimo, mas
+incertidumbre de parametros (LHS de 8 parametros, 20 000 juegos, semilla 42,
+aceptables como H17); Montecarlo de 2000 miembros; percentiles 2.5-97.5;
+cobertura medida en B. Se llama ``intervalo de prediccion del 95 \% con
+cobertura verificada'' solo porque la cobertura en B dio 95.7 \%, y se reporta
+aparte la cobertura en picos (86.7 \%). Pide Juan (``Saquemos un IC de verdad
+con montecarlo''); metodo propuesto por Claude; hipotesis H24 de Juan antes de
+correr. & La retroalimentacion de la T2 pide no llamar IC a una banda sin
+cobertura demostrada. Las envolventes de equifinalidad (D-M2d) siguen rotuladas
+como sensibilidad: solas cubren 56.6 \% de B. El error en log hace la banda
+proporcional al caudal y el AR(1) recoge que el error de un dia se parece al del
+anterior (phi 0.69). \\
 \end{longtable}
