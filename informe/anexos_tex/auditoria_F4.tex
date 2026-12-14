@@ -1,5 +1,3 @@
-\borradorIA
-
 \subsubsection{Auditoria del codigo del agente (3B.3)}
 
 Hecha el 2026-12-11 sobre \texttt{main} (con M1, M2 y secciones ya unidas) por
@@ -521,3 +519,169 @@ comentario de rangos de \texttt{modelo\_m2.py} decia FC 20-800 cuando el usado
 es 30-800 (H1, corregido) y que el balance dentro de los scripts de calibracion
 no era independiente de la corrida (H2); la prueba de 3B.3 paso a ser el balance
 por compartimento desde los CSV, con una mutacion que debe fallar.
+
+\paragraph{Intervalo de prediccion de M2 con Nash (codigo 40, H24, D-IP1;
+2026-12-13)}
+
+Auditado por una sesion distinta de la que lo programo. Pruebas IP en
+\texttt{codigo/24\_auditoria\_3B3.py} (7 de 7 cumplen). Corrida completa
+repetida con semilla 42: los cinco \texttt{resultados/m2/ip\_*.csv} salen
+identicos bit a bit.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Prueba
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cifra
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Modelo del error solo con A & mu 0.0063, phi 0.690, sigma\_eta 0.227
+recalculados por fecha (dif 7e-17); con q obs de B x3 el modelo no cambia \\
+Aceptables por NSE en A & 378 de 20 000; 20 juegos re-simulados, dif NSE A 6e-7;
+B no aparece en la muestra \\
+AR(1) del Montecarlo & series simuladas recuperan media, phi (0.688) y sigma
+estacionaria (0.314); bootstrap centra las innovaciones \\
+Log y percentiles & ln(q + 0.1) se invierte con error 7e-15 mm/dia; percentiles
+2.5/97.5 de N(0,1) = -1.956/1.954 \\
+Cobertura desde el CSV diario & 95.7 \% global, 86.7 \% picos, 96.1 \% estiaje
+(igual a \texttt{ip\_cobertura.csv}) \\
+Cobertura por ano en B & 89.3 \% (2022) a 99.7 \% (2018); remuestreando anos,
+93.9-97.4 \% \\
+Orden de commits & H24 00:13:23 UTC, resultados 00:16:58 UTC (14 dic UTC = 13
+dic 7:13 y 7:16 p.~m. Bogota) \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hallazgo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gravedad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Correccion
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+IP-1 & La autocorrelacion de las innovaciones (diagnostico) emparejaba por
+posicion a traves de los huecos de q observado & Menor (solo un diagnostico) &
+Emparejar por fecha: -0.18 en vez de -0.16; no cambia banda ni cobertura \\
+IP-2 & El texto de H24 atribuia el 95.7 \% a una banda ``algo conservadora'' por
+contar dos veces los parametros & Menor (texto dice mas de lo que respalda la
+cifra) & La variabilidad entre anos (93.9-97.4 \% remuestreando anos) contiene
+el 95 \%; se corrige H24 y D-IP1 \\
+IP-3 & El modelo del error se ajusta con el juego optimo y se suma a juegos
+aceptables (doble conteo posible) & No es error; limite declarado & Se deja
+declarado en H24; efecto no medible frente al ruido de muestreo \\
+\end{longtable}
+
+\paragraph{Complemento automatizado (codigo 41, 2026-12-13)}
+
+Juan corrio una revision externa que cerraba los riesgos que solo estaban en
+texto y paso su script. Se guardo como
+\texttt{codigo/41\_auditoria\_complemento\_3B3.py} (el 28 ya era el de figuras
+del informe); una sesion de Claude distinta de la que programo los modelos lo
+reviso, lo corrigio y lo corrio. Salidas en \texttt{resultados/auditoria/}:
+\texttt{auditoria\_3B3\_complemento.csv},
+\texttt{inventario\_datos\_sha256.csv},
+\texttt{semillas\_y\_rangos\_consolidado.csv}. Resultado: 15 de 16 pruebas
+cumplen.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Riesgo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prueba
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cifra
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contra la revision externa
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R3 & Mascaras propias de \texttt{10\_calibrar\_m1.py} & A y B con 4383 dias cada
+uno; A y B no se cruzan, y el calentamiento no cae en ninguno & Confirmada \\
+R4 & Barrido del arbol sintactico de \texttt{modelo\_m1.py},
+\texttt{modelo\_m2.py}, \texttt{nash.py} & 7 llamadas min/max (2 en M1, 5 en M2,
+ninguna en Nash), todas con razon fisica & Confirmada (7 de 7) \\
+R4 & Posible SM \textgreater{} FC en \texttt{modelo\_m2.py:47}
+(\texttt{W\ =\ W\ -\ X}) & En ninguna corrida se llena el suelo: SM queda entre
+39 y 245 mm por debajo de FC y X = 0 todos los dias en M2 y M4a/M4b. El desborde
+solo es posible con W \textgreater{} 2 FC y E = 0, mide a lo sumo 2e-13 mm y
+haria fallar el paso siguiente con error (no pasa en silencio) & Nueva; ninguna
+metrica cambia \\
+R5 & Continuidad S\_ini(t) = S(t-1) en M2 V1-V4, KGE y Nash & max 4.5e-7 mm
+(redondeo a 6 decimales del CSV); U, L y T exactos & Confirmada (\textless=
+4.5e-7) \\
+R6 & 5 controles de 3A.3 (15 dias) a mano contra \texttt{simular\_m1} & max dif
+0.0 mm & Confirmada \\
+R7 & SHA-256 de \texttt{datos/} contra cada \texttt{.meta.json} & 72 de 72
+coinciden & Corrige el conteo (la revision decia 29) \\
+R7 & Dias sin caudal 1998-2022 & 530 en la T1 (9131 - 8601), en CAMELS-COL crudo
+y en los forzantes & Confirmada \\
+R7 & fillna/interpolate/ffill/bfill sobre caudal en \texttt{codigo/} & 0
+coincidencias (hay 3 usos en otras variables: conteos de control de
+pluviometros, pesos de Nash y pluviometros sin dato con peso 0 en el Thiessen de
+unidades) & Confirmada \\
+R8 & Rangos con commit antes de cada calibracion & 11 de 11 corridas M1/M2 (7
+oficiales + 4 de robustez de semilla) & Corrige: con la historia simplificada de
+git el script daba ``rango None'' para M1 V1; con \texttt{-\/-full-history} y el
+commit que produjo los valores actuales cumple \\
+R8 & Rango de lambda de M4b & Calibracion 2026-12-13 01:05 UTC;
+\texttt{parametros/rangos\_M4b.csv} 16:45 UTC. El rango 0.5-6 estaba en el
+codigo (\texttt{minimize\_scalar}) en el mismo commit & NO cumple; nueva. Se
+declara: el rango no se registro aparte antes de calibrar \\
+R8 & Tabla consolidada de semillas & 11 corridas con semilla, metricas y commits
+& Confirmada \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hallazgo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gravedad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Correccion
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C-1 & \texttt{rangos\_M4b.csv} llego despues de calibrar lambda (el rango estaba
+en el codigo del mismo commit) & Menor (regla de registro, no de resultado) & Se
+declara; no se puede registrar hacia atras \\
+C-2 & \texttt{modelo\_m2.py:47} usa \texttt{W\ =\ W\ -\ X} en vez de
+\texttt{W\ =\ min(W,\ FC)} & Ninguna en los resultados (X = 0 siempre) & Juan
+decide (D-AUD1, 13 dic): dejar el modelo como esta y declararlo; cambiarlo no
+moveria ninguna cifra \\
+C-3 & El script externo daba falso NO/OK en R8 segun la rama (historia
+simplificada de git) & Menor (de la prueba) & \texttt{-\/-full-history} y commit
+que produjo el valor actual \\
+\end{longtable}

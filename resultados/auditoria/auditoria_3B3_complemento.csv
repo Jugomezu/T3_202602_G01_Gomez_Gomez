@@ -1,0 +1,17 @@
+riesgo,prueba,cifra,cumple
+R3,"mascaras propias de 10_calibrar_m1.py (CALENTAMIENTO, BLOQUE_A, BLOQUE_B)","A n B = 0; calentamiento en A o B = 0; dias A=4383, B=4383",si
+R4,"barrido AST de min/max/clip/where en modelo_m1.py, modelo_m2.py y nash.py","hallados=7 (modelo_m1.py:25:min, modelo_m2.py:40:min, modelo_m2.py:46:max, modelo_m2.py:48:min, modelo_m2.py:51:min); no justificados=0",si
+R4,posible SM > FC por punto flotante en modelo_m2.py:47 (W = W - X),"max(SM - FC) en V1-V4, KGE, Nash: -178, -73, -120, -43, -39, -245 mm; dias con X > 0: 0 en M2 y 0 en M4a/M4b; en aritmetica pura ocurre en 18 % de los casos con suelo lleno, solo con W > 2 FC (min W/FC 2.02), de a lo sumo 2.3e-13 mm",si
+R5,M2 V1: continuidad S_ini(t) - S(t-1) en CSV guardado,SM 1.9e-07; U 0.0e+00; L 0.0e+00 mm,si
+R5,M2 V2: continuidad S_ini(t) - S(t-1) en CSV guardado,SM 4.5e-07; U 0.0e+00; L 0.0e+00 mm,si
+R5,M2 V3: continuidad S_ini(t) - S(t-1) en CSV guardado,SM 3.0e-07; U 0.0e+00; L 0.0e+00 mm,si
+R5,M2 V4: continuidad S_ini(t) - S(t-1) en CSV guardado,SM 3.3e-07; U 0.0e+00; L 0.0e+00 mm,si
+R5,M2 KGE: continuidad S_ini(t) - S(t-1) en CSV guardado,SM 3.3e-07; U 0.0e+00; L 0.0e+00 mm,si
+R5,M2 NASH: continuidad S_ini(t) - S(t-1) en CSV guardado,SM 4.4e-07; U 0.0e+00; L 0.0e+00; T 0.0e+00 mm,si
+R6,M1 reproduccion de los 5 escenarios de controles 3A.3 (15 dias c/u),max |dif| = 0.0e+00 mm,si
+R7,SHA-256 y metadatos (.meta.json) de todos los archivos en datos/,72/72 archivos verificados (ver inventario_datos_sha256.csv),si
+R7,contraste de faltantes de Q (1998-2022): Tarea 1 vs CAMELS-COL crudo vs forzantes T3,T1=530 (8601/9131); crudo=530; forzantes T3=530 NaN,si
+R7,ausencia de fillna/interpolate/ffill/bfill sobre caudal en codigo/*.py,0 coincidencias,si
+R8,orden cronologico git (historia completa): rangos con commit anterior a cada calibracion,11 de 11 corridas M1/M2 cumplen (calibracion_v1 b4a3b5c tras rangos e9500af; calibracion_V1 17c2982 tras rangos e66de85; calibracion_V2 43ba559 tras rangos e66de85; calibracion_V3 22581e2 tras rangos e66de85; calibracion_V4 22581e2 tras rangos e66de85; calibracion_KGE 22581e2 tras rangos e66de85; calibracion_NASH 30a067d tras rangos c55ea56; semillas_v1_m1_20261211 bcfcd2c tras rangos d4ac18d; semillas_v1_m1_20261212 bcfcd2c tras rangos d4ac18d; semillas_v1_m2_20261211 bcfcd2c tras rangos d4ac18d; semillas_v1_m2_20261212 bcfcd2c tras rangos d4ac18d),si
+R8,M4b: rango de lambda en parametros/ antes de calibrar lambda,calibracion c3c85d2 (2026-12-13 01:05:02 UTC); rangos_M4b.csv a7a3e36 (2026-12-13 16:45:40 UTC); el rango 0.5-6 ya estaba en el codigo del mismo commit,NO
+R8,consolidado de todas las semillas corridas (oficiales + robustez V1),11 corridas reportadas en semillas_y_rangos_consolidado.csv,si

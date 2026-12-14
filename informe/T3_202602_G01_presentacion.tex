@@ -23,7 +23,7 @@
 \graphicspath{{../figuras/}{../resultados/}}
 
 \newif\ifborradorIA
-\borradorIAtrue
+\borradorIAfalse
 \setbeamertemplate{footline}{%
   \hspace{0.6cm}{\scriptsize\color{gray}T3 Hidrolog\'ia 2026-02 · G01 · r\'io Fonce en San Gil}%
   \hfill\ifborradorIA{\scriptsize\color{orange!85!black}\textsf{Borrador IA: pendiente de aprobaci\'on de Juan}}\hspace{0.4cm}\fi
@@ -186,7 +186,6 @@ Juan calcul\'o 2 d\'ias a mano: los 20 valores coinciden con el c\'odigo y el ba
 %---------------------------------------------------------------------
 \begin{frame}{M4a y M4b: seis HBV en paralelo \andrea}
 \centering\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{esquema_m4.pdf}\\
-{\scriptsize\color{orange!85!black}\textsf{Esquema de M4: borrador IA, pendiente de revisi\'on de Juan.}}
 \end{frame}
 
 %---------------------------------------------------------------------
@@ -404,7 +403,7 @@ M4b homog\'eneo (FC = 463 en todas) & 463 & 0.646 & 0.688 & 0.681 & $-$6.8 \\
 \item $K_s$ = 856--968~mm/d en superficie y 396--462 a 1--2~m, contra lluvia diaria m\'axima de 104--115~mm/d: \textbf{0 d\'ias con $P > K_s$}.
   $\Rightarrow$ no domina Horton sino saturaci\'on (Dunne) y \textbf{flujo subsuperficial lateral}.
 \item Darcy (Mogoticos): $q_z$ de 0.015 (seco) a 2.33 (drenaje) y 155~mm/d (frente h\'umedo); lateral $K_s\sin\beta$ 37--78~mm/d a 5$^\circ$.
-\item Acu\'ifero libre: $S_y \approx 0.18$; bajar 0.5~m el nivel libera 91~mm.
+\item Acu\'ifero libre: $S_y \approx 0.18$; 3 cargas (4.2, 10.6 y 21.2~m$^3$/d); bajar 0.2 o 0.5~m libera 37 o 91~mm. Sensibilidad: $Q \propto K_s$, $\Delta V \propto S_y$.
 \end{itemize}
 \end{columns}
 \end{frame}

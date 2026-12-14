@@ -12,7 +12,7 @@ python codigo/29_tablas_informe.py
 mkdir -p informe/anexos_tex
 for md in informe/tabla_proceso_ecuacion.md informe/tabla_balance_codigo.md informe/arquitectura_3A1.md \
           informe/decisiones.md informe/errores_corregidos.md ia/bitacora_ia.md informe/regulacion_caudal_fonce.md \
-          informe/hipotesis_redaccion.md auditoria/auditoria_F4.md; do
+          informe/hipotesis_redaccion.md auditoria/auditoria_F4.md informe/cuaderno_tarea3.md; do
   # -auto_identifiers: sin etiquetas automaticas que choquen entre anexos; --columns=80: tablas con columnas de ancho fijo
   pandoc -f markdown-auto_identifiers -t latex --columns=80 --shift-heading-level-by=2 "$md" \
     -o "informe/anexos_tex/$(basename "$md" .md).tex"

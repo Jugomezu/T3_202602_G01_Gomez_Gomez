@@ -1,0 +1,12 @@
+modelo,experimento,tipo,semilla,objetivo,metrica_cal,metrica_val,convergio,archivo,commit_calibracion,fecha_calibracion_utc,commit_rangos_en_vigor,fecha_rangos_utc,rangos_antes
+M1,V1,oficial,20261205,NSE,0.5720283362326503,0.596530832094488,True,resultados/m1/calibracion_v1.csv,b4a3b5c,2026-12-13 15:31:38,e9500af,2026-12-13 15:30:46,True
+M2,V1,oficial,20261206,NSE,0.6194777404325935,0.6499396954094958,True,resultados/m2/calibracion_V1.csv,17c2982,2026-12-07 23:35:06,e66de85,2026-12-07 23:30:36,True
+M2,V2,oficial,20261206,NSE,0.6571653201749805,0.6111752393353809,True,resultados/m2/calibracion_V2.csv,43ba559,2026-12-07 23:59:17,e66de85,2026-12-07 23:30:36,True
+M2,V3,oficial,20261206,NSE,0.6324907303755247,0.5744332368065039,True,resultados/m2/calibracion_V3.csv,22581e2,2026-12-08 17:27:45,e66de85,2026-12-07 23:30:36,True
+M2,V4,oficial,20261206,NSE,0.589265951519155,0.6221640093425969,True,resultados/m2/calibracion_V4.csv,22581e2,2026-12-08 17:27:45,e66de85,2026-12-07 23:30:36,True
+M2,KGE,oficial,20261206,KGE,0.7878249415590417,0.8000233181341807,True,resultados/m2/calibracion_KGE.csv,22581e2,2026-12-08 17:27:45,e66de85,2026-12-07 23:30:36,True
+M2+Nash,NASH,oficial,20261206,NSE,0.6360649853981064,0.6640677039318428,True,resultados/m2/calibracion_NASH.csv,30a067d,2026-12-08 21:05:42,c55ea56,2026-12-08 20:32:51,True
+M1,V1,robustez_auditoria,20261211,NSE,0.5720283360805427,0.5965315975359504,True,resultados/auditoria/semillas_v1_m1_20261211.csv,bcfcd2c,2026-12-11 23:21:30,d4ac18d,2026-12-11 18:29:16,True
+M1,V1,robustez_auditoria,20261212,NSE,0.5720283362441417,0.5965310253107099,True,resultados/auditoria/semillas_v1_m1_20261212.csv,bcfcd2c,2026-12-11 23:21:30,d4ac18d,2026-12-11 18:29:16,True
+M2,V1,robustez_auditoria,20261211,NSE,0.6194777346671223,0.6499705792415891,True,resultados/auditoria/semillas_v1_m2_20261211.csv,bcfcd2c,2026-12-11 23:21:30,d4ac18d,2026-12-11 18:29:16,True
+M2,V1,robustez_auditoria,20261212,NSE,0.6194777270762614,0.6499858465312788,True,resultados/auditoria/semillas_v1_m2_20261212.csv,bcfcd2c,2026-12-11 23:21:30,d4ac18d,2026-12-11 18:29:16,True

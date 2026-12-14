@@ -21,7 +21,7 @@ R3,mascaras de V3 (M1 V1 y Nash usan las de V1),"cal y val: 0 dias en comun; cal
 R3,mascaras de V4 (M1 V1 y Nash usan las de V1),"cal y val: 0 dias en comun; calentamiento dentro: 0; dias con Q cal/val = (2703, 2739); humedos [1999, 2003, 2007, 2008, 2010, 2011, 2017, 2022]; secos [2001, 2002, 2009, 2012, 2014, 2015, 2016, 2020]; en comun 0",si
 R3,mascaras de KGE (M1 V1 y Nash usan las de V1),"cal y val: 0 dias en comun; calentamiento dentro: 0; dias con Q cal/val = (4191, 4067)",si
 R3,V3/V4 parten los anos con P y no con Q,'q_obs' en anos_humedos_secos: False,si
-R5,"M1 V1: P - E - q - dS desde el CSV (S0 = 0, S del dia anterior)",max |residuo| = 1.0e-06 mm/dia; 25 anos: 2.4e-05 mm; continuidad S_ini(t) - S(t-1) = 0.0e+00,si
+R5,"M1 V1: P - E - q - dS desde el CSV (S0 = 0, S del dia anterior)",max |residuo| = 1.0e-06 mm/dia; 25 anos: -7.0e-06 mm; continuidad S_ini(t) - S(t-1) = 0.0e+00,si
 R5,M1 V1: E y q recalculados con la ecuacion 3.1 y los estados guardados,max |dif| = 5.3e-07 mm/dia,si
 R4,M1 V1: estados y flujos >= 0,"min S = 1.17, min E = 0.1, min q = 0.0841 mm",si
 R5,M2 V1: residuo por compartimento desde el CSV (mm/dia) y total 25 anos,SM 1.0e-06; U 2.0e-06; L 1.0e-06; total 3.0e-05 mm; |qr + qb - q| = 1.0e-06,si
@@ -55,3 +55,11 @@ M4,R2: M4a_NASH re-simulado contra la serie y el NSE de B guardados,serie max |d
 M4,R2: M4b_V1 re-simulado contra la serie y el NSE de B guardados,serie max |dif| 5.0e-06 mm/dia (CSV con 5 decimales); NSE B 0.6436 vs 0.6436; balance cierra True,si
 M4,R3: lambda calibrado solo con el bloque A (1999-2010) y es maximo local de NSE_A,lambda 2.1578: NSE_A 0.59808 / 0.59809 / 0.59808 (lambda -0.05 / opt / +0.05),si
 M4,"R4/R5: estados >= 0, SM_i <= FC_i y balance por unidad desde el CSV (24 series)",0 valores negativos; 0 dias con SM > FC; max |residuo| 3.2e-13 mm/dia,si
+IP,modelo del error (AR(1) en ln) ajustado solo con A; B no entra,"mu 0.0063, phi 0.6903, sigma_eta 0.2274 recalculados por fecha; max |dif| con el CSV 7.4e-17; q obs de B x3 -> phi 0.6903",si
+IP,juegos aceptables = NSE en A >= optimo - 0.06 (H17); B no se mira,"378 aceptables de 20000; 20 juegos re-simulados, max |dif NSE A| 5.9e-07; criterio coherente True; sin columnas de B True",si
+IP,"series AR(1) del Montecarlo recuperan mu, phi y sigma estacionaria (normal y bootstrap)",media 0.0065 vs 0.0063; phi 0.688 vs 0.690; sigma 0.314 vs 0.314; bootstrap media 0.0053,si
+IP,transformacion log con offset 0.1 invertible y banda = percentiles 2.5 y 97.5,"max |q reconstruido - q obs| 7.1e-15 mm/dia; percentiles de N(0,1): -1.956, 1.954",si
+IP,cobertura de B recalculada desde ip_banda_B_diaria.csv,"4067 dias: global 95.7 %, picos (10 % mas alto) 86.7 %, estiaje (10 % mas bajo) 96.1 %; max |dif| con ip_cobertura.csv 2.2e-05",si
+IP,cobertura por año en B (informativa: variabilidad de muestreo),"min 89.3 % (2022), max 99.7 % (2018); años bajo 90 %: 1 de 12",si
+IP,H24 con commit antes de los resultados del intervalo,H24 2026-12-14 00:13:23 UTC; resultados 2026-12-14 00:16:58 UTC,si
+ModB,"actividad 3 (24027040, 100-200 cm): Q, v = j/n_e, Delta V y Sy recalculados a mano estan en el .md","Sy 0.1826; Q 10.60 m3/d; v 0.11607 m/d; Delta V 91,295 m3; no encontrados: []",si

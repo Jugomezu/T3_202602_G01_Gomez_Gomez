@@ -231,4 +231,50 @@ ponderada por area & Pesos A\_i/A leidos de
 \texttt{resultados/m4/coberturas\_mapbiomas\_unidades.csv}; revision visual
 contra \texttt{36\_modelos\_m4a\_m4b.py} (mismo \texttt{paso\_m2}, l. 133 y l.
 177) & \emph{Pendiente: revision de Juan} \\
+2026-12-13 & Juan & Claude Opus 5.5 & Presentacion de la sustentacion en LaTeX
+beamer (\texttt{informe/T3\_202602\_G01\_presentacion.tex}) con figuras y cifras
+del informe, mapa de la cuenca (\texttt{codigo/30\_mapa\_presentacion.py}) y
+notas de exposicion para Juan (fuera de la entrega) & Cada cifra cotejada contra
+el informe y sus tablas; diapositivas revisadas como imagen por legibilidad;
+partes de Andrea Gomez Mahecha como recuadros pendientes & \emph{Pendiente de
+revision de Juan} \\
+2026-12-13 & Juan & Claude Opus 5.5 & Intervalo de prediccion del 95 \% de M2
+con Nash por Montecarlo
+(\texttt{codigo/40\_intervalo\_prediccion\_m2\_nash.py}): metodo (error log
+AR(1) en A + LHS de parametros) y preguntas socraticas para H24 (texto de Juan)
+& Prueba con datos sinteticos antes de correr (AR(1) recuperado, cobertura 94.7
+\%); A como control (96.4 \%); bootstrap de innovaciones como sensibilidad (95.8
+\%) & Cobertura en B 95.7 \%; picos 86.7 \%. \emph{Pendiente: auditoria por otra
+sesion y revision de Juan} \\
+2026-12-13 & Juan & Claude Opus 5.5 & Auditoria 3B.3 del intervalo de prediccion
+de M2 con Nash (sesion distinta de la que lo programo): 7 pruebas IP en
+\texttt{24\_auditoria\_3B3.py} y corrida repetida & Cifras identicas bit a bit
+con semilla 42; 63 de 63 pruebas cumplen; cobertura por ano y remuestreo por
+anos (93.9-97.4 \%) & Corrigio la autocorrelacion de innovaciones (-0.18,
+emparejada por fecha) y quito de H24/D-IP1 ``banda algo conservadora'' (no
+respaldado). \emph{Pendiente: revision de Juan} \\
+2026-12-13 & Juan & Claude Opus 5.5 & Integrar a la auditoria 3B.3 el
+complemento de Juan (revision externa): guardado como
+\texttt{codigo/41\_auditoria\_complemento\_3B3.py}, revisado y corregido por una
+sesion que no programo los modelos & 15 de 16 pruebas; se confirma cada cifra
+contra los datos (72 archivos SHA-256, 530 dias sin caudal, 11 corridas con
+rangos previos) & Corrigio R8 (historia de git simplificada) y el conteo de
+datos (72, no 29); agrego medicion de SM \textgreater{} FC (0 dias, sin efecto)
+y el hallazgo del rango de lambda de M4b. \emph{Pendiente: decision de Juan
+sobre modelo\_m2.py:47} \\
+2026-12-13 & Andrea Gomez Mahecha & Antigravity (integrado en Visual Studio
+Code) & Para el desarrollo de los análisis correspondientes a suelos y capacidad
+de agua disponible, física de suelos y flujo subsuperficial, modelación
+semidistribuida y calibración del factor de escala, análisis de sensibilidad
+controlada y diagnóstico de balances y firmas hidrológicas en validación, se
+empleó Antigravity integrado en Visual Studio Code como herramienta de apoyo en
+la estructuración y depuración de scripts en Python, la generación automatizada
+de figuras y tablas. & No reportado & Reportado por Andrea Gomez Mahecha al
+cierre de la entrega \\
+2026-12-14 & Juan & Claude Opus 5.5 & Traer el ultimo commit de Andrea Gomez
+Mahecha (modulo B act. 3 y 6, texto de F8) a la rama del informe y auditarlo &
+Script 33 corrido de nuevo: salidas iguales a las de ella; actividad 3
+recalculada a mano en el script 24 (Sy 0.1826, Q 10.60 m3/d, v 0.11607 m/d,
+Delta V 91 295 m3); 64 de 64 pruebas cumplen & \emph{Pendiente de revision de
+Juan} \\
 \end{longtable}
