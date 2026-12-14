@@ -1,4 +1,3 @@
-\borradorIA
 
 # Auditoria del codigo del agente (3B.3)
 
