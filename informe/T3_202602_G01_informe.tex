@@ -289,7 +289,7 @@ Juan escogi\'o (queda registrado en cada archivo).
 La auditor\'ia del c\'odigo del agente (3B.3) la hizo una sesi\'on distinta de las que programaron M1 y M2 y revis\'o los nueve
 riesgos del enunciado: caudal observado dentro del simulador, simulador distinto en calibraci\'on y validaci\'on, fuga de
 datos de validaci\'on, recortes silenciosos de estados, balance tautol\'ogico, ecuaciones modificadas, datos sint\'eticos o
-rellenados, rangos o semillas convenientes y unidades. Las 56 pruebas de \codigo{codigo/24_auditoria_3B3.py} se cumplen, incluidas siete sobre M4a/M4b que agreg\'o despu\'es una sesi\'on distinta de la que program\'o M4 (anexo~\ref{anx:auditoria});
+rellenados, rangos o semillas convenientes y unidades. Las 63 pruebas de \codigo{codigo/24_auditoria_3B3.py} se cumplen, incluidas siete sobre M4a/M4b y siete sobre el intervalo de predicci\'on, agregadas despu\'es por sesiones distintas de las que programaron cada parte (anexo~\ref{anx:auditoria});
 entre ellas, simular con el caudal observado borrado o permutado da exactamente la misma serie, y el balance se rehace desde
 los CSV guardados con una mutaci\'on de control (inflar $q_r$ 1\,\%) que la prueba s\'i detecta.
 
@@ -700,15 +700,15 @@ $\ln(q + 0.1)$ ajustado en el bloque A con el juego \'optimo ($\phi$ = 0.69, des
 2\,000 miembros y el intervalo son los percentiles 2.5 y 97.5 de cada d\'ia.
 
 A diferencia de las envolventes de equifinalidad, este intervalo s\'i se verifica contra datos que no se usaron para construirlo:
-en el bloque B el caudal observado cae dentro el 95.7\,\% de los d\'ias (2.6\,\% por encima y 1.7\,\% por debajo), y por bootstrap
-el 95.8\,\%. Solo en ese sentido global se le llama \emph{intervalo de predicci\'on del 95\,\%}. La cobertura no es pareja: en el
+en el bloque B el caudal observado cae dentro el 95.7\,\% de los d\'ias (2.6\,\% por encima y 1.7\,\% por debajo). Por a\~no va de 89.3\,\% (2022) a 99.7\,\% (2018), y remuestreando a\~nos completos
+queda entre 93.9 y 97.4\,\%: compatible con 95\,\%. Solo en ese sentido global se le llama \emph{intervalo de predicci\'on del 95\,\%}. La cobertura no es pareja: en el
 10\,\% de d\'ias con caudal m\'as alto baja a 86.7\,\% (el observado se sale por encima el 13.3\,\%), como esperaba Juan, porque el
 modelo se queda corto en los picos. La banda de solo par\'ametros cubre el 56.6\,\% de B y aporta cerca del 30\,\% del ancho: casi
 toda la incertidumbre viene del error de estructura y de forzantes, no de no saber los par\'ametros. El intervalo es ancho (su
 ancho medio es 1.5 veces la mediana) y, en estiaje, los juegos aceptables que vac\'ian el tanque lento lo bajan mucho m\'as que el
 observado (figura~\ref{fig:ip}). Las innovaciones no son normales (asimetr\'ia 0.63, curtosis en exceso 2.3), as\'i que la cobertura
 correcta es emp\'irica y no una propiedad garantizada del m\'etodo. H24 se sostiene: no se cumple ninguno de sus tres criterios de
-cambio. Falta que otra sesi\'on lo audite (3B.3).
+cambio. Otra sesi\'on lo audit\'o (3B.3) con siete pruebas m\'as (anexo~\ref{anx:auditoria}).
 
 \begin{figure}[htbp]
 \centering
@@ -975,7 +975,7 @@ Copia textual de \codigo{informe/textos_juan/}.
 {\small\input{anexos_tex/auditoria_F4.tex}}
 
 \paragraph{Extensi\'on a M4a y M4b (13 dic).} Siete pruebas m\'as en \codigo{codigo/24_auditoria_3B3.py}, hechas por una sesi\'on
-que no program\'o M4; con ellas el script pasa 56 de 56.
+que no program\'o M4. Con las siete del intervalo de predicci\'on (al final de este anexo) el script pasa 63 de 63.
 {\scriptsize\input{tablas/tab_auditoria_m4.tex}}
 
 \subsection{Regulaci\'on del caudal (D-Q1)}
