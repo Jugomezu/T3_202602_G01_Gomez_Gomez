@@ -307,4 +307,11 @@ demostrada. Las envolventes de equifinalidad (D-M2d) siguen rotuladas como
 sensibilidad: solas cubren 56.6 \% de B. El error en log hace la banda
 proporcional al caudal y el AR(1) recoge que el error de un dia se parece al del
 anterior (phi 0.69). \\
+D-AUD1 & 2026-12-13 & \texttt{modelo\_m2.py:47} (\texttt{W\ =\ W\ -\ X}) se deja
+como esta y se declara en la auditoria (hallazgo C-2). Decide Juan. & En ninguna
+corrida se llena el suelo (X = 0 todos los dias en M2 y M4a/M4b; SM al menos 39
+mm bajo FC): el desborde de punto flotante (\textless= 2e-13 mm, solo con W
+\textgreater{} 2 FC y E = 0) no afecta ninguna cifra y, si pasara, el paso
+siguiente fallaria con error, no en silencio. Cambiar el modelo el dia de la
+entrega obligaba a reverificar todo lo que lo usa. \\
 \end{longtable}
