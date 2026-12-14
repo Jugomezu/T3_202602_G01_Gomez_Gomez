@@ -225,5 +225,5 @@ programo los modelos lo reviso, lo corrigio y lo corrio. Salidas en `resultados/
 | # | Hallazgo | Gravedad | Correccion |
 |---|---|---|---|
 | C-1 | `rangos_M4b.csv` llego despues de calibrar lambda (el rango estaba en el codigo del mismo commit) | Menor (regla de registro, no de resultado) | Se declara; no se puede registrar hacia atras |
-| C-2 | `modelo_m2.py:47` usa `W = W - X` en vez de `W = min(W, FC)` | Ninguna en los resultados (X = 0 siempre) | Pendiente de decision de Juan; cambiarlo no mueve ninguna cifra |
+| C-2 | `modelo_m2.py:47` usa `W = W - X` en vez de `W = min(W, FC)` | Ninguna en los resultados (X = 0 siempre) | Juan decide (D-AUD1, 13 dic): dejar el modelo como esta y declararlo; cambiarlo no moveria ninguna cifra |
 | C-3 | El script externo daba falso NO/OK en R8 segun la rama (historia simplificada de git) | Menor (de la prueba) | `--full-history` y commit que produjo el valor actual |
