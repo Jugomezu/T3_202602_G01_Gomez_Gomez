@@ -266,7 +266,9 @@ def escribir_darcy_paso_a_paso(df_ros, unidad_id="24027040"):
 
     # 3. Actividad 3 (Modulo B): flujo saturado entre dos cargas, almacenamiento libre Sy y j vs j/n_e
     c_prof = sub.loc["100-200cm"]
+    c_sub = sub.loc["30-60cm"]
     ks_m_dia = float(c_prof["Ks_cm_dia"]) / 100.0
+    ks_sub_m_dia = float(c_sub["Ks_cm_dia"]) / 100.0
     theta_s_prof = float(c_prof["theta_s"])
     theta_cc_sg = float(c_prof["theta_fc_cm3_cm3"])
     sy_estimado = theta_s_prof - theta_cc_sg  # drenaje gravitacional efectivo ~ n_e
@@ -274,16 +276,72 @@ def escribir_darcy_paso_a_paso(df_ros, unidad_id="24027040"):
 
     ancho_m, espesor_m = 100.0, 5.0
     area_trans_m2 = ancho_m * espesor_m
-    longitud_m, dh_m = 200.0, 10.0
-    grad_sat = dh_m / longitud_m
-    j_darcy_m_dia = ks_m_dia * grad_sat
-    q_sat_m3_dia = j_darcy_m_dia * area_trans_m2
-    v_poro_m_dia = j_darcy_m_dia / n_e
-
+    longitud_m = 200.0
     area_parcela_m2 = 1.0e6  # 1 km2 de referencia
-    dh_freatico_m = -0.50
-    dv_m3 = sy_estimado * area_parcela_m2 * dh_freatico_m
-    dl_mm = sy_estimado * dh_freatico_m * 1000.0
+
+    # 3.1 Comparacion de tres cargas hidraulicas (caso base: dH = 10 m, i = 0.05)
+    cargas_dh = [4.0, 10.0, 20.0]
+    filas_cargas = []
+    for dh_m in cargas_dh:
+        grad_sat = dh_m / longitud_m
+        j_darcy = ks_m_dia * grad_sat
+        q_m3_d = j_darcy * area_trans_m2
+        q_l_s = q_m3_d * 1000.0 / 86400.0
+        v_poro = j_darcy / n_e
+        t_real_anos = longitud_m / v_poro / 365.25
+        t_aparente_anos = longitud_m / j_darcy / 365.25
+        etiqueta = f"{dh_m:.0f} (caso base)" if dh_m == 10.0 else f"{dh_m:.0f}"
+        filas_cargas.append(
+            f"| {etiqueta} | {grad_sat:.3f} | {q_m3_d:.2f} | {q_l_s:.3f} | "
+            f"{j_darcy:.5f} | {v_poro:.5f} | {t_real_anos:.2f} | {t_aparente_anos:.2f} |"
+        )
+
+    # 3.2 Comparacion de dos variaciones de nivel freatico
+    descensos_dh = [-0.20, -0.50]
+    filas_freatico = []
+    for dh_f in descensos_dh:
+        dv_m3 = sy_estimado * area_parcela_m2 * dh_f
+        dl_mm = sy_estimado * dh_f * 1000.0
+        filas_freatico.append(
+            f"| {dh_f:.2f} | {dv_m3:,.0f} | {abs(dl_mm):.2f} |"
+        )
+
+    # 3.3 Analisis de sensibilidad a Ks (+-30 % y contraste con capa 30-60 cm) y a Sy (0.12 a 0.25)
+    i_base = 10.0 / longitud_m
+    dh_base_f = -0.50
+    escenarios_ks = [
+        ("Ks -30 %", ks_m_dia * 0.70),
+        ("Ks base (100-200 cm)", ks_m_dia),
+        ("Ks +30 %", ks_m_dia * 1.30),
+        ("Capa 30-60 cm (contraste)", ks_sub_m_dia),
+    ]
+    filas_sens_ks = []
+    for nom_ks, ks_val in escenarios_ks:
+        j_val = ks_val * i_base
+        q_val = j_val * area_trans_m2
+        v_val = j_val / sy_estimado
+        dv_val = sy_estimado * area_parcela_m2 * dh_base_f
+        t_val = longitud_m / v_val / 365.25
+        filas_sens_ks.append(
+            f"| {nom_ks} | {ks_val:.4f} | {q_val:.2f} | {dv_val:,.0f} | {v_val:.5f} | {t_val:.2f} |"
+        )
+
+    escenarios_sy = [
+        ("Sy bajo (arcilloso)", 0.1200),
+        (f"Sy base (100-200 cm)", sy_estimado),
+        ("Sy alto (franco-arenoso)", 0.2500),
+    ]
+    filas_sens_sy = []
+    for nom_sy, sy_val in escenarios_sy:
+        j_val = ks_m_dia * i_base
+        q_val = j_val * area_trans_m2
+        v_val = j_val / sy_val
+        dv_val = sy_val * area_parcela_m2 * dh_base_f
+        dl_val = abs(sy_val * dh_base_f * 1000.0)
+        t_val = longitud_m / v_val / 365.25
+        filas_sens_sy.append(
+            f"| {nom_sy} | {sy_val:.4f} | {q_val:.2f} | {dv_val:,.0f} | {dl_val:.1f} | {v_val:.5f} | {t_val:.2f} |"
+        )
 
     lineas.extend([
         "",
@@ -291,23 +349,65 @@ def escribir_darcy_paso_a_paso(df_ros, unidad_id="24027040"):
         f"Tomando la capa profunda `100-200cm` de {unidad_id}: "
         f"$K_s = {c_prof['Ks_cm_dia']:.2f}$ cm/dia $= {ks_m_dia:.4f}$ m/dia; "
         f"$\\theta_s = {theta_s_prof:.4f}$ y $\\theta_{{CC,\\text{{SG}}}} = {theta_cc_sg:.4f}$ "
-        f"$\\Rightarrow S_y \\approx n_e = \\theta_s - \\theta_{{CC}} = {sy_estimado:.4f}$.",
+        f"$\\Rightarrow S_y \\approx n_e = \\theta_s - \\theta_{{CC}} = {sy_estimado:.4f}$. "
+        f"Seccion transversal $A_{{\\text{{trans}}}} = {ancho_m:.0f}\\text{{ m}} \\times {espesor_m:.0f}\\text{{ m}} = {area_trans_m2:.0f}\\text{{ m}}^2$ y longitud $L = {longitud_m:.0f}$ m.",
         "",
-        f"1. **Flujo saturado entre dos cargas hidraulicas ($Q = K_s A_{{\\text{{trans}}}} \\Delta H / L$):**",
-        f"   - Seccion transversal $A_{{\\text{{trans}}}} = {ancho_m:.0f}\\text{{ m}} \\times {espesor_m:.0f}\\text{{ m}} = {area_trans_m2:.0f}\\text{{ m}}^2$, "
-        f"distancia $L = {longitud_m:.0f}$ m, diferencia de carga $\\Delta H = {dh_m:.1f}$ m ($i = \\Delta H/L = {grad_sat:.3f}$).",
-        f"   - $Q = {ks_m_dia:.4f} \\times {area_trans_m2:.0f} \\times {grad_sat:.3f} = \\mathbf{{{q_sat_m3_dia:.2f}\\text{{ m}}^3/\\text{{dia}}}}$ "
-        f"(${q_sat_m3_dia * 1000.0 / 86400.0:.3f}$ L/s).",
-        f"2. **Cambio de almacenamiento en acuifero libre ($\\Delta V \\approx S_y A \\Delta h$):**",
-        f"   - Para $1\\text{{ km}}^2$ ($A = 10^6\\text{{ m}}^2$) y un descenso freatico $\\Delta h = {dh_freatico_m:.2f}$ m:",
-        f"   - $\\Delta V = {sy_estimado:.4f} \\times 10^6 \\times ({dh_freatico_m:.2f}) = \\mathbf{{{dv_m3:,.0f}\\text{{ m}}^3}}$ "
-        f"(lamina equivalente drenada $= {abs(dl_mm):.1f}$ mm).",
-        f"3. **Velocidad de Darcy ($j$) vs velocidad media real en los poros ($v = j/n_e$):**",
-        f"   - Flujo especifico (Darcy): $j = K_s (\\Delta H / L) = {ks_m_dia:.4f} \\times {grad_sat:.3f} = \\mathbf{{{j_darcy_m_dia:.5f}\\text{{ m/dia}}}}$ "
-        f"(trata toda la seccion como si fuera agua).",
-        f"   - Velocidad media en los poros: $v = j / n_e = {j_darcy_m_dia:.5f} / {n_e:.4f} = \\mathbf{{{v_poro_m_dia:.5f}\\text{{ m/dia}}}}$ "
-        f"(${v_poro_m_dia / j_darcy_m_dia:.2f}\\times$ mayor que $j$; tiempo de transito real en $L={longitud_m:.0f}$ m: "
-        f"${longitud_m / v_poro_m_dia / 365.25:.1f}$ anos vs ${longitud_m / j_darcy_m_dia / 365.25:.1f}$ anos aparente con $j$).",
+        "### 3.1 Flujo saturado ($Q = K_s A_{\\text{trans}} i$) y velocidad en poros ($v = j/n_e$) para tres cargas hidraulicas",
+        "",
+        "| $\\Delta H$ (m) | Gradiente $i$ (-) | $Q$ ($\\text{m}^3$/d) | $Q$ (L/s) | $j$ Darcy (m/d) | $v = j/n_e$ (m/d) | $t_{\\text{real}}$ (anos) | $t_{\\text{aparente}}$ (anos) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *filas_cargas,
+        "",
+        "### 3.2 Cambio de almacenamiento en acuifero libre ($\\Delta V = S_y A \\Delta h$) en $A = 1\\text{ km}^2$",
+        "",
+        "| Descenso $\\Delta h$ (m) | Volumen drenado $\\Delta V$ ($\\text{m}^3$) | Lamina equivalente (mm) |",
+        "|---:|---:|---:|",
+        *filas_freatico,
+        "",
+        "### 3.3 Analisis de sensibilidad ($i = 0.05$, $\\Delta h = -0.50$ m)",
+        "**a) Sensibilidad a $K_s$ ($\\pm 30\\,\\%$ y contraste con capa subsuperficial `30-60cm`, $S_y = 0.1826$ fijo):**",
+        "",
+        "| Escenario | $K_s$ (m/d) | $Q$ ($\\text{m}^3$/d) | $\\Delta V$ ($\\text{m}^3$) | $v$ (m/d) | $t_{\\text{real}}$ (anos) |",
+        "|---|---:|---:|---:|---:|---:|",
+        *filas_sens_ks,
+        "",
+        "**b) Sensibilidad a $S_y$ ($0.12$ a $0.25$, $K_s = 0.4239$ m/d fijo):**",
+        "",
+        "| Escenario | $S_y$ (-) | $Q$ ($\\text{m}^3$/d) | $\\Delta V$ ($\\text{m}^3$) | Lamina (mm) | $v$ (m/d) | $t_{\\text{real}}$ (anos) |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *filas_sens_sy,
+        "",
+        "### 3.4 Discusion conceptual: rendimiento especifico ($S_y$) vs. porosidad efectiva ($n_e$)",
+        "Aunque en primera aproximacion hidrogeologica se iguala el rendimiento especifico ($S_y = \\theta_s - \\theta_{\\text{ret}}$) con la porosidad efectiva ($n_e$), "
+        "ambos conceptos describen procesos fisicos distintos. $S_y$ mide la fraccion de volumen total de suelo o acuifero que drena por gravedad al descender el nivel freatico "
+        "(controlando el almacenamiento $\\Delta V = S_y A \\Delta h$), mientras que $n_e$ representa la fraccion de poros interconectados que participan activamente en el transporte advectivo "
+        "($v = j / n_e$). En suelos andinos arcillosos y ricos en materia organica como los del Fonce (`36-43 %` de arcilla), parte del espacio poroso contiene agua retenida en microporos, "
+        "peliculas capilares o poros sin salida (porosidad muerta) que no contribuye al flujo preferencial; por ello, en condiciones reales de campo suele cumplirse que $n_e < S_y$, "
+        "lo que implica velocidades reales de trazadores aun mayores (y tiempos de transito menores) que los estimados usando $n_e = S_y$.",
+        "",
+        "## 4. Actividad 6 (Modulo B): diagnostico de mecanismos de escorrentia y flujo preferencial",
+        "### (a) Horton vs. Dunne en la cuenca del rio Fonce",
+        "A escala diaria no domina el exceso de infiltracion (Horton), pues la conductividad hidraulica saturada superficial ($K_s = 855.5\\text{--}968.0$ mm/dia en `0-5 cm`) y subsuperficial "
+        "($395.6\\text{--}462.4$ mm/dia en `100-200 cm`) supera ampliamente la lluvia diaria maxima areal de IMERG ($56.7\\text{--}104.3$ mm/dia) y de pluviometros depurados ($114.8$ mm/dia), "
+        "con **0 dias** en 1998-2022 donde $P > K_s$. En consecuencia, predominan la **escorrentia por saturacion variable (Dunne)** en zonas bajas/concavas y el **flujo subsuperficial lateral (hipodermico)**, "
+        "favorecido por la caida vertical de $K_s$ con la profundidad (impedancia hidraulica $K_{s,0\\text{--}5}/K_{s,30\\text{--}60} = 1.49\\text{--}1.63$).",
+        "",
+        "### (b) Flujo preferencial en suelos arcillosos (`34.8-43.1 %` de arcilla)",
+        "Aunque la fraccion textural de arcilla es elevada (`34.8-43.1 %` por unidad), los horizontes superficiales del Fonce presentan baja densidad aparente ($\\rho_b = 0.98\\text{--}1.13\\text{ g/cm}^3$) "
+        "y alto carbono organico ($\\text{SOC} = 22.5\\text{--}72.9$ g/kg en Andisoles e Inceptisoles). Esta combinacion desarrolla estructura granular estable (agregacion por alofano y materia organica), "
+        "grietas de contraccion-expansion durante estiajes, bioporos de raices y fauna edafica, y macroporos en el contacto suelo-saprolito. Dichas vias explican los valores altos de $K_s$ efectiva "
+        "($395\\text{--}968$ mm/dia) y permiten un *bypass* vertical rapido hacia la zona subsuperficial sin encharcamiento generalizado en superficie.",
+        "",
+        "### (c) Observaciones de campo e instrumentacion para comprobar el mecanismo dominante",
+        "1. **Tensiometros o sondas de humedad TDR/FDR en perfil (`10, 30, 60, 100 cm`):** para detectar llegadas tempranas de agua a horizontes profundos por macroporos antes de saturar las capas intermedias.",
+        "2. **Piezometros someros en laderas y fondos de valle:** para registrar el ascenso del nivel freatico hasta la superficie durante tormentas y verificar la expansion de areas saturadas (Dunne).",
+        "3. **Pluviografos subhorarios (`5-15 min`):** para comparar la intensidad instantanea $I_{\\max}$ de tormentas convectivas contra $K_s$ superficial y descartar o acotar pulsos hortonianos breves.",
+        "4. **Trazadores ambientales ($\\delta^{18}\\text{O}$, $\\delta^2\\text{H}$ y conductividad electrica):** para separar el agua nueva de lluvia del agua vieja desplazada desde la matriz del suelo y el acuifero.",
+        "",
+        "### (d) Por que un modelo conceptual a paso diario no identifica mecanismos subdiarios",
+        "La agregacion temporal a 24 h promedia los picos de intensidad convectiva (tormentas cortas de `15-60 min` que localmente si podrian superar $K_s$ y generar escorrentia hortoniana transitoria) "
+        "y oculta tiempos de transito ladera-cauce menores a un dia ($T_c \\approx 4\\text{--}10$ h en el Fonce). Ademas, a escala diaria los parametros conceptuales agregados como $FC$, $\\beta$ y $PERC$ "
+        "absorben por equifinalidad tanto la saturacion de areas variables (Dunne) como el flujo preferencial rapido, impidiendo distinguirlos unicamente a partir del hidrograma diario en San Gil.",
     ])
 
     ruta = DIR_OUT / f"darcy_paso_a_paso_{unidad_id}.md"
