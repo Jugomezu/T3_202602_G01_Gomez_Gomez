@@ -1,6 +1,6 @@
 # Embalses, derivaciones y trasvases aguas arriba de San Gil (24027010)
 
-> **Borrador IA** (Claude Opus 5.5, 2026-12-05). Pendiente de revision de Juan antes de pasar al informe.
+> Redactado con Claude Opus 5.5 (2026-12-05); aprobado por Juan (13 dic).
 
 ## Conclusion
 

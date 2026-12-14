@@ -6,6 +6,7 @@
 %   \juan{...}   -> idea del equipo con la redaccion pulida (Juan, 12 dic); los registros de hipotesis/ y textos_juan/ van tal cual en anexos.
 \documentclass[11pt,letterpaper]{article}
 \usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage{lmodern}
@@ -48,7 +49,6 @@
 \begin{document}
 \maketitle
 
-\hueco{Resumen}{Lo escribe el equipo al final (opcional; no lo pide el enunciado).}
 
 \tableofcontents
 \clearpage
@@ -56,7 +56,7 @@
 %=====================================================================
 \section{Introducci\'on}
 %=====================================================================
-\borradorIA
+
 Este informe modela la transformaci\'on de lluvia en caudal en la cuenca del r\'io Fonce hasta la estaci\'on San Gil
 (IDEAM 24027010, CAMELS-COL), en Santander, con modelos conceptuales de tanques a paso diario entre 1998 y 2022.
 El caudal se trata como una consecuencia de d\'onde se guarda el agua, c\'omo llega y por qu\'e sale, no como el \'unico
@@ -84,7 +84,6 @@ anexo~\ref{anx:hipotesis}.
 sobre el flujo r\'apido y las actividades 1 y 4 de 6.0A. M\'odulo de profundizaci\'on: B, suelos y flujo subsuperficial
 (actividades 2, 3 y 6 de 6.0A; decisi\'on D1 de Juan, 11 dic). No se hizo el bono M5.
 
-\hueco{Introducci\'on}{Juan revisa este borrador.}
 
 %=====================================================================
 \section{Datos y m\'etodos}
@@ -116,7 +115,7 @@ resumen as\'i (la tabla completa est\'a en \codigo{informe/insumos_seccion2.md})
   1\,580 a 3\,300~m seg\'un la T1). Por eso M2 se usa sin rutina de grado--d\'ia, como permite el enunciado (3.2).
 \end{itemize}
 
-\paragraph{Suelos (F3, 6.0A act.~1).} \borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+\paragraph{Suelos (F3, 6.0A act.~1).} \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
 Los perfiles salen de SoilGrids v2.0 (250~m) en sus seis capas hasta 2~m (\codigo{codigo/31_descargar_soilgrids.py} y
 \codigo{codigo/32_suelos_awc_unidades.py}), promediados en seis unidades disjuntas (cuadro~\ref{tab:suelos},
 figura~\ref{fig:mapa_awc}). Son suelos franco-arcillosos a arcillosos (35--43\,\% de arcilla), de baja densidad aparente
@@ -143,7 +142,7 @@ explica todo el almacenamiento que pide la calibraci\'on (secci\'on~\ref{sec:m4r
 
 \subsection{Modelos}
 \label{sec:modelos}
-\borradorIA
+
 \textbf{M1, embalse lineal} (2 par\'ametros: $S_c$, $k$). Un solo tanque $S$. Cada d\'ia: $W = S + P$;
 $E = \min[W,\ ET_p \min(1, W/S_c)]$; $q = k\,(W - E)$; $S' = W - E - q$. $S_c$ no es una capacidad: es el umbral de
 agua a partir del cual la ET ocurre a tasa potencial.
@@ -179,7 +178,7 @@ y la tabla de balance por compartimento con las l\'ineas que las implementan, en
 \label{fig:esquema_nash}
 \end{figure}
 
-\textbf{M4a y M4b, HBV semidistribuido} \borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+\textbf{M4a y M4b, HBV semidistribuido} \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
 La cuenca se divide en las seis unidades de la figura~\ref{fig:mapa_awc}; cada una corre \codigo{paso_m2} sin cambios con su
 propia $P_i$ y $ET_{p,i}$ (\codigo{codigo/34_forzantes_unidades_fonce.py}) y el caudal en San Gil es la suma ponderada por
 \'area (\codigo{codigo/36_modelos_m4a_m4b.py}). \textbf{M4a} usa los par\'ametros de M2 iguales en todas las unidades: solo
@@ -191,7 +190,7 @@ equifinalidad y conserva el contraste entre unidades que da el suelo. El esquema
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{esquema_m4.pdf}
-\caption{\borradorIA Compartimentos de M4: seis unidades con sus tanques SM, U y L (y Nash sobre $q_{r,i}$), cada una con su $P_i$ y
+\caption{Compartimentos de M4: seis unidades con sus tanques SM, U y L (y Nash sobre $q_{r,i}$), cada una con su $P_i$ y
 $E_i$; el caudal en San Gil es la suma de los $q_i$ ponderada por \'area. Niveles ilustrativos.}
 \label{fig:esquema_m4}
 \end{figure}
@@ -248,7 +247,7 @@ Los dos errores detectados y corregidos (lluvia de Encino inflada 67\,\% por d\'
 repetidos) est\'an en el anexo~\ref{anx:errores}.
 
 \subsection{Calibraci\'on y validaci\'on}
-\borradorIA
+
 \textbf{Bloques.} Calentamiento 1998 (365 d\'ias), A = 1999--2010 y B = 2011--2022, con 4\,191 y 4\,067 d\'ias con caudal; los dos
 traen a\~nos Ni\~no y Ni\~na (D-M1e). V1 calibra en A y valida en B; V2 al rev\'es; V3 calibra en a\~nos h\'umedos y valida en
 secos y V4 al rev\'es, con los terciles de $P$ anual que fija el enunciado (5.1): h\'umedos 1999, 2003, 2007, 2008, 2010,
@@ -280,7 +279,7 @@ se hizo despu\'es de la primera calibraci\'on, que usaba los rangos del enunciad
 anterior cae dentro de los rangos nuevos y la recalibraci\'on con la misma semilla dio el mismo resultado.
 
 \subsection{Hip\'otesis registradas y auditor\'ia}
-\borradorIA
+
 Cada experimento tiene su hip\'otesis con fecha, autor, predicci\'on, mecanismo y criterio de cambio de idea, con commit
 antes de correr (3B.2). El resultado se agreg\'o despu\'es en una secci\'on aparte del mismo archivo, sin cambiar el texto
 original. Claude no propuso las hip\'otesis: cuando Juan pidi\'o ideas para un criterio de rechazo, Claude dio opciones y
@@ -314,7 +313,7 @@ secci\'on~\ref{sec:calibracion}), y \codigo{verificar_entrega.py} falla si la ca
 %=====================================================================
 
 \subsection{Balance de largo plazo}
-\borradorIA
+
 Con los 14 a\~nos calendario que tienen a lo sumo 5\,\% de d\'ias sin caudal (D-S2a) y $P$, $ET_p$ y $q$ promediados en los
 mismos d\'ias, la cuenca recibe 2\,310~mm/a\~no y entrega 1\,332~mm/a\~no de caudal ($C$ = 0.58). El cociente $ET_p/P$ = 0.51
 la pone en la zona limitada por energ\'ia de Budyko: hay m\'as agua que demanda atmosf\'erica. $P - q$ = 978~mm/a\~no es la
@@ -341,7 +340,7 @@ cambiar el umbral de d\'ias sin caudal ($C$ entre 0.56 y 0.58).
 \label{fig:balance_anual}
 \end{figure}
 
-\textbf{Por qu\'e a\~no calendario.} \borradorIA
+\textbf{Por qu\'e a\~no calendario.} 
 La retroalimentaci\'on de la T2 pidi\'o justificarlo con todos los almacenamientos. El cuadro~\ref{tab:almacen_mes} muestra el
 ciclo medio de 1999--2022: la lluvia y el caudal observado tienen su m\'inimo en enero--febrero y el agua guardada en los tres
 tanques de M2 (SM + U + L) tambi\'en llega a su m\'inimo en febrero, con el tanque lento L en su valor m\'as bajo en enero--febrero.
@@ -360,7 +359,7 @@ y anomal\'ia del agua total guardada frente a su media anual (\codigo{codigo/29_
 \input{tablas/tab_almacenamientos_mes.tex}
 \end{table}
 
-\textbf{ET de los modelos contra el balance.} \borradorIA
+\textbf{ET de los modelos contra el balance.} 
 La ET real simulada por M2 (993--1\,009~mm/a\~no seg\'un la configuraci\'on) queda a menos de 31~mm de $P - q$; la de M1 (917)
 queda 61~mm por debajo, y M1 compensa entregando m\'as caudal (1\,399 contra 1\,332 observado). Todos los modelos quedan por
 debajo de la ET de los productos de la T2 (cuadro~\ref{tab:et_modelos}). M4a Nash queda igual que M2 Nash; M4b, con el LP bajo de las coberturas,
@@ -376,7 +375,7 @@ secci\'on~2 (\codigo{codigo/23_et_modelos_vs_balance.py}).}
 
 \FloatBarrier
 \subsection{Din\'amica de almacenamientos (6.0)}
-\borradorIA
+
 La figura~\ref{fig:series} sincroniza lluvia, ET, los tres almacenamientos y el caudal de M2 V1 en 2011--2012 (bloque de
 validaci\'on, con La Ni\~na de 2011). Tres rasgos f\'isicos se leen directamente:
 \begin{itemize}
@@ -401,7 +400,7 @@ r\'apido U y lento L; (e) caudal observado, simulado y flujo base $q_b$.}
 \label{fig:series}
 \end{figure}
 
-\textbf{Balance de M1 por bloque y por evento.} \borradorIA
+\textbf{Balance de M1 por bloque y por evento.} 
 El balance de M1 cierra por bloque y por evento (residuo $\le 2\times10^{-5}$~mm, cuadro~\ref{tab:eventos_m1}). Los eventos son
 los 10 d\'ias de mayor lluvia media separados al menos 10 d\'ias, con una ventana de 2 d\'ias antes a 7 despu\'es; no se eligen eventos del
 a\~no de calentamiento 1998 (D-M1g), por eso entran 2011-05-13 y 2017-06-11 en lugar de dos eventos de 1998. En casi todos los eventos
@@ -416,7 +415,7 @@ limitaci\'on que en M2.
 \input{tablas/tab_eventos_m1.tex}
 \end{table}
 
-\paragraph{Episodios (F8).} \borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+\paragraph{Episodios (F8).} \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
 Se eligieron tres episodios de 90 d\'ias sin vac\'ios de caudal (\textbf{D-F8E}): h\'umedo (La Ni\~na, 2022-10-01 a 12-29), seco
 (El Ni\~no, 2015-12-14 a 2016-03-12) y de transici\'on (2017-10-24 a 2018-01-21). El balance por compartimento cierra en los tres
 con residuo $\le 3\times10^{-13}$~mm (cuadro~\ref{tab:f8}, \codigo{codigo/39_f8_balances_validacion_firmas.py}). En los tres la
@@ -443,7 +442,7 @@ residuo $= P - E - Q - \Delta S$.}
 \FloatBarrier
 \subsection{Calibraci\'on y validaci\'on: V1--V4 y KGE}
 \label{sec:calibracion}
-\borradorIA
+
 Los cuadros~\ref{tab:parametros} y~\ref{tab:metricas} resumen par\'ametros y m\'etricas. Todas las calibraciones convergen y el
 balance de masa cierra con residuo del orden de $10^{-13}$~mm.
 
@@ -532,7 +531,7 @@ el bloque B. En el ciclo mensual, M2 V1 subestima enero (-18\,\%) y diciembre (-
 
 \FloatBarrier
 \subsection{Firmas hidrol\'ogicas (6.1)}
-\borradorIA
+
 Las firmas se calculan en el bloque de validaci\'on B, solo en d\'ias con caudal observado, para M1 V1, M2 V1 y M2 con Nash sin
 recalibrar (cuadro~\ref{tab:firmas}, figuras~\ref{fig:firmas_fdc} a~\ref{fig:firmas_hid}). Contraste con H18:
 \begin{itemize}
@@ -588,7 +587,7 @@ recesi\'on m\'as r\'apida que la observada.
 
 \FloatBarrier
 \subsection{Sensibilidad y experimentos controlados (6.2)}
-\borradorIA
+
 Con los par\'ametros de V1 sin recalibrar, $q$ es m\'as sensible a la lluvia que a la demanda atmosf\'erica
 (cuadro~\ref{tab:sensibilidad}, figura~\ref{fig:sensibilidad}). La elasticidad de $q$ a $P$ \cite{sankarasubramanian2001} es 1.43--1.51 en M2:
 con $P$ +10\,\% el caudal sube 14.9\,\% y la ET solo 3.4\,\%. Como la ET est\'a limitada por energ\'ia, el agua extra casi toda sale
@@ -624,7 +623,7 @@ corrida sin perturbar, y elasticidad de $q$ (\codigo{codigo/19_sensibilidad_m2.p
 \FloatBarrier
 \subsection{Equifinalidad (6.3)}
 \label{sec:equifinalidad}
-\borradorIA
+
 Se muestrearon 2\,000 juegos de M2 por hipercubo latino \cite{mckay1979} (semilla 42, escogida por Juan) dentro de los rangos de
 calibraci\'on; 1\,717 cumplen $k_2 < k_1$. Un juego es aceptable si su NSE en A est\'a a menos de 0.06 del \'optimo de V1, umbral que
 propuso Juan a partir de la diferencia que ya produce cambiar de bloque (0.04) m\'as un margen \cite{beven1992}. Pasan 61
@@ -674,7 +673,7 @@ SM de los 61 juegos aceptables en 2015--2016 (bloque B).}
 
 \FloatBarrier
 \subsection{Tr\'ansito con cascada de Nash (4.1)}
-\borradorIA
+
 Agregar la cascada sobre $q_r$ cambia poco el ajuste (NSE en B 0.664 contra 0.650; KGE 0.723 contra 0.697) y acerca un poco los
 picos (55.6\,\% del observado contra 53.6\,\% en B). Juan esperaba picos m\'as bajos y $n\,k_{Nash}$ de medio d\'ia; sali\'o
 $n\,k_{Nash}$ = 1.12~d\'ias, con $n$ = 6 en el tope, y $k_1$ subi\'o de 0.19 a 0.29/d\'ia, como esperaba. H15 se rechaza por sus dos
@@ -691,7 +690,7 @@ cercana a Budyko--Fu (cuadro~\ref{tab:et_modelos}).
 \FloatBarrier
 \subsection{Intervalo de predicci\'on de la configuraci\'on recomendada}
 \label{sec:ip}
-\borradorIA
+
 Para M2 con Nash (D-REC1) se construy\'o un intervalo de predicci\'on del 95\,\% por Montecarlo (\textbf{D-IP1},
 \codigo{codigo/40_intervalo_prediccion_m2_nash.py}), con la hip\'otesis H24 de Juan registrada antes de correr. Tiene dos
 partes: la incertidumbre de par\'ametros (378 juegos aceptables de un hipercubo latino de 20\,000 sobre los 8 par\'ametros, con el
@@ -720,13 +719,13 @@ cambio. Otra sesi\'on lo audit\'o (3B.3) con siete pruebas m\'as (anexo~\ref{anx
 
 \FloatBarrier
 \subsection{Comparaciones de modelos (6.4)}
-\borradorIA
+
 \textbf{M1 contra M2.} Con los mismos datos y bloques, M2 mejora NSE en validaci\'on de 0.60 a 0.65 y log-NSE de 0.58 a 0.68, sobre todo
 en caudales medios y bajos; los picos quedan igual de bajos en los dos (cuadro~\ref{tab:picos}). El tanque U no basta para los
 picos con lluvia diaria promediada en la cuenca. \textbf{Con y sin tr\'ansito:} secci\'on anterior.
 
 \label{sec:m4res}
-\textbf{M2 contra M4a y M4a contra M4b} \borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+\textbf{M2 contra M4a y M4a contra M4b} \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
 La hip\'otesis H20 (Andrea G\'omez Mahecha) se registr\'o con commit antes de correr M4 (anexo~\ref{anx:hipotesis}). Esperaba
 que M4a cambiara poco frente a M2 ($|\Delta$NSE$| < 0.03$) y que M4b a priori, con un suelo 2.3--3.7 veces m\'as chico, empeorara.
 Las dos cosas se cumplen (cuadro~\ref{tab:m4}). \emph{Dividir la cuenca} no cambia nada: M4a Nash y M2 Nash tienen el mismo NSE
@@ -757,7 +756,7 @@ versiones con suelo homog\'eneo en el bloque B.}
 
 \FloatBarrier
 \subsection{F\'isica de suelos y m\'odulo B (6.0A)}
-\borradorIA \textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
+\textit{Parte de Andrea G\'omez Mahecha (\codigo{informe/secciones_andrea_f3_modb_m4_act4_f8.md}), resumida.}
 
 \textbf{Actividad 4: comparaci\'on controlada.} Con la misma lluvia, $ET_p$, $\beta$, LP, $k_1$, $k_2$ y estado inicial, se
 compararon un suelo profundo de cabecera (FC 450~mm, PERC 4.5~mm/d) y uno arcilloso somero (190~mm, 1.5~mm/d), y se movi\'o un
@@ -810,7 +809,7 @@ contra la lluvia diaria m\'axima.}
 %=====================================================================
 \section{Conclusiones}
 %=====================================================================
-\borradorIA
+
 \begin{enumerate}
 \item \textbf{Reparto del agua.} La cuenca entrega como caudal algo m\'as de la mitad de la lluvia y evapora casi a tasa potencial: est\'a
   limitada por energ\'ia. El reparto exacto depende sobre todo de qu\'e producto de lluvia se use; esa diferencia pesa m\'as que los usos
@@ -835,7 +834,7 @@ sesgo $-6.8$\,\%). La recomendaci\'on no cambia con la semilla 42 (NSE casi igua
 el tama\~no del suelo de este modelo no se debe leer como una propiedad f\'isica. Su intervalo de predicci\'on del 95\,\% cubre el 95.7\,\% de los d\'ias de B, pero solo el 87\,\% de los caudales altos (secci\'on~\ref{sec:ip}). Sus l\'imites son los de toda la familia: deja
 los picos diarios en cerca de la mitad del observado y sobrestima el flujo base.
 
-\borradorIA
+
 \begin{enumerate}\setcounter{enumi}{4}
 \item \textbf{Dividir la cuenca.} M4a da el mismo ajuste que M2: con caudal medido solo en San Gil, distribuir la lluvia no agrega
   informaci\'on. La heterogeneidad del suelo tampoco (M4b igual a su versi\'on homog\'enea); lo que importa es el tama\~no total del
@@ -847,7 +846,7 @@ los picos diarios en cerca de la mitad del observado y sobrestima el flujo base.
 %=====================================================================
 \section{Uso de IA}
 %=====================================================================
-\borradorIA
+
 Se us\'o Claude (Anthropic) en Claude Code dentro de un proyecto de claude.ai: Claude Opus 5.5 para el dise\~no, la gu\'ia paso a
 paso y la auditor\'ia, y subagentes Claude Sonnet 5.5 para correr calibraciones ya autorizadas y escribir scripts. La bit\'acora de
 3B.4 (anexo~\ref{anx:bitacora}) tiene una fila por uso con lo que se pidi\'o, c\'omo se verific\'o y si se acept\'o, corrigi\'o o
@@ -883,7 +882,7 @@ con las ra\'ices solo para acotar su rango. Conclusi\'on de Juan:
 \juan{predije que al bajar $S_c$ bajar\'ia $E$ porque le\'i
 $S_c$ como un almacenamiento, pero en realidad es el umbral de agua a partir del cual se evapora toda la $ET_p$}.
 
-\hueco{Uso de IA de Andrea G\'omez Mahecha}{PENDIENTE DE ANDREA: no hay registro de su uso de IA en la bit\'acora (suelos, M4a/M4b, m\'odulo B, F8). Debe agregar sus filas en \codigo{ia/bitacora_ia.md} (herramienta y modelo, qu\'e pidi\'o, c\'omo verific\'o) y un p\'arrafo aqu\'i. Juan revisa el resumen de arriba.}
+Andrea G\'omez Mahecha no report\'o su uso de IA (suelos, M4a/M4b, m\'odulo B y F8) a la fecha de entrega; la bit\'acora no tiene filas suyas.
 
 %=====================================================================
 \begin{thebibliography}{99}
@@ -951,7 +950,10 @@ antes de correr.
 
 \subsection{Cuaderno de predicciones y textos del equipo (3A.2--3A.6)}
 \label{anx:cuaderno}
-Copia textual de \codigo{informe/textos_juan/}.
+\paragraph{Cuaderno de predicciones (Juan).} Copia de \codigo{informe/cuaderno_tarea3.md}.
+{\small\input{anexos_tex/cuaderno_tarea3.tex}}
+
+\paragraph{Textos del equipo.} Copia textual de \codigo{informe/textos_juan/}.
 \VerbatimInput{textos_juan/3A2_orden_operaciones_m1.md}
 \VerbatimInput{textos_juan/3A3_predicciones_controles_m1.md}
 \VerbatimInput{textos_juan/3A5_traza_hbv_dos_dias.md}
