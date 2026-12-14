@@ -62,3 +62,4 @@ IP,transformacion log con offset 0.1 invertible y banda = percentiles 2.5 y 97.5
 IP,cobertura de B recalculada desde ip_banda_B_diaria.csv,"4067 dias: global 95.7 %, picos (10 % mas alto) 86.7 %, estiaje (10 % mas bajo) 96.1 %; max |dif| con ip_cobertura.csv 2.2e-05",si
 IP,cobertura por año en B (informativa: variabilidad de muestreo),"min 89.3 % (2022), max 99.7 % (2018); años bajo 90 %: 1 de 12",si
 IP,H24 con commit antes de los resultados del intervalo,H24 2026-12-14 00:13:23 UTC; resultados 2026-12-14 00:16:58 UTC,si
+ModB,"actividad 3 (24027040, 100-200 cm): Q, v = j/n_e, Delta V y Sy recalculados a mano estan en el .md","Sy 0.1826; Q 10.60 m3/d; v 0.11607 m/d; Delta V 91,295 m3; no encontrados: []",si

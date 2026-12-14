@@ -497,6 +497,26 @@ def auditoria_ip(fz):
            t_h24 is not None and t_res is not None and t_h24 < t_res)
 
 
+# ---------------------------------------------------------------- Modulo B, actividad 3 (Andrea Gomez Mahecha)
+def auditoria_modulo_b():
+    """Recalcula a mano, desde la tabla de Rosetta guardada, el caso base de la actividad 3 en 24027040 (capa 100-200 cm)
+    y lo compara con lo que escribio el script 33 en darcy_paso_a_paso_24027040.md."""
+    capas = pd.read_csv(RES / "modulo_b/rosetta_parametros_capas.csv", dtype={"unidad_id": str})
+    capa = capas[(capas.unidad_id == "24027040") & (capas.profundidad_cm == "100-200cm")].iloc[0]
+    ks_m_dia = capa.Ks_cm_dia / 100.0                               # Ks de Rosetta en m/dia
+    sy = capa.theta_s - capa.theta_fc_cm3_cm3                       # rendimiento especifico ~ agua drenable por gravedad
+    area_trans_m2, longitud_m, dh_carga_m = 500.0, 200.0, 10.0      # caso base del script 33
+    q_m3_dia = ks_m_dia * area_trans_m2 * dh_carga_m / longitud_m   # Darcy: Q = Ks A i
+    v_poros_m_dia = (q_m3_dia / area_trans_m2) / sy                 # velocidad real = j / n_e (con n_e ~ Sy)
+    dv_m3 = sy * 1e6 * 0.50                                         # Delta V = Sy A Delta h, 1 km2 y 0.5 m
+    texto = (RES / "modulo_b/darcy_paso_a_paso_24027040.md").read_text(encoding="utf-8")
+    esperado = [f"{q_m3_dia:.2f}", f"{v_poros_m_dia:.5f}", f"{dv_m3:,.0f}", f"{sy:.4f}"]
+    faltan = [x for x in esperado if x not in texto]
+    anotar("ModB", "actividad 3 (24027040, 100-200 cm): Q, v = j/n_e, Delta V y Sy recalculados a mano estan en el .md",
+           f"Sy {sy:.4f}; Q {q_m3_dia:.2f} m3/d; v {v_poros_m_dia:.5f} m/d; Delta V {dv_m3:,.0f} m3; no encontrados: {faltan}",
+           not faltan)
+
+
 def main():
     fz = forzantes()
     decisiones_m1(fz)
@@ -508,6 +528,7 @@ def main():
     riesgo_9(fz)
     auditoria_m4(fz)
     auditoria_ip(fz)
+    auditoria_modulo_b()
     SALIDA.mkdir(parents=True, exist_ok=True)
     tabla = pd.DataFrame(filas)
     tabla.to_csv(SALIDA / "auditoria_3B3.csv", index=False)
