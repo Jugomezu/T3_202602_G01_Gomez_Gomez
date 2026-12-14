@@ -16,6 +16,10 @@ M4  M4a y M4b (Andrea Gomez Mahecha), agregado al unir su rama (13 dic) por una 
     pesos = areas, forzantes de las unidades suman la de la cuenca, sin Q en el simulador, re-simulacion contra
     series y metricas guardadas, lambda calibrado solo en el bloque A, estados fisicos y balance por unidad desde el CSV.
 
+IP  intervalo de prediccion de M2 con Nash (codigo 40, H24, D-IP1), agregado por una sesion que no lo programo:
+    error ajustado solo en A, aceptables por NSE en A, AR(1) del Montecarlo, log y percentiles, cobertura
+    recalculada desde el CSV diario, cobertura por año y orden de commits de H24.
+
 R7 (datos) y R8 (rangos y semillas) se revisan con git y SHA-256; estan en auditoria/auditoria_F4.md.
 
 Uso: python codigo/24_auditoria_3B3.py
@@ -23,6 +27,7 @@ Salida: resultados/auditoria/auditoria_3B3.csv (riesgo, prueba, cifra, cumple)
 """
 import importlib
 import inspect
+import subprocess
 
 import numpy as np
 import pandas as pd
@@ -396,6 +401,102 @@ def auditoria_m4(fz):
            negativos == 0 and sobre_fc == 0 and max_res < TOL_CSV_MM * 10)
 
 
+def auditoria_ip(fz):
+    """Intervalo de prediccion de M2 con Nash (codigo 40, H24, D-IP1), auditado por una sesion que no lo programo."""
+    c40 = importlib.import_module("40_intervalo_prediccion_m2_nash")
+    fechas = fz.index
+    en_A = np.asarray((fechas >= "1999-01-01") & (fechas <= "2010-12-31"))
+    en_B = np.asarray((fechas >= "2011-01-01") & (fechas <= "2022-12-31"))
+    q_obs = fz.q_obs.to_numpy()
+    q_opt = simular_nash_cal(fz, leer_calibracion("m2/calibracion_NASH.csv")).q_t.to_numpy()
+    modelo = pd.read_csv(RES / "m2/ip_modelo_error.csv", index_col=0)["valor"]
+
+    # IP1: el modelo del error sale SOLO de A. Se recalcula aparte, emparejando dias por fecha (no por posicion),
+    # y se comprueba que cambiar todo el q observado de B no mueve ni un decimal el modelo guardado.
+    e = pd.Series(np.log(q_obs + 0.1) - np.log(q_opt + 0.1), index=fechas)[en_A]
+    ayer = e.shift(1, freq="D").reindex(e.index)                 # error del dia anterior en el calendario
+    par = e.notna() & ayer.notna()
+    mu = e.mean()
+    phi = np.sum((e[par] - mu) * (ayer[par] - mu)) / np.sum((ayer[par] - mu) ** 2)   # minimos cuadrados del AR(1)
+    sigma = ((e[par] - mu) - phi * (ayer[par] - mu)).std(ddof=1)
+    q_obs_B_cambiado = q_obs.copy()
+    q_obs_B_cambiado[en_B] *= 3.0
+    diag_cambiado, _ = c40.ajustar_error(q_obs_B_cambiado[en_A], q_opt[en_A])
+    dif = max(abs(mu - modelo.mu_log), abs(phi - modelo.phi), abs(sigma - modelo.sigma_eta_log))
+    anotar("IP", "modelo del error (AR(1) en ln) ajustado solo con A; B no entra",
+           f"mu {mu:.4f}, phi {phi:.4f}, sigma_eta {sigma:.4f} recalculados por fecha; max |dif| con el CSV {dif:.1e}; "
+           f"q obs de B x3 -> phi {diag_cambiado['phi']:.4f}", dif < 1e-6 and abs(diag_cambiado["phi"] - phi) < 1e-9)
+
+    # IP2: los aceptables se eligen con NSE en A (no en B); se re-simulan 20 juegos al azar de la muestra guardada
+    muestra = pd.read_csv(RES / "m2/ip_muestra_parametros.csv")
+    resumen = pd.read_csv(RES / "m2/ip_resumen.csv", index_col=0)["valor"]
+    validos = muestra[muestra.k2_menor_k1]
+    elegidos = validos.sample(20, random_state=1)
+    dif_nse = max(abs(nse(c40.simular_q(fz, dict(fila[c40.NOMBRES]))[en_A], q_obs[en_A]) - fila.NSE_A)
+                  for _, fila in elegidos.iterrows())
+    criterio = bool(((validos.NSE_A >= resumen.umbral_NSE_A) == validos.aceptable).all())
+    sin_B = not any("B" in c for c in muestra.columns)
+    anotar("IP", "juegos aceptables = NSE en A >= optimo - 0.06 (H17); B no se mira",
+           f"{int(muestra.aceptable.sum())} aceptables de {len(muestra)}; 20 juegos re-simulados, max |dif NSE A| "
+           f"{dif_nse:.1e}; criterio coherente {criterio}; sin columnas de B {sin_B}",
+           dif_nse < 1e-5 and criterio and sin_B and int(muestra.aceptable.sum()) == int(resumen.aceptables))
+
+    # IP3: la simulacion del AR(1) reproduce lo ajustado (media, phi, desviacion estacionaria), normal y bootstrap
+    rng = np.random.default_rng(7)
+    sim = c40.series_error(4000, 200, modelo.mu_log, modelo.phi, modelo.sigma_eta_log, rng)
+    phi_sim = np.mean([np.corrcoef(s[:-1], s[1:])[0, 1] for s in sim])
+    innov = rng.standard_t(5, 4000) * modelo.sigma_eta_log / np.sqrt(5 / 3) + 0.3   # colas pesadas y media no nula
+    sim_bs = c40.series_error(4000, 200, modelo.mu_log, modelo.phi, modelo.sigma_eta_log, rng, innov)
+    anotar("IP", "series AR(1) del Montecarlo recuperan mu, phi y sigma estacionaria (normal y bootstrap)",
+           f"media {sim.mean():.4f} vs {modelo.mu_log:.4f}; phi {phi_sim:.3f} vs {modelo.phi:.3f}; sigma "
+           f"{sim.std():.3f} vs {modelo.sigma_e_estacionaria_log:.3f}; bootstrap media {sim_bs.mean():.4f}",
+           abs(sim.mean() - modelo.mu_log) < 0.01 and abs(phi_sim - modelo.phi) < 0.01
+           and abs(sim.std() / modelo.sigma_e_estacionaria_log - 1) < 0.02 and abs(sim_bs.mean() - modelo.mu_log) < 0.01)
+
+    # IP4: la vuelta del log es la inversa exacta (con el error observado se recupera q observado) y la banda es
+    # el percentil 2.5-97.5 (con miembros normales estandar da -1.96 y +1.96)
+    con_dato = ~np.isnan(q_obs)
+    e_obs = np.log(q_obs + 0.1) - np.log(q_opt + 0.1)
+    vuelta = (q_opt + 0.1) * np.exp(e_obs) - 0.1
+    inf, _, sup = c40.banda(np.random.default_rng(3).normal(size=(200000, 1)))
+    anotar("IP", "transformacion log con offset 0.1 invertible y banda = percentiles 2.5 y 97.5",
+           f"max |q reconstruido - q obs| {np.max(np.abs(vuelta - q_obs)[con_dato]):.1e} mm/dia; "
+           f"percentiles de N(0,1): {inf[0]:.3f}, {sup[0]:.3f}",
+           np.max(np.abs(vuelta - q_obs)[con_dato]) < 1e-9 and abs(inf[0] + 1.96) < 0.02 and abs(sup[0] - 1.96) < 0.02)
+
+    # IP5: cobertura recalculada desde la banda diaria guardada (no en memoria), global, picos y estiaje
+    b = pd.read_csv(RES / "m2/ip_banda_B_diaria.csv", parse_dates=["fecha"], index_col="fecha").dropna(subset=["q_obs"])
+    dentro = (b.q_obs >= b.ip_inf) & (b.q_obs <= b.ip_sup)
+    picos, estiaje = b.q_obs >= b.q_obs.quantile(0.9), b.q_obs <= b.q_obs.quantile(0.1)
+    cob = pd.read_csv(RES / "m2/ip_cobertura.csv")
+    guardada = cob[(cob.bloque == "B") & (cob.banda == "parametros_mas_error_normal")].set_index("grupo").dentro
+    recalc = {"todos": dentro.mean(), "altos_10pct": dentro[picos].mean(), "bajos_10pct": dentro[estiaje].mean()}
+    dif_cob = max(abs(recalc[g] - guardada[g]) for g in recalc)
+    anotar("IP", "cobertura de B recalculada desde ip_banda_B_diaria.csv",
+           f"{len(b)} dias: global {100 * recalc['todos']:.1f} %, picos (10 % mas alto) {100 * recalc['altos_10pct']:.1f} %, "
+           f"estiaje (10 % mas bajo) {100 * recalc['bajos_10pct']:.1f} %; max |dif| con ip_cobertura.csv {dif_cob:.1e}",
+           dif_cob < 1e-4)
+
+    # IP6: cuanto varia la cobertura de un año a otro (los dias seguidos no son independientes: la cobertura global
+    # tiene incertidumbre de muestreo mayor que la de 4067 dias sueltos)
+    por_anio = dentro.groupby(dentro.index.year).mean()     # cobertura de cada año de B
+    anotar("IP", "cobertura por año en B (informativa: variabilidad de muestreo)",
+           f"min {100 * por_anio.min():.1f} % ({por_anio.idxmin()}), max {100 * por_anio.max():.1f} % "
+           f"({por_anio.idxmax()}); años bajo 90 %: {int((por_anio < 0.90).sum())} de {len(por_anio)}", True)
+
+    # IP7: la hipotesis H24 tiene commit anterior al primer commit con resultados del intervalo (3B.2)
+    def primer_commit(ruta):
+        salida = subprocess.run(["git", "log", "--reverse", "--format=%ct", "--", ruta], cwd=f.RAIZ,
+                                capture_output=True, text=True).stdout.split()
+        return int(salida[0]) if salida else None
+    t_h24 = primer_commit("hipotesis/H24_intervalo_prediccion.md")
+    t_res = primer_commit("resultados/m2/ip_cobertura.csv")
+    anotar("IP", "H24 con commit antes de los resultados del intervalo",
+           f"H24 {pd.Timestamp(t_h24, unit='s') if t_h24 else 'sin git'} UTC; resultados "
+           f"{pd.Timestamp(t_res, unit='s') if t_res else 'sin git'} UTC",
+           t_h24 is not None and t_res is not None and t_h24 < t_res)
+
+
 def main():
     fz = forzantes()
     decisiones_m1(fz)
@@ -406,6 +507,7 @@ def main():
     riesgo_6()
     riesgo_9(fz)
     auditoria_m4(fz)
+    auditoria_ip(fz)
     SALIDA.mkdir(parents=True, exist_ok=True)
     tabla = pd.DataFrame(filas)
     tabla.to_csv(SALIDA / "auditoria_3B3.csv", index=False)
