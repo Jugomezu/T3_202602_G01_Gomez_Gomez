@@ -75,6 +75,7 @@ python codigo/36_modelos_m4a_m4b.py                                       # M4a 
 python codigo/37_almacenamientos_firmas_f8.py                             # F8/act. 4: almacenamientos en 3 episodios y firmas (H21)
 python codigo/38_m4b_calibracion_y_act4.py                                # M4b: factor lambda sobre AWC (D-M4b, H22) y actividad 4
 python codigo/39_f8_balances_validacion_firmas.py                         # F8: balances por episodio y firmas en validacion 2011-2022 (H23)
+python codigo/40_intervalo_prediccion_m2_nash.py                          # intervalo de prediccion 95 % de M2 con Nash y su cobertura en B (H24, D-IP1)
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._
@@ -88,6 +89,7 @@ _Se listan aqui todas las semillas de la calibracion y la equifinalidad._
 | `codigo/13_calibrar_m2.py` | 20261206 | evolucion diferencial de M2 (V1, V2, V3, V4, KGE) |
 | `codigo/18_calibrar_m2_nash.py` | 20261206 | evolucion diferencial de M2 con cascada de Nash (8 parametros, H15) |
 | `codigo/20_equifinalidad_m2.py` | 42 | hipercubo latino de 2000 juegos de M2 (H17; semilla escogida por Juan) |
+| `codigo/40_intervalo_prediccion_m2_nash.py` | 42 | hipercubo latino de 20 000 juegos de M2 con Nash y Montecarlo del error AR(1) (H24, D-IP1) |
 | `codigo/25_semillas_v1.py` | 20261211, 20261212 | robustez a la semilla de V1 de M1 y M2 (auditoria 3B.3, H3; aprobado por Juan); no reemplaza la calibracion oficial |
 
 ## Fuentes de datos

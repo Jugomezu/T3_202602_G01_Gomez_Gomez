@@ -25,7 +25,7 @@ si no, se reporta la cobertura real y no se llama asi.
 Exige hipotesis/H24_intervalo_prediccion.md sin PENDIENTE y con commit (3B.2).
 Uso: python codigo/40_intervalo_prediccion_m2_nash.py
 Salidas (resultados/m2/): ip_muestra_parametros.csv, ip_modelo_error.csv, ip_cobertura.csv, ip_banda_B_diaria.csv,
-  ip_resumen.csv; figura en productos/m2/ip_m2_nash_B.png
+  ip_resumen.csv; figura en figuras/ip_m2_nash_B.png
 """
 import subprocess
 import sys
@@ -50,7 +50,7 @@ NOMBRES = [*PARAMETROS, "n_nash", "k_nash"]
 A, B = ("1999-01-01", "2010-12-31"), ("2011-01-01", "2022-12-31")
 HIPOTESIS = "H24_intervalo_prediccion.md"
 SALIDA = f.RAIZ / "resultados/m2"
-FIGURAS = f.RAIZ / "productos/m2"
+FIGURAS = f.RAIZ / "figuras"
 FZ = None
 
 
