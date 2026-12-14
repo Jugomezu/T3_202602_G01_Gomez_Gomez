@@ -589,3 +589,100 @@ IP-3 & El modelo del error se ajusta con el juego optimo y se suma a juegos
 aceptables (doble conteo posible) & No es error; limite declarado & Se deja
 declarado en H24; efecto no medible frente al ruido de muestreo \\
 \end{longtable}
+
+\paragraph{Complemento automatizado (codigo 41, 2026-12-13)}
+
+Juan corrio una revision externa que cerraba los riesgos que solo estaban en
+texto y paso su script. Se guardo como
+\texttt{codigo/41\_auditoria\_complemento\_3B3.py} (el 28 ya era el de figuras
+del informe); una sesion de Claude distinta de la que programo los modelos lo
+reviso, lo corrigio y lo corrio. Salidas en \texttt{resultados/auditoria/}:
+\texttt{auditoria\_3B3\_complemento.csv},
+\texttt{inventario\_datos\_sha256.csv},
+\texttt{semillas\_y\_rangos\_consolidado.csv}. Resultado: 15 de 16 pruebas
+cumplen.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Riesgo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prueba
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cifra
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contra la revision externa
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R3 & Mascaras propias de \texttt{10\_calibrar\_m1.py} & A y B con 4383 dias cada
+uno; A y B no se cruzan, y el calentamiento no cae en ninguno & Confirmada \\
+R4 & Barrido del arbol sintactico de \texttt{modelo\_m1.py},
+\texttt{modelo\_m2.py}, \texttt{nash.py} & 7 llamadas min/max (2 en M1, 5 en M2,
+ninguna en Nash), todas con razon fisica & Confirmada (7 de 7) \\
+R4 & Posible SM \textgreater{} FC en \texttt{modelo\_m2.py:47}
+(\texttt{W\ =\ W\ -\ X}) & En ninguna corrida se llena el suelo: SM queda entre
+39 y 245 mm por debajo de FC y X = 0 todos los dias en M2 y M4a/M4b. El desborde
+solo es posible con W \textgreater{} 2 FC y E = 0, mide a lo sumo 2e-13 mm y
+haria fallar el paso siguiente con error (no pasa en silencio) & Nueva; ninguna
+metrica cambia \\
+R5 & Continuidad S\_ini(t) = S(t-1) en M2 V1-V4, KGE y Nash & max 4.5e-7 mm
+(redondeo a 6 decimales del CSV); U, L y T exactos & Confirmada (\textless=
+4.5e-7) \\
+R6 & 5 controles de 3A.3 (15 dias) a mano contra \texttt{simular\_m1} & max dif
+0.0 mm & Confirmada \\
+R7 & SHA-256 de \texttt{datos/} contra cada \texttt{.meta.json} & 72 de 72
+coinciden & Corrige el conteo (la revision decia 29) \\
+R7 & Dias sin caudal 1998-2022 & 530 en la T1 (9131 - 8601), en CAMELS-COL crudo
+y en los forzantes & Confirmada \\
+R7 & fillna/interpolate/ffill/bfill sobre caudal en \texttt{codigo/} & 0
+coincidencias (hay 3 usos en otras variables: conteos de control de
+pluviometros, pesos de Nash y pluviometros sin dato con peso 0 en el Thiessen de
+unidades) & Confirmada \\
+R8 & Rangos con commit antes de cada calibracion & 11 de 11 corridas M1/M2 (7
+oficiales + 4 de robustez de semilla) & Corrige: con la historia simplificada de
+git el script daba ``rango None'' para M1 V1; con \texttt{-\/-full-history} y el
+commit que produjo los valores actuales cumple \\
+R8 & Rango de lambda de M4b & Calibracion 2026-12-13 01:05 UTC;
+\texttt{parametros/rangos\_M4b.csv} 16:45 UTC. El rango 0.5-6 estaba en el
+codigo (\texttt{minimize\_scalar}) en el mismo commit & NO cumple; nueva. Se
+declara: el rango no se registro aparte antes de calibrar \\
+R8 & Tabla consolidada de semillas & 11 corridas con semilla, metricas y commits
+& Confirmada \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hallazgo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gravedad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Correccion
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C-1 & \texttt{rangos\_M4b.csv} llego despues de calibrar lambda (el rango estaba
+en el codigo del mismo commit) & Menor (regla de registro, no de resultado) & Se
+declara; no se puede registrar hacia atras \\
+C-2 & \texttt{modelo\_m2.py:47} usa \texttt{W\ =\ W\ -\ X} en vez de
+\texttt{W\ =\ min(W,\ FC)} & Ninguna en los resultados (X = 0 siempre) &
+Pendiente de decision de Juan; cambiarlo no mueve ninguna cifra \\
+C-3 & El script externo daba falso NO/OK en R8 segun la rama (historia
+simplificada de git) & Menor (de la prueba) & \texttt{-\/-full-history} y commit
+que produjo el valor actual \\
+\end{longtable}
