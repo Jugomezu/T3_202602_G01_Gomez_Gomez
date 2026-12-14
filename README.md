@@ -76,6 +76,7 @@ python codigo/37_almacenamientos_firmas_f8.py                             # F8/a
 python codigo/38_m4b_calibracion_y_act4.py                                # M4b: factor lambda sobre AWC (D-M4b, H22) y actividad 4
 python codigo/39_f8_balances_validacion_firmas.py                         # F8: balances por episodio y firmas en validacion 2011-2022 (H23)
 python codigo/40_intervalo_prediccion_m2_nash.py                          # intervalo de prediccion 95 % de M2 con Nash y su cobertura en B (H24, D-IP1)
+python codigo/41_auditoria_complemento_3B3.py                           # complemento de la auditoria 3B.3 (R3-R8 automatizados; inventario SHA-256 y semillas)
 python codigo/verificar_entrega.py                                         # antes de armar el ZIP
 ```
 _Se completa a medida que se agregan scripts._

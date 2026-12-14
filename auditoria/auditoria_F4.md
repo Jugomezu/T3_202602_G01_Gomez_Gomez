@@ -201,3 +201,29 @@ Corrida completa repetida con semilla 42: los cinco `resultados/m2/ip_*.csv` sal
 | IP-1 | La autocorrelacion de las innovaciones (diagnostico) emparejaba por posicion a traves de los huecos de q observado | Menor (solo un diagnostico) | Emparejar por fecha: -0.18 en vez de -0.16; no cambia banda ni cobertura |
 | IP-2 | El texto de H24 atribuia el 95.7 % a una banda "algo conservadora" por contar dos veces los parametros | Menor (texto dice mas de lo que respalda la cifra) | La variabilidad entre anos (93.9-97.4 % remuestreando anos) contiene el 95 %; se corrige H24 y D-IP1 |
 | IP-3 | El modelo del error se ajusta con el juego optimo y se suma a juegos aceptables (doble conteo posible) | No es error; limite declarado | Se deja declarado en H24; efecto no medible frente al ruido de muestreo |
+
+## Complemento automatizado (codigo 41, 2026-12-13)
+Juan corrio una revision externa que cerraba los riesgos que solo estaban en texto y paso su script. Se guardo como
+`codigo/41_auditoria_complemento_3B3.py` (el 28 ya era el de figuras del informe); una sesion de Claude distinta de la que
+programo los modelos lo reviso, lo corrigio y lo corrio. Salidas en `resultados/auditoria/`: `auditoria_3B3_complemento.csv`,
+`inventario_datos_sha256.csv`, `semillas_y_rangos_consolidado.csv`. Resultado: 15 de 16 pruebas cumplen.
+
+| Riesgo | Prueba | Cifra | Contra la revision externa |
+|---|---|---|---|
+| R3 | Mascaras propias de `10_calibrar_m1.py` | A y B con 4383 dias cada uno; A y B no se cruzan, y el calentamiento no cae en ninguno | Confirmada |
+| R4 | Barrido del arbol sintactico de `modelo_m1.py`, `modelo_m2.py`, `nash.py` | 7 llamadas min/max (2 en M1, 5 en M2, ninguna en Nash), todas con razon fisica | Confirmada (7 de 7) |
+| R4 | Posible SM > FC en `modelo_m2.py:47` (`W = W - X`) | En ninguna corrida se llena el suelo: SM queda entre 39 y 245 mm por debajo de FC y X = 0 todos los dias en M2 y M4a/M4b. El desborde solo es posible con W > 2 FC y E = 0, mide a lo sumo 2e-13 mm y haria fallar el paso siguiente con error (no pasa en silencio) | Nueva; ninguna metrica cambia |
+| R5 | Continuidad S_ini(t) = S(t-1) en M2 V1-V4, KGE y Nash | max 4.5e-7 mm (redondeo a 6 decimales del CSV); U, L y T exactos | Confirmada (<= 4.5e-7) |
+| R6 | 5 controles de 3A.3 (15 dias) a mano contra `simular_m1` | max dif 0.0 mm | Confirmada |
+| R7 | SHA-256 de `datos/` contra cada `.meta.json` | 72 de 72 coinciden | Corrige el conteo (la revision decia 29) |
+| R7 | Dias sin caudal 1998-2022 | 530 en la T1 (9131 - 8601), en CAMELS-COL crudo y en los forzantes | Confirmada |
+| R7 | fillna/interpolate/ffill/bfill sobre caudal en `codigo/` | 0 coincidencias (hay 3 usos en otras variables: conteos de control de pluviometros, pesos de Nash y pluviometros sin dato con peso 0 en el Thiessen de unidades) | Confirmada |
+| R8 | Rangos con commit antes de cada calibracion | 11 de 11 corridas M1/M2 (7 oficiales + 4 de robustez de semilla) | Corrige: con la historia simplificada de git el script daba "rango None" para M1 V1; con `--full-history` y el commit que produjo los valores actuales cumple |
+| R8 | Rango de lambda de M4b | Calibracion 2026-12-13 01:05 UTC; `parametros/rangos_M4b.csv` 16:45 UTC. El rango 0.5-6 estaba en el codigo (`minimize_scalar`) en el mismo commit | NO cumple; nueva. Se declara: el rango no se registro aparte antes de calibrar |
+| R8 | Tabla consolidada de semillas | 11 corridas con semilla, metricas y commits | Confirmada |
+
+| # | Hallazgo | Gravedad | Correccion |
+|---|---|---|---|
+| C-1 | `rangos_M4b.csv` llego despues de calibrar lambda (el rango estaba en el codigo del mismo commit) | Menor (regla de registro, no de resultado) | Se declara; no se puede registrar hacia atras |
+| C-2 | `modelo_m2.py:47` usa `W = W - X` en vez de `W = min(W, FC)` | Ninguna en los resultados (X = 0 siempre) | Pendiente de decision de Juan; cambiarlo no mueve ninguna cifra |
+| C-3 | El script externo daba falso NO/OK en R8 segun la rama (historia simplificada de git) | Menor (de la prueba) | `--full-history` y commit que produjo el valor actual |
